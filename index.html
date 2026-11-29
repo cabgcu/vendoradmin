@@ -932,8 +932,7 @@
             table { min-width: 0; }
             thead { display: none; }
             tbody, tr, td { display: block; }
-  
-          tbody tr { padding: 14px 16px; border-bottom: 1px solid var(--line); }
+            tbody tr { padding: 14px 16px; border-bottom: 1px solid var(--line); }
             tbody tr:last-child { border-bottom: none; }
             #vendorTableBody tr.tinted { background-color: var(--tint); box-shadow: inset 4px 0 0 var(--tint-solid); }
             #vendorTableBody tr.tinted td { background-color: transparent; box-shadow: none; }
@@ -1832,8 +1831,7 @@
             <div>
                 <label class="review-field-label">Agreements Checked</label>
                 <textarea id="editAgreements" class="modern-input" style="height: 100px; resize: vertical; font-family: monospace; font-size: 0.85rem; color:#aaa;"></textarea>
-          
-  </div>
+            </div>
         </div>
 
         <button onclick="saveVendorEdit()" class="btn-action" style="width: 100%; padding: 15px; font-size: 1.1rem; margin-top: 10px;">Save Changes</button>
@@ -2548,8 +2546,7 @@
                             <input type="password" id="openRouterKeyInput" class="modern-input" placeholder="sk-or-v1-...">
                         </div>
                         <div>
-                            <label class="stat-label">Brevo API Key (Emails)</la
-bel>
+                            <label class="stat-label">Brevo API Key (Emails)</label>
                             <input type="password" id="brevoKeyInput" class="modern-input" placeholder="xkeysib-...">
                         </div>
                         <div>
@@ -3512,8 +3509,7 @@ bel>
 
         const parsed = parseEmailVariables(bodyText, v, urls.confirm, urls.decline, urls.powConfirm, urls.powDecline);
         const subject = parseEmailVariables(subjectText || '', v, urls.confirm, urls.decline, urls.powConfirm, urls.powDecline);
-        const bodyHtml = parsed.replace
-(/\*\*(.*?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
+        const bodyHtml = parsed.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
         const text = parseEmailVariables(bodyText, v, '', '', '', '')
             .replace(/<a href="[^"]*"[^>]*>[^<]*<\/a>/g, '')
             .replace(/\*\*(.*?)\*\*/g, '$1')
@@ -4540,8 +4536,7 @@ bel>
                         <div style="display: flex; justify-content: space-between; align-items: center;">
                             <div style="font-size: 0.85rem; color: #f87171; font-weight: 600; display: flex; align-items: center; gap: 8px;">
                                 ⚠️ Scan Error: ${errMsg}
- 
-                           </div>
+                            </div>
                             <button onclick="forceAIRescan('${passedVendor.id}')" class="btn-action" style="padding: 6px 12px; font-size: 0.75rem; background: rgba(248, 113, 113, 0.2); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.4);">Retry</button>
                         </div>
                     `;
@@ -5658,8 +5653,7 @@ bel>
 
             const seen = new Set();
             revenueRows = [];
-            (data || []).forEach(
-v => {
+            (data || []).forEach(v => {
                 let custom = {};
                 try { custom = typeof v.custom_answers === 'string' ? JSON.parse(v.custom_answers || '{}') : (v.custom_answers || {}); } catch (e) { custom = {}; }
                 let answer = '';
@@ -6728,8 +6722,7 @@ v => {
 
         // Filter to non-section questions and exclude hardcoded display fields
         const displayQuestions = formConfig.questions.filter(q =>
-            q.type !== 'section_header' 
-&&
+            q.type !== 'section_header' &&
             q.id !== 'student_id' &&
             q.id !== 'full_name_combined' &&
             q.id !== 'preferred_email' &&
@@ -7765,8 +7758,7 @@ v => {
 
         const resetVariants = [
             resetPayload,
-            { ...resetPayload, email_tracking_
-token: undefined },
+            { ...resetPayload, email_tracking_token: undefined },
             { ...resetPayload, email_tracking_token: undefined, email_sent_event_id: undefined }
         ];
         let resetError = null;
@@ -8933,8 +8925,7 @@ token: undefined },
         for (const file of files) {
             if (total + file.size > EMAIL_ATTACHMENT_MAX_BYTES) {
                 showToast(`"${file.name}" skipped — attachments are limited to 5 MB total.`);
-                con
-tinue;
+                continue;
             }
             const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
             const path = `email-attachments/${Date.now()}_${Math.random().toString(36).slice(2, 8)}_${safeName}`;
@@ -10087,8 +10078,7 @@ tinue;
             configChanged = true;
         }
 
-        if (configChange
-d) await saveAutomationsConfig();
+        if (configChanged) await saveAutomationsConfig();
     }
 
     // --- AI AUTOMATION GENERATION (using free local model) ---
@@ -11161,8 +11151,7 @@ d) await saveAutomationsConfig();
 
     function stopCameraScanner() {
         if (_qrRaf) { cancelAnimationFrame(_qrRaf); _qrRaf = null; }
-        if (_qrStream) { _qrStream.getTracks().forEach(t => t.stop());
- _qrStream = null; }
+        if (_qrStream) { _qrStream.getTracks().forEach(t => t.stop()); _qrStream = null; }
         _qrCooldown = false;
         document.getElementById('cameraScannerWrapper').style.display = 'none';
         document.getElementById('startCameraBtn').style.display = 'block';
