@@ -226,7 +226,7 @@
 
     <style>
         :root {
-            /* Palette â flat charcoal dashboard (shared with VIP Check In) */
+            /* Palette — flat charcoal dashboard (shared with VIP Check In) */
             --app-bg: #131316;
             --card-bg: rgba(28, 28, 34, 0.68);
             --solid-bg: #1c1c22;
@@ -331,7 +331,7 @@
         ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 10px; }
         ::-webkit-scrollbar-thumb:hover { background: #52525b; }
 
-        /* ââ LOGIN ââ */
+        /* ── LOGIN ── */
         #login-screen {
             position: fixed; inset: 0; z-index: 50000;
             display: flex; align-items: center; justify-content: center;
@@ -350,10 +350,10 @@
         .mb-4 { margin-bottom: 1.5rem; }
         .mt-2 { margin-top: 0.5rem; }
 
-        /* .frosted â surface used by stat cards in modals */
+        /* .frosted — surface used by stat cards in modals */
         .frosted { background: var(--card-bg); border: 1px solid var(--line); box-shadow: var(--shadow-card); }
 
-        /* ââ APP SHELL: sidebar + main ââ */
+        /* ── APP SHELL: sidebar + main ── */
         .app-container { display: none; height: 100vh; width: 100%; overflow: hidden; }
 
         .sidebar {
@@ -430,7 +430,7 @@
         .content { flex: 1 0 auto; padding: 32px; }
         .view { max-width: 1280px; margin: 0 auto; }
 
-        /* ââ LIST VIEW ââ */
+        /* ── LIST VIEW ── */
         .greeting { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
         .greeting .hi { color: var(--text-muted); font-size: 14px; margin: 0 0 4px; }
         .greeting h1 { margin: 0; font-size: 24px; font-weight: 700; }
@@ -473,7 +473,7 @@
         .scan-stat .n { font-size: 28px; font-weight: 700; display: block; line-height: 1; color: var(--success-text); }
         .scan-stat.blue .n { color: #60a5fa; }
 
-        /* ââ MAIL (Gmail inbox via Apps Script) ââ */
+        /* ── MAIL (Gmail inbox via Apps Script) ── */
         .mail-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
         .mail-folders { display: flex; gap: 2px; background: var(--card-bg); padding: 4px; border-radius: 9999px; border: 1px solid var(--border-light); overflow-x: auto; scrollbar-width: none; }
         .mail-folders::-webkit-scrollbar { display: none; }
@@ -549,7 +549,7 @@
         .pill-group { display: flex; flex-wrap: nowrap; gap: 2px; overflow-x: auto; scrollbar-width: none; }
         .pill-group::-webkit-scrollbar { display: none; }
 
-        /* ââ STATS (used inside modals) ââ */
+        /* ── STATS (used inside modals) ── */
         .stats-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
         .stat-card { background: var(--inset-bg); border-radius: var(--radius-lg); padding: 20px; border: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
         .stat-val { font-size: 32px; font-weight: 700; line-height: 1; color: var(--text-main); letter-spacing: -0.02em; }
@@ -559,7 +559,7 @@
         label.stat-label, .stat-label { display: block; color: var(--text-muted); font-size: 12px; font-weight: 500; margin-bottom: 8px; }
         .stat-card .stat-label { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0; }
 
-        /* ââ TABLE SECTION ââ */
+        /* ── TABLE SECTION ── */
         .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
         .table-container { background: var(--card-bg); border: 1px solid var(--line); border-radius: var(--radius-xl); overflow: hidden; }
         .table-scroll { overflow-x: auto; }
@@ -576,7 +576,7 @@
             stroke-linecap: round; stroke-linejoin: round; pointer-events: none;
         }
 
-        /* ââ FORM INPUTS ââ */
+        /* ── FORM INPUTS ── */
         .modern-input {
             width: 100%; background: var(--inset-bg); border: 1px solid var(--line);
             padding: 0 16px; height: 42px; border-radius: 12px;
@@ -603,7 +603,7 @@
 
         #emailPreview { display: none; }
 
-        /* ââ TABLE ââ */
+        /* ── TABLE ── */
         table { width: 100%; border-collapse: collapse; min-width: 900px; }
         th { padding: 10px 16px; text-align: left; color: var(--text-dim); font-size: 12px; font-weight: 500; border-bottom: 1px solid var(--line); border-top: 1px solid var(--line); }
         th:first-child, td:first-child { padding-left: 24px; }
@@ -623,7 +623,7 @@
 
         .action-wrapper { display: flex; align-items: center; justify-content: flex-end; gap: 4px; flex-wrap: nowrap; }
 
-        /* Flat tags â one shape for every chip in the app */
+        /* Flat tags — one shape for every chip in the app */
         .tag { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 500; padding: 3px 9px; border-radius: 6px; white-space: nowrap; line-height: 1.35; color: var(--text-muted); background: rgba(255,255,255,0.06); }
         .tag.green { color: var(--success-text); background: var(--success-bg); }
         .tag.yellow { color: var(--warning-text); background: var(--warning-bg); }
@@ -631,7 +631,7 @@
         .tag.blue { color: #60a5fa; background: rgba(96, 165, 250, 0.1); }
         .tag.purple { color: #c4b5fd; background: rgba(139, 92, 246, 0.12); }
 
-        /* Vendor table â mirrors the check-in guest table */
+        /* Vendor table — mirrors the check-in guest table */
         .name-cell { display: flex; align-items: center; gap: 12px; min-width: 0; }
         .avatar { width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #fff; position: relative; }
         .vendor-name { font-weight: 600; font-size: 14px; }
@@ -666,12 +666,12 @@
         .btn-action.btn-checkin.in:hover { background: rgba(74, 222, 128, 0.18); }
         .label-only { color: var(--text-dim); font-size: 12px; font-weight: 500; }
 
-        /* ââ EMAIL STATUS BADGES ââ */
+        /* ── EMAIL STATUS BADGES ── */
         .status-badge { display: inline-block; font-size: 12px; font-weight: 500; padding: 3px 9px; border-radius: 6px; white-space: nowrap; text-align: center; }
         .status-badge.sent { color: var(--success-text); background: var(--success-bg); }
         .status-badge.draft { color: var(--warning-text); background: var(--warning-bg); }
 
-        /* ââ STATUS TOGGLE (SEGMENTED CONTROL) ââ */
+        /* ── STATUS TOGGLE (SEGMENTED CONTROL) ── */
         .status-toggle-group { display: inline-flex; flex-wrap: nowrap; background: var(--inset-bg); border-radius: 9999px; padding: 3px; border: 1px solid var(--line); gap: 2px; }
         .btn-quick-status {
             background: transparent; border: none; padding: 6px 12px; cursor: pointer;
@@ -693,7 +693,7 @@
         .btn-icon-text:hover { background: var(--highlight-bg); }
         .btn-icon-text.danger:hover { background: var(--danger-bg); color: var(--danger-text); border-color: var(--danger-border); }
 
-        /* ââ ICON ACTION BUTTONS ââ */
+        /* ── ICON ACTION BUTTONS ── */
         .btn-icon-sq {
             background: transparent; border: none; color: var(--text-muted);
             width: 32px; height: 32px; border-radius: 50%; cursor: pointer;
@@ -703,7 +703,7 @@
         .btn-icon-sq:hover { background-color: var(--highlight-bg); color: #fff; }
         .btn-icon-sq.danger:hover { background: var(--danger-bg); color: var(--danger-text); }
 
-        /* ââ PRIMARY ACTION BUTTON ââ */
+        /* ── PRIMARY ACTION BUTTON ── */
         .btn-action {
             background: var(--accent-blue); border: none; padding: 10px 20px;
             border-radius: 9999px; color: #fff; font: 500 14px var(--font-stack);
@@ -717,7 +717,7 @@
         .btn-action.secondary { background: var(--card-bg); border: 1px solid var(--line-strong); color: #e4e4e7; }
         .btn-action.secondary:hover { background: var(--highlight-bg); }
 
-        /* ââ MODALS ââ */
+        /* ── MODALS ── */
         /* No backdrop-filter here: blurring the page behind a scrolling panel makes Safari/Chrome flash white */
         /* Pop-ups sit on the background photo itself (darker tint) rather than a flat black
            wash, so their see-through panels show it the same way the dashboard cards do. */
@@ -759,7 +759,7 @@
         .review-field-label { font-size: 12px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; font-weight: 600; display: block; }
         .review-field-value { font-size: 14px; font-weight: 500; color: var(--text-main); margin-bottom: 20px; word-break: break-word; background: var(--inset-bg); padding: 12px 16px; border-radius: var(--radius-lg); border: 1px solid var(--line); }
 
-        /* Profiles âº Revenue */
+        /* Profiles › Revenue */
         .rev-amount { font-weight: 600; text-align: right; white-space: nowrap; }
         .rev-answer { color: var(--text-muted); font-size: 13px; max-width: 360px; overflow-wrap: anywhere; }
         .rev-markets { display: flex; flex-direction: column; }
@@ -772,7 +772,7 @@
         .rev-market .cnt { width: 70px; text-align: right; color: var(--text-dim); font-size: 12px; }
         tr.rev-skip td { opacity: 0.55; }
 
-        /* Vendor detail â same layout as the check-in guest detail */
+        /* Vendor detail — same layout as the check-in guest detail */
         .gd-head { display: flex; align-items: center; gap: 18px; margin-bottom: 24px; }
         .gd-avatar { width: 64px; height: 64px; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; color: #fff; }
         .gd-name { margin: 0; font-size: 24px; font-weight: 700; line-height: 1.2; }
@@ -794,7 +794,7 @@
         .gd-row.stack .v { text-align: left; white-space: pre-wrap; font-weight: 400; }
         .gd-text { background: var(--inset-bg); border: 1px solid var(--line); border-radius: 18px; padding: 16px 20px; font-size: 14px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
 
-        /* Settings > Email Templates â labels sat right on top of their input boxes */
+        /* Settings > Email Templates — labels sat right on top of their input boxes */
         #settings-tab-emails label.stat-label { display: block; margin-bottom: 8px; }
 
         /* Trello-like Comment Feed Styles */
@@ -866,12 +866,12 @@
         .mob-nav-btn.active { color: #fff; }
         .mob-nav-btn svg { stroke: currentColor; width: 22px; height: 22px; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 
-        /* Mobile-only elements â hidden on desktop */
+        /* Mobile-only elements — hidden on desktop */
         .mobile-status-pill { display: none; }
         .mobile-modal-close-bar { display: none; }
         .mobile-action-btn { display: none; }
 
-        /* ââ TABLET ââ */
+        /* ── TABLET ── */
         @media (max-width: 1100px) {
             .header-actions .btn-action span.lbl { display: none; }
             .stat-grid { grid-template-columns: repeat(2, 1fr); }
@@ -885,9 +885,9 @@
             .review-modal-sidebar { width: 100%; border-left: none; border-top: 1px solid var(--line); padding: 16px; overflow-y: visible; }
         }
 
-        /* ââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
-           MOBILE (768px) â sidebar hides, header scrolls with the page, bottom nav
-           ââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ */
+        /* ══════════════════════════════════════════════════════════
+           MOBILE (768px) — sidebar hides, header scrolls with the page, bottom nav
+           ══════════════════════════════════════════════════════════ */
         @media (max-width: 768px) {
             .app-container { height: auto; min-height: 100vh; overflow: visible; }
             .sidebar { display: none; }
@@ -920,14 +920,14 @@
             .stat-sub { gap: 2px; flex-direction: column; align-items: center; flex-wrap: nowrap; }
             .stat-sub span { font-size: 0.6rem; font-weight: 600; }
 
-            /* ââ SEARCH & FILTERS ââ */
+            /* ── SEARCH & FILTERS ── */
             .filter-row { padding: 16px; }
             .filter-row h2 { width: 100%; margin-bottom: 4px; }
             .filter-row > select.modern-input, .filter-row > .btn-action, .filter-row > .search-wrapper { flex: 1 1 auto; }
             .modern-input { height: 46px; font-size: 16px; }
             textarea.modern-input { height: auto; }
 
-            /* ââ VENDOR ROWS â flat two-line list, like the check-in guest list ââ */
+            /* ── VENDOR ROWS — flat two-line list, like the check-in guest list ── */
             .table-container { overflow-x: visible; }
             table { min-width: 0; }
             thead { display: none; }
@@ -958,7 +958,7 @@
             .mobile-status-approved, .mobile-status-checked-in { background: var(--success-bg); color: var(--success-text); }
             .mobile-status-denied { background: var(--danger-bg); color: var(--danger-text); }
 
-            /* ââ MODALS â bottom sheets ââ */
+            /* ── MODALS — bottom sheets ── */
             .modal-overlay { padding: 0; align-items: flex-end; }
             .modal-content { max-width: 100vw; width: 100vw; padding: 24px 18px calc(24px + env(safe-area-inset-bottom)); border-radius: 24px 24px 0 0; max-height: 92vh; border-bottom: none; }
             .review-modal-container { flex-direction: column; max-width: 100vw; width: 100vw; max-height: 96vh; border-radius: 24px 24px 0 0; overflow-y: auto; border-bottom: none; }
@@ -979,7 +979,7 @@
             #editModal .modal-content { padding: 20px 16px; }
             .form-grid { grid-template-columns: 1fr; gap: 14px; }
 
-            /* ââ SETTINGS ââ */
+            /* ── SETTINGS ── */
             .form-card {
                 padding: 0 !important; border-radius: 0 !important;
                 border: none !important; background: transparent !important;
@@ -1013,7 +1013,7 @@
                 padding: 12px 20px !important;
             }
 
-            /* Settings tabs â uniform 3-col segmented control */
+            /* Settings tabs — uniform 3-col segmented control */
             .settings-tabs {
                 display: grid !important; grid-template-columns: 1fr 1fr 1fr;
                 gap: 2px; padding: 2px; margin: 0;
@@ -1059,7 +1059,7 @@
                 width: 100% !important; max-width: 100% !important;
                 min-width: 0 !important; box-sizing: border-box !important;
             }
-            /* Date/datetime inputs clip their native UI â force fit */
+            /* Date/datetime inputs clip their native UI — force fit */
             .settings-section input[type="date"],
             .settings-section input[type="datetime-local"] {
                 overflow: hidden !important;
@@ -1070,7 +1070,7 @@
                 min-width: 0 !important; overflow: hidden;
             }
 
-            /* Settings cards â constrained to viewport */
+            /* Settings cards — constrained to viewport */
             .settings-section > div {
                 box-sizing: border-box !important; max-width: 100% !important; overflow: hidden;
             }
@@ -1125,7 +1125,7 @@
                 max-width: 100vw; padding: 20px 16px; border-radius: var(--radius-xl) var(--radius-xl) 0 0;
             }
 
-            /* ââ CAMERA SCANNER ââ */
+            /* ── CAMERA SCANNER ── */
             .mobile-camera-btn { display: flex; }
 
             /* Email preview stays light (it previews the actual email) */
@@ -1170,7 +1170,7 @@
         .settings-tab:hover { color: #fff; }
         .settings-tab.active { background: #3f3f46; color: #fff; }
 
-        /* ââ EVENT SETUP CARDS ââ */
+        /* ── EVENT SETUP CARDS ── */
         .setup-card { position: relative; overflow: hidden; background: var(--card-bg); border: 1px solid var(--line); border-radius: var(--radius-xl); padding: 24px; }
         .setup-card-glow { display: none; }
         .setup-card-body { position: relative; z-index: 1; }
@@ -1301,7 +1301,7 @@
         .preview-form-label { display: block; margin-bottom: 8px; color: var(--text-muted); font-size: 13px; font-weight: 500; }
         .preview-form-hint { display: block; margin-top: 4px; color: #a1a1aa; font-size: 0.8rem; font-weight: 500; text-transform: none; letter-spacing: 0;}
 
-        /* Rich Email Editor â Floating Toolbar */
+        /* Rich Email Editor — Floating Toolbar */
         .rich-toolbar-floating {
             display: flex;
             align-items: center;
@@ -1531,7 +1531,7 @@
 <!-- EMAIL PREVIEW MODAL -->
 <div id="filePreviewModal" onclick="if (event.target === this || event.target.id === 'filePreviewBody') closeFilePreview()" style="display:none; position:fixed; inset:0; z-index:20005; background:rgba(0,0,0,0.9); flex-direction:column; align-items:center; justify-content:center; padding:56px 16px 16px; box-sizing:border-box;">
     <div style="position:absolute; top:12px; right:16px; display:flex; gap:8px;" onclick="event.stopPropagation()">
-        <a id="filePreviewOpenLink" href="#" target="_blank" rel="noopener" style="background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); color:#fff; padding:6px 14px; border-radius:18px; font-size:0.8rem; font-weight:700; text-decoration:none; display:flex; align-items:center;">Open original â</a>
+        <a id="filePreviewOpenLink" href="#" target="_blank" rel="noopener" style="background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); color:#fff; padding:6px 14px; border-radius:18px; font-size:0.8rem; font-weight:700; text-decoration:none; display:flex; align-items:center;">Open original ↗</a>
         <button type="button" onclick="closeFilePreview()" title="Close (Esc)" style="background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); color:#fff; width:34px; height:34px; border-radius:50%; cursor:pointer; font-size:1.3rem; line-height:1;">&times;</button>
     </div>
     <div id="filePreviewBody" style="width:100%; height:100%; display:flex; align-items:center; justify-content:center;"></div>
@@ -1555,7 +1555,7 @@
 <!-- DYNAMIC CHECK IN ALERT MODAL -->
 <div id="checkInAlert" class="modal-overlay" style="z-index:20002; background:rgba(0,0,0,0.95);" onclick="closeCheckInAlert()">
     <div id="alertContentBox" class="modal-content" style="text-align:center; border: 2px solid #4ade80; max-width:400px;" onclick="event.stopPropagation()">
-        <div id="alertIcon" style="font-size:4rem; margin-bottom:10px;">â</div>
+        <div id="alertIcon" style="font-size:4rem; margin-bottom:10px;">✓</div>
         <h2 id="alertTitle" style="color:#4ade80; margin:0; font-size:2rem; font-weight:800;">CHECKED IN</h2>
         <div id="alertMessage" style="color:#fbbf24; font-size: 1.1rem; font-weight:bold; margin-top: 15px; display:none;"></div>
         
@@ -1580,7 +1580,7 @@
             <div style="width: 80px; height: 80px; background: var(--gradient-accent); border-radius: 50%; margin: 0 auto 15px auto; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: bold; color: white;" id="profileModalInitial">A</div>
             <h2 style="margin:0; font-weight: 800; font-size: 1.8rem;" id="profileModalName">Vendor Name</h2>
             <p style="color:var(--text-muted); margin-top: 5px; font-size: 0.95rem; display: flex; align-items: center; justify-content: center; gap: 10px;" id="profileModalEmail">email@example.com</p>
-            <button type="button" id="profileModalEmailBtn" class="btn-action secondary" style="margin-top: 14px; padding: 8px 16px; font-size: 0.8rem;">âï¸ Email Vendor</button>
+            <button type="button" id="profileModalEmailBtn" class="btn-action secondary" style="margin-top: 14px; padding: 8px 16px; font-size: 0.8rem;">✉️ Email Vendor</button>
         </div>
 
         <div class="stats-container" style="grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px;">
@@ -1627,10 +1627,10 @@
                 </div>
             </div>
 
-            <!-- â¨ DUPLICATES DASHBOARD â¨ -->
+            <!-- ✨ DUPLICATES DASHBOARD ✨ -->
             <div id="reviewDuplicatesContainer" style="margin-bottom: 20px; display: none;"></div>
 
-            <!-- â¨ AI INSIGHTS DASHBOARD â¨ -->
+            <!-- ✨ AI INSIGHTS DASHBOARD ✨ -->
             <div id="aiInsightsBox" style="margin-bottom: 20px; background: var(--inset-bg); border: 1px solid var(--line); padding: 20px; border-radius: 16px; display: none;"></div>
 
             <div class="gd-section">
@@ -1717,7 +1717,7 @@
                 <button type="button" class="sidebar-btn sidebar-btn-deny" onclick="processReview('Denied')">Deny</button>
             </div>
 
-            <button type="button" class="sidebar-btn sidebar-btn-neutral" style="margin-bottom: 16px;" onclick="openCustomEmailModal(currentReviewingId)">âï¸ Send Custom Email</button>
+            <button type="button" class="sidebar-btn sidebar-btn-neutral" style="margin-bottom: 16px;" onclick="openCustomEmailModal(currentReviewingId)">✉️ Send Custom Email</button>
 
             <div style="height: 1px; background: var(--glass-border); margin-bottom: 16px;"></div>
 
@@ -1875,18 +1875,18 @@
     <div class="modal-content" style="max-width: 700px; padding: 30px;">
         <button class="close-modal" onclick="closeCustomEmailModal()">&times;</button>
         <h2 style="margin-top:0; font-weight: 800;">Send Custom Email</h2>
-        <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom: 20px;">Write a one-off message and pick exactly who gets it â any vendor, any status. This won't affect their Approved/Denied email tracking.</p>
+        <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom: 20px;">Write a one-off message and pick exactly who gets it — any vendor, any status. This won't affect their Approved/Denied email tracking.</p>
 
         <label class="stat-label">1. Start from a Template (optional)</label>
         <select id="customEmailTemplateSource" class="modern-input" style="margin-bottom: 16px; font-weight: bold; background: var(--input-bg);" onchange="applyCustomEmailTemplate(this.value)">
-            <option value="">Blank â write from scratch</option>
+            <option value="">Blank — write from scratch</option>
         </select>
 
         <label class="stat-label">2. Subject</label>
         <input type="text" id="customEmailSubject" class="modern-input" style="margin-bottom: 16px; font-weight: bold;" placeholder="e.g. Quick update about Saturday's market">
 
         <label class="stat-label">3. Message</label>
-        <p style="color:var(--text-muted); font-size:0.75rem; margin: -4px 0 10px;">This is the exact email your vendors will see â banner, heading, badge, and QR ticket included when a template's picked above. Edit the text directly below.</p>
+        <p style="color:var(--text-muted); font-size:0.75rem; margin: -4px 0 10px;">This is the exact email your vendors will see — banner, heading, badge, and QR ticket included when a template's picked above. Edit the text directly below.</p>
 
         <!-- Hidden backing store: the raw text (with **bold** and {{VAR}} tokens) that actually gets sent -->
         <textarea id="customEmailBody" style="display:none;"></textarea>
@@ -1910,7 +1910,7 @@
             <button type="button" class="var-chip" style="background:rgba(251, 191, 36,0.15); color:#fbbf24;" onclick="richInsertVar('{{POWER_DECLINE_LINK}}', 'No Power Needed', 'customEmailRichEditor','customEmailBody')">No Power Needed</button>
         </div>
 
-        <!-- Editable email preview â matches the Settings > Email Templates editor exactly -->
+        <!-- Editable email preview — matches the Settings > Email Templates editor exactly -->
         <div style="background: #f3f4f6; border-radius: var(--radius-card); padding: 20px 20px 30px; overflow-y: auto; max-height: 50vh; margin-bottom: 20px;">
             <div style="max-width: 600px; margin: 0 auto; background: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.08);">
                 <div id="customEmailLiveBanner"></div>
@@ -1927,7 +1927,7 @@
         <div style="margin-bottom: 20px;">
             <input type="file" id="customEmailAttachmentInput" multiple style="display:none;" onchange="addCustomEmailAttachments(this.files); this.value='';"
                 accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.txt,.ppt,.pptx,.png,.jpg,.jpeg,.gif,.zip">
-            <button type="button" class="btn-action secondary" style="padding: 8px 14px; font-size: 0.85rem;" onclick="document.getElementById('customEmailAttachmentInput').click()">ð Attach File</button>
+            <button type="button" class="btn-action secondary" style="padding: 8px 14px; font-size: 0.85rem;" onclick="document.getElementById('customEmailAttachmentInput').click()">📎 Attach File</button>
             <span style="font-size: 0.8rem; color: var(--text-muted); margin-left: 8px;">Up to 5 MB total</span>
             <div id="customEmailAttachmentList" style="margin-top: 10px;"></div>
         </div>
@@ -1998,7 +1998,7 @@
         <div class="greeting">
             <div>
                 <p class="hi">Hi CAB team,</p>
-                <h1>ð <span id="greetEvent">Welcome back!</span></h1>
+                <h1>👋 <span id="greetEvent">Welcome back!</span></h1>
             </div>
             <div id="vendorFilterTabs" class="seg">
                 <div class="pill-group">
@@ -2101,7 +2101,7 @@
 
             <!-- CAMERA QR SCANNER (mobile only) -->
             <button id="startCameraBtn" onclick="startCameraScanner()" class="btn-action mobile-camera-btn" style="width:100%; margin-bottom:16px; padding:16px; font-size:1rem; background:rgba(139, 92, 246,0.12); border:1px solid rgba(139, 92, 246,0.35); color:#a78bfa;">
-                ð· &nbsp;Scan QR Code with Camera
+                📷 &nbsp;Scan QR Code with Camera
             </button>
             <div id="cameraScannerWrapper" style="display:none; margin-bottom:20px;">
                 <div style="position:relative; border-radius:var(--radius-lg); overflow:hidden; background:#000; aspect-ratio:4/3;">
@@ -2110,7 +2110,7 @@
                     <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;">
                         <div style="width:55%;aspect-ratio:1;border:2.5px solid rgba(139, 92, 246,0.9);border-radius:12px;box-shadow:0 0 0 9999px rgba(0,0,0,0.45);"></div>
                     </div>
-                    <div id="qrStatusText" style="position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:0.82rem;color:#fff;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,0.9);">Scanningâ¦</div>
+                    <div id="qrStatusText" style="position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:0.82rem;color:#fff;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,0.9);">Scanning…</div>
                 </div>
                 <button onclick="stopCameraScanner()" class="btn-action" style="width:100%;margin-top:10px;padding:12px;background:var(--danger-bg);border:none;color:var(--danger-text);">Stop Camera</button>
             </div>
@@ -2125,22 +2125,22 @@
         </div>
     </div>
 
-    <!-- VIEW: MAIL (Gmail inbox via Google Apps Script â separate from Brevo sending) -->
+    <!-- VIEW: MAIL (Gmail inbox via Google Apps Script — separate from Brevo sending) -->
     <div id="view-mail" class="view" style="display:none;">
         <div class="mail-toolbar">
             <div class="mail-folders" id="mailFolders"></div>
             <select id="mailLabelSelect" class="modern-input" style="width:auto; min-width:140px; height:40px; padding:0 32px 0 14px; font-size:13px; border-radius:9999px;" onchange="mailSelectLabel(this.value)">
-                <option value="">Labelsâ¦</option>
+                <option value="">Labels…</option>
             </select>
-            <button class="btn-action" style="margin-left:auto;" onclick="mailOpenCompose()">â Compose</button>
+            <button class="btn-action" style="margin-left:auto;" onclick="mailOpenCompose()">✎ Compose</button>
         </div>
         <div class="mail-searchbar">
-            <input type="text" id="mailSearch" class="modern-input" placeholder="Search mail â e.g. from:name@gcu.edu, has:attachment, booth" onkeydown="if(event.key==='Enter') mailLoadList()">
-            <button class="mail-btn" style="padding:0 14px;" onclick="mailLoadList()" title="Refresh">â»</button>
+            <input type="text" id="mailSearch" class="modern-input" placeholder="Search mail — e.g. from:name@gcu.edu, has:attachment, booth" onkeydown="if(event.key==='Enter') mailLoadList()">
+            <button class="mail-btn" style="padding:0 14px;" onclick="mailLoadList()" title="Refresh">↻</button>
         </div>
         <div id="mailNotConfigured" class="mail-pane" style="display:none; padding:30px; text-align:center;">
             <h3 style="margin:0 0 8px;">Connect a Gmail inbox</h3>
-            <p style="color:var(--text-muted); font-size:0.9rem; max-width:520px; margin:0 auto 16px;">Deploy the Google Apps Script in <code>gmail-inbox-apps-script.gs</code> (instructions are at the top of that file), then paste its Web app URL and secret key under <strong>Settings â System &amp; Data</strong>.</p>
+            <p style="color:var(--text-muted); font-size:0.9rem; max-width:520px; margin:0 auto 16px;">Deploy the Google Apps Script in <code>gmail-inbox-apps-script.gs</code> (instructions are at the top of that file), then paste its Web app URL and secret key under <strong>Settings → System &amp; Data</strong>.</p>
             <button class="btn-action" onclick="toggleView('settings'); switchSettingsTab('system');">Open Settings</button>
         </div>
         <div class="mail-layout" id="mailLayout">
@@ -2178,7 +2178,7 @@
             </div>
         </div>
 
-        <!-- PROFILES âº REVENUE -->
+        <!-- PROFILES › REVENUE -->
         <div id="profilesRevenuePanel" style="display:none; flex-direction:column; gap:24px;">
             <div class="card">
                 <h2 style="margin:0 0 18px; font-size:17px; font-weight:600;">Reported vendor revenue</h2>
@@ -2397,7 +2397,7 @@
                     </div>
                 </div>
 
-                <!-- Assign defaults â compact row -->
+                <!-- Assign defaults — compact row -->
                 <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-bottom:16px; padding:10px 14px; background:#141414; border:1px solid var(--glass-border); border-radius:12px;">
                     <span style="font-size:0.72rem; color:var(--text-muted); font-weight:600; margin-right:4px;">Use for:</span>
                     <select id="defaultTpl_approved" class="fb-select" style="font-size:0.7rem;" onchange="setDefaultTemplate('approved',this.value)"></select>
@@ -2449,7 +2449,7 @@
                     <button type="button" class="var-chip" style="background:rgba(251, 191, 36,0.15); color:#fbbf24;" onclick="richInsertVar('{{POWER_DECLINE_LINK}}', 'No Power Needed')">No Power Needed</button>
                 </div>
 
-                <!-- Editable email preview â you edit directly in the email -->
+                <!-- Editable email preview — you edit directly in the email -->
                 <div id="liveEmailContainer" style="background: #f3f4f6; border-radius: var(--radius-card); padding: 20px 20px 30px; overflow-y: auto; max-height: 75vh;">
                     <div id="liveEmailWrap" style="max-width: 600px; margin: 0 auto; background: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.08);">
                         <div id="liveEmailBanner"></div>
@@ -2466,8 +2466,8 @@
                 <div style="margin-top:14px;">
                     <input type="file" id="templateAttachmentInput" multiple style="display:none;" onchange="addTemplateAttachments(this.files); this.value='';"
                         accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.txt,.ppt,.pptx,.png,.jpg,.jpeg,.gif,.zip">
-                    <button type="button" class="btn-action secondary" style="padding: 8px 14px; font-size: 0.85rem;" onclick="document.getElementById('templateAttachmentInput').click()">ð Attach File to Template</button>
-                    <span style="font-size: 0.8rem; color: var(--text-muted); margin-left: 8px;">Sent with every email using this template Â· up to 5 MB total</span>
+                    <button type="button" class="btn-action secondary" style="padding: 8px 14px; font-size: 0.85rem;" onclick="document.getElementById('templateAttachmentInput').click()">📎 Attach File to Template</button>
+                    <span style="font-size: 0.8rem; color: var(--text-muted); margin-left: 8px;">Sent with every email using this template · up to 5 MB total</span>
                     <div id="templateAttachmentList" style="margin-top: 10px;"></div>
                 </div>
 
@@ -2500,7 +2500,7 @@
                 <div style="margin-bottom:30px; background: var(--inset-bg); border: 1px solid var(--line); padding: 25px; border-radius: var(--radius-lg);">
                     <label class="stat-label" style="color: #fff; font-size: 15px; font-weight: 600; margin-bottom: 8px;">Full Database Backup</label>
                     <p style="color:var(--text-muted); font-size:0.85rem; margin-bottom: 20px;">Download a complete CSV spreadsheet of ALL vendor applications, internal notes, and data for the current market event.</p>
-                    <button onclick="exportBackupCSV()" class="btn-action" style="background: var(--gradient-accent); padding: 12px 24px;">ð¾ Download Full CSV Backup</button>
+                    <button onclick="exportBackupCSV()" class="btn-action" style="background: var(--gradient-accent); padding: 12px 24px;">💾 Download Full CSV Backup</button>
                 </div>
 
                 <!-- Admin Password Management -->
@@ -2523,14 +2523,14 @@
                 <div style="margin-bottom:30px; background: var(--inset-bg); border: 1px solid var(--line); padding: 25px; border-radius: var(--radius-lg);">
                     <label class="stat-label" style="color: #fff; font-size: 15px; font-weight: 600; margin-bottom: 8px;">Data Export</label>
                     <p style="color:var(--text-muted); font-size:0.85rem; margin-bottom: 20px;">Download a CSV spreadsheet of all vendors who have officially checked in to this market event. Contains their names, student IDs, and GCU emails.</p>
-                    <button onclick="exportCheckedInVendorsCSV()" class="btn-action" style="background: var(--gradient-success); padding: 12px 24px;">â Download Checked-In Vendors (CSV)</button>
+                    <button onclick="exportCheckedInVendorsCSV()" class="btn-action" style="background: var(--gradient-success); padding: 12px 24px;">↓ Download Checked-In Vendors (CSV)</button>
                 </div>
 
                 <!-- Storage Cleanup -->
                 <div style="margin-bottom:30px; background: var(--inset-bg); border: 1px solid var(--line); padding: 25px; border-radius: var(--radius-lg);">
                     <label class="stat-label" style="color: #fff; font-size: 15px; font-weight: 600; margin-bottom: 8px;">Storage Space Cleanup</label>
                     <p style="color:var(--text-muted); font-size:0.85rem; margin-bottom: 20px;">Supabase limits free storage to 50MB. Click below to permanently delete food license images attached to applications older than <span id="storageCleanupMonths">12</span> months. The vendor profile will remain, but the image file will be erased.</p>
-                    <button onclick="runStorageCleanup()" class="btn-action" style="background: var(--gradient-warning); color: #000; padding: 12px 24px;">ð Delete Old Files (> <span id="storageCleanupButtonMonths">12</span> Months)</button>
+                    <button onclick="runStorageCleanup()" class="btn-action" style="background: var(--gradient-warning); color: #000; padding: 12px 24px;">🗑 Delete Old Files (> <span id="storageCleanupButtonMonths">12</span> Months)</button>
                 </div>
 
                 <!-- System Settings & API Keys -->
@@ -2627,7 +2627,7 @@ bel>
                     <!-- AI PROMPT BUILDER -->
                     <div style="margin-bottom: 24px; padding: 16px; background: var(--inset-bg); border: 1px solid var(--line); border-radius: 12px;">
                         <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
-                            <span style="font-size: 1.2rem;">â¨</span>
+                            <span style="font-size: 1.2rem;">✨</span>
                             <label class="stat-label" style="margin: 0;">AI Automation Builder</label>
                             <span style="font-size: 0.65rem; background: rgba(167, 139, 250, 0.3); color: #a78bfa; padding: 2px 8px; border-radius: 4px; font-weight: 600;">BETA</span>
                         </div>
@@ -2735,11 +2735,11 @@ bel>
 
     // Email clients and security scanners (Apple Mail Privacy Protection, corporate link
     // scanners, Brevo's own link-checking, etc.) automatically fetch every URL in an email
-    // the moment it's delivered/opened â with no real user behind it. Since confirm/decline
+    // the moment it's delivered/opened — with no real user behind it. Since confirm/decline
     // links are plain GET links, that silent prefetch used to apply the vendor's status
     // change on its own, which is why vendors kept getting marked "Declined" out of nowhere
     // before they ever opened the email. Requiring an explicit click here means a bare page
-    // fetch no longer does anything â only a real click reaches handleVendorConfirmation /
+    // fetch no longer does anything — only a real click reaches handleVendorConfirmation /
     // handlePowerConfirmation.
     function showLinkConfirmationGate(id, action, kind) {
         const loginScreen = document.getElementById('login-screen');
@@ -2752,7 +2752,7 @@ bel>
             : (isConfirming ? 'Confirm your attendance?' : "Confirm you can't make it?");
         const body = kind === 'power'
             ? (isConfirming ? "Click below to confirm you'll still need power access at the market." : 'Click below to confirm you no longer need power access.')
-            : (isConfirming ? "Click below to confirm you'll be at the market." : "Click below to let us know you can't make it â your spot will be released.");
+            : (isConfirming ? "Click below to confirm you'll be at the market." : "Click below to let us know you can't make it — your spot will be released.");
 
         const gate = document.createElement('div');
         gate.id = 'link-confirm-gate';
@@ -2790,13 +2790,13 @@ bel>
 
             if (isConfirming) {
                 msgDiv.innerHTML = `
-                    <div style="font-size: 5rem; color: #4ade80; margin-bottom: 20px; text-shadow: 0 0 30px rgba(74, 222, 128, 0.4);">â</div>
+                    <div style="font-size: 5rem; color: #4ade80; margin-bottom: 20px; text-shadow: 0 0 30px rgba(74, 222, 128, 0.4);">✓</div>
                     <h2 style="color:#4ade80; margin-bottom: 15px; font-weight:800; font-size:2.5rem;">Confirmed!</h2>
                     <p style="color:var(--text-muted); font-size:1.1rem; max-width:400px; text-align:center;">Your attendance has been successfully recorded. We look forward to seeing you at the market!</p>
                 `;
             } else {
                 msgDiv.innerHTML = `
-                    <div style="font-size: 5rem; color: #f87171; margin-bottom: 20px; text-shadow: 0 0 30px rgba(248, 113, 113, 0.4);">â</div>
+                    <div style="font-size: 5rem; color: #f87171; margin-bottom: 20px; text-shadow: 0 0 30px rgba(248, 113, 113, 0.4);">✕</div>
                     <h2 style="color:#f87171; margin-bottom: 15px; font-weight:800; font-size:2.5rem;">Declined</h2>
                     <p style="color:var(--text-muted); font-size:1.1rem; max-width:400px; text-align:center;">We've received your notice that you can no longer attend. Your spot has been released. We hope to see you at the next market!</p>
                 `;
@@ -2807,7 +2807,7 @@ bel>
             // Catch-all safety screen so they NEVER see a blank page
             document.body.innerHTML = `
                 <div style="position:fixed; top:0; left:0; width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; background:#050505; color:white; font-family:sans-serif; z-index:999999;">
-                    <div style="font-size: 4rem; color: #f87171; margin-bottom: 20px;">â</div>
+                    <div style="font-size: 4rem; color: #f87171; margin-bottom: 20px;">✕</div>
                     <h2 style="color:#f87171; font-weight:800; margin-bottom:10px;">System Error</h2>
                     <p style="color:#a1a1aa; text-align:center; max-width: 400px;">${(err.message || 'We could not process your status automatically. Please reply directly to the email to update us.').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</p>
                 </div>
@@ -2834,15 +2834,15 @@ bel>
 
             if (isConfirming) {
                 msgDiv.innerHTML = `
-                    <div style="font-size: 5rem; color: #60a5fa; margin-bottom: 20px; text-shadow: 0 0 30px rgba(96, 165, 250, 0.4);">â¡</div>
+                    <div style="font-size: 5rem; color: #60a5fa; margin-bottom: 20px; text-shadow: 0 0 30px rgba(96, 165, 250, 0.4);">⚡</div>
                     <h2 style="color:#60a5fa; margin-bottom: 15px; font-weight:800; font-size:2.2rem;">Power Confirmed!</h2>
                     <p style="color:var(--text-muted); font-size:1.1rem; max-width:400px; text-align:center;">Your power request has been confirmed. Please remember to bring your own extension cords to the market!</p>
                 `;
             } else {
                 msgDiv.innerHTML = `
-                    <div style="font-size: 5rem; color: #fbbf24; margin-bottom: 20px; text-shadow: 0 0 30px rgba(251, 191, 36, 0.4);">ð</div>
+                    <div style="font-size: 5rem; color: #fbbf24; margin-bottom: 20px; text-shadow: 0 0 30px rgba(251, 191, 36, 0.4);">🔌</div>
                     <h2 style="color:#fbbf24; margin-bottom: 15px; font-weight:800; font-size:2.2rem;">Power Released</h2>
-                    <p style="color:var(--text-muted); font-size:1.1rem; max-width:400px; text-align:center;">Your power spot has been released. You're still confirmed for the market â just without a power source. Thank you for letting us know!</p>
+                    <p style="color:var(--text-muted); font-size:1.1rem; max-width:400px; text-align:center;">Your power spot has been released. You're still confirmed for the market — just without a power source. Thank you for letting us know!</p>
                 `;
             }
 
@@ -2850,7 +2850,7 @@ bel>
             console.error("Power Confirmation Error:", err);
             document.body.innerHTML = `
                 <div style="position:fixed; top:0; left:0; width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; background:#050505; color:white; font-family:sans-serif; z-index:999999;">
-                    <div style="font-size: 4rem; color: #f87171; margin-bottom: 20px;">â</div>
+                    <div style="font-size: 4rem; color: #f87171; margin-bottom: 20px;">✕</div>
                     <h2 style="color:#f87171; font-weight:800; margin-bottom:10px;">System Error</h2>
                     <p style="color:#a1a1aa; text-align:center; max-width: 400px;">${(err.message || 'We could not process your power status. Please reply directly to the email to update us.').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</p>
                 </div>
@@ -2871,7 +2871,7 @@ bel>
     }
 
     // ============================================================
-    // MAIL TAB â Gmail inbox through a Google Apps Script web app
+    // MAIL TAB — Gmail inbox through a Google Apps Script web app
     // (gmail-inbox-apps-script.gs). Completely separate from Brevo:
     // vendor status emails still send through Brevo as before.
     // ============================================================
@@ -2891,7 +2891,7 @@ bel>
     let _mailPollTimer = null;
 
     async function gmailApi(action, params = {}) {
-        if (!GMAIL_SCRIPT_URL) throw new Error('Gmail inbox is not connected. Add the script URL in Settings â System & Data.');
+        if (!GMAIL_SCRIPT_URL) throw new Error('Gmail inbox is not connected. Add the script URL in Settings → System & Data.');
         // text/plain keeps this a "simple" CORS request, which Apps Script web apps accept from the browser
         const resp = await fetch(GMAIL_SCRIPT_URL, {
             method: 'POST',
@@ -2900,7 +2900,7 @@ bel>
         });
         let data;
         try { data = await resp.json(); } catch (e) { throw new Error('The Gmail script returned an unexpected response. Check that it is deployed as a Web app with access "Anyone".'); }
-        if (!data.ok) throw new Error(data.error === 'unauthorized' ? 'Gmail script rejected the secret key. Check Settings â System & Data.' : (data.error || 'Gmail request failed'));
+        if (!data.ok) throw new Error(data.error === 'unauthorized' ? 'Gmail script rejected the secret key. Check Settings → System & Data.' : (data.error || 'Gmail request failed'));
         return data;
     }
 
@@ -2949,9 +2949,9 @@ bel>
         }
         const sel = document.getElementById('mailLabelSelect');
         if (sel) {
-            sel.innerHTML = '<option value="">Labelsâ¦</option>' +
+            sel.innerHTML = '<option value="">Labels…</option>' +
                 mailState.labels.map(l => `<option value="${escapeHtml(l)}" ${l === mailState.label ? 'selected' : ''}>${escapeHtml(l)}</option>`).join('') +
-                '<option value="__new__">+ New labelâ¦</option>';
+                '<option value="__new__">+ New label…</option>';
         }
     }
 
@@ -3002,7 +3002,7 @@ bel>
         if (!append) {
             mailState.selected.clear();
             mailUpdateBulkBar();
-            if (!silent) listEl.innerHTML = '<div class="mail-empty">Loadingâ¦</div>';
+            if (!silent) listEl.innerHTML = '<div class="mail-empty">Loading…</div>';
         }
         try {
             const start = append ? mailState.threads.length : 0;
@@ -3048,13 +3048,13 @@ bel>
             const vendor = mailVendorFor(t.fromEmail);
             const who = mailState.folder === 'sent' && !mailState.label ? 'To: ' + (t.participants || []).join(', ') : (t.participants || []).join(', ');
             const labelChips = (t.labels || []).map(l => `<span class="mail-chip">${escapeHtml(l)}</span>`).join('');
-            const vendorChip = vendor ? `<span class="mail-chip vendor">Vendor Â· ${escapeHtml(vendor.status || '')}</span>` : '';
+            const vendorChip = vendor ? `<span class="mail-chip vendor">Vendor · ${escapeHtml(vendor.status || '')}</span>` : '';
             return `<div class="mail-row ${t.unread ? 'unread' : ''} ${t.id === openId ? 'open' : ''}" data-id="${escapeHtml(t.id)}" onclick="mailOpenThread(this.dataset.id)">
                 <input type="checkbox" ${mailState.selected.has(t.id) ? 'checked' : ''} onclick="event.stopPropagation(); mailToggleSelect('${escapeHtml(t.id)}', this.checked)">
                 <div class="mail-row-main">
                     <div class="mail-row-top">
-                        <span class="mail-row-from">${t.unread ? '<span class="mail-unread-dot"></span>' : ''}${t.starred ? 'â ' : ''}${escapeHtml(who)}${t.count > 1 ? ` <span style="opacity:.7">(${t.count})</span>` : ''}</span>
-                        <span class="mail-row-date">${t.hasAttachments ? 'ð ' : ''}${mailFormatDate(t.date)}</span>
+                        <span class="mail-row-from">${t.unread ? '<span class="mail-unread-dot"></span>' : ''}${t.starred ? '★ ' : ''}${escapeHtml(who)}${t.count > 1 ? ` <span style="opacity:.7">(${t.count})</span>` : ''}</span>
+                        <span class="mail-row-date">${t.hasAttachments ? '📎 ' : ''}${mailFormatDate(t.date)}</span>
                     </div>
                     <div class="mail-row-subject">${escapeHtml(t.subject)}</div>
                     <div class="mail-row-snippet">${escapeHtml(t.snippet)}</div>
@@ -3107,7 +3107,7 @@ bel>
         const detail = document.getElementById('mailDetail');
         document.getElementById('mailLayout').classList.add('show-detail');
         document.querySelectorAll('#mailList .mail-row').forEach(r => r.classList.toggle('open', r.dataset.id === id));
-        if (showLoading) detail.innerHTML = '<div class="mail-empty">Loading conversationâ¦</div>';
+        if (showLoading) detail.innerHTML = '<div class="mail-empty">Loading conversation…</div>';
         try {
             const { thread } = await gmailApi('thread', { threadId: id, markRead });
             mailState.openThread = thread;
@@ -3132,23 +3132,23 @@ bel>
 
         detail.innerHTML = `
             <div class="mail-pane-head" style="position:sticky; top:0; background:#0b0f1e; z-index:1;">
-                <button class="mail-btn mail-back" onclick="mailCloseThread()">â Back</button>
+                <button class="mail-btn mail-back" onclick="mailCloseThread()">← Back</button>
                 ${inTrash || inSpam
                     ? `<button class="mail-btn" data-op="inbox">Move to Inbox</button>`
                     : `${t.inInbox ? '<button class="mail-btn" data-op="archive">Archive</button>' : '<button class="mail-btn" data-op="inbox">Move to Inbox</button>'}
                        <button class="mail-btn danger" data-op="trash">Delete</button>
                        <button class="mail-btn" data-op="spam">Spam</button>`}
                 <button class="mail-btn" data-op="unread">Mark unread</button>
-                <button class="mail-btn" data-op="${t.starred ? 'unstar' : 'star'}">${t.starred ? 'â Unstar' : 'â Star'}</button>
+                <button class="mail-btn" data-op="${t.starred ? 'unstar' : 'star'}">${t.starred ? '★ Unstar' : '☆ Star'}</button>
                 <select class="modern-input" id="mailThreadLabel" style="width:auto; height:30px; font-size:0.78rem; padding:0 30px 0 10px;">
-                    <option value="">Add labelâ¦</option>${labelOptions}
+                    <option value="">Add label…</option>${labelOptions}
                 </select>
             </div>
             <div style="padding:14px 16px 6px;">
                 <h3 style="margin:0; font-size:1.15rem; word-break:break-word;">${escapeHtml(t.subject)}</h3>
                 <div>
-                    ${vendor ? `<span class="mail-chip vendor" id="mailVendorChip" title="Open vendor application">Vendor: ${escapeHtml(vendor.first_name + ' ' + vendor.last_name)} Â· ${escapeHtml(vendor.status || '')} â</span>` : ''}
-                    ${(t.labels || []).map(l => `<span class="mail-chip">${escapeHtml(l)} <a href="#" data-remove-label="${escapeHtml(l)}" style="color:inherit; text-decoration:none; margin-left:3px;" title="Remove label">Ã</a></span>`).join('')}
+                    ${vendor ? `<span class="mail-chip vendor" id="mailVendorChip" title="Open vendor application">Vendor: ${escapeHtml(vendor.first_name + ' ' + vendor.last_name)} · ${escapeHtml(vendor.status || '')} ↗</span>` : ''}
+                    ${(t.labels || []).map(l => `<span class="mail-chip">${escapeHtml(l)} <a href="#" data-remove-label="${escapeHtml(l)}" style="color:inherit; text-decoration:none; margin-left:3px;" title="Remove label">×</a></span>`).join('')}
                 </div>
             </div>
             <div id="mailMessages">
@@ -3157,7 +3157,7 @@ bel>
                         <div class="mail-msg-head">
                             <div style="min-width:0;">
                                 <div class="mail-msg-from">${escapeHtml(mailDisplayName(m.from))}</div>
-                                <div class="mail-msg-meta recipients">${escapeHtml(m.from)}<br>to ${escapeHtml(m.to)}${m.cc ? ' Â· cc ' + escapeHtml(m.cc) : ''}</div>
+                                <div class="mail-msg-meta recipients">${escapeHtml(m.from)}<br>to ${escapeHtml(m.to)}${m.cc ? ' · cc ' + escapeHtml(m.cc) : ''}</div>
                                 <div class="mail-msg-snippet">${escapeHtml((m.text || '').replace(/\s+/g, ' ').slice(0, 140))}</div>
                             </div>
                             <div class="mail-msg-meta" style="white-space:nowrap;">${new Date(m.date).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</div>
@@ -3165,13 +3165,13 @@ bel>
                         <div class="mail-msg-body">
                             <iframe sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox" title="Email message"></iframe>
                             ${m.attachments.length ? `<div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px;">${m.attachments.map(a =>
-                                `<button class="mail-btn" data-msg="${escapeHtml(m.id)}" data-att="${a.index}" data-name="${escapeHtml(a.name)}" data-type="${escapeHtml(a.type)}">ð ${escapeHtml(a.name)} <span style="opacity:.6">(${Math.max(1, Math.round(a.size / 1024))} KB)</span></button>`).join('')}</div>` : ''}
+                                `<button class="mail-btn" data-msg="${escapeHtml(m.id)}" data-att="${a.index}" data-name="${escapeHtml(a.name)}" data-type="${escapeHtml(a.type)}">📎 ${escapeHtml(a.name)} <span style="opacity:.6">(${Math.max(1, Math.round(a.size / 1024))} KB)</span></button>`).join('')}</div>` : ''}
                         </div>
                     </div>`).join('')}
             </div>
             <div class="mail-compose">
                 ${mailComposeToolsHtml('reply')}
-                <textarea id="mailReplyBody" class="modern-input" placeholder="Write a replyâ¦"></textarea>
+                <textarea id="mailReplyBody" class="modern-input" placeholder="Write a reply…"></textarea>
                 ${mailDesignedEditorHtml('reply')}
                 <div class="mail-attach-list" id="mailReplyAttachments"></div>
                 <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -3248,7 +3248,7 @@ bel>
     async function mailOpenAttachment(btn) {
         const original = btn.innerHTML;
         btn.disabled = true;
-        btn.textContent = 'Loadingâ¦';
+        btn.textContent = 'Loading…';
         try {
             const data = await gmailApi('attachment', { messageId: btn.dataset.msg, index: Number(btn.dataset.att) });
             const bytes = Uint8Array.from(atob(data.data), c => c.charCodeAt(0));
@@ -3279,7 +3279,7 @@ bel>
         const built = mailBuildOutgoing('reply', body, '', vendor);
         if (!built) return;
         document.querySelectorAll('.mail-compose button').forEach(b => b.disabled = true);
-        showToast('Sendingâ¦');
+        showToast('Sending…');
         try {
             const attachments = await mailEncodeAttachments('reply');
             await gmailApi('reply', { threadId: t.id, body: built.text, html: built.html, replyAll, attachments });
@@ -3309,9 +3309,9 @@ bel>
             .map(([id, t]) => `<option value="${escapeHtml(id)}">${escapeHtml(t.name || id)}</option>`).join('');
         return `<div class="mail-compose-tools">
             <select class="modern-input" id="mailTpl-${key}" onchange="mailApplyTemplate('${key}', this.value)" title="Fill from an email template">
-                <option value="">Use a templateâ¦</option>${tpls}
+                <option value="">Use a template…</option>${tpls}
             </select>
-            <label class="mail-btn" style="display:inline-flex; align-items:center;" title="Attach files">ð Attach
+            <label class="mail-btn" style="display:inline-flex; align-items:center;" title="Attach files">📎 Attach
                 <input type="file" multiple style="display:none;" onchange="mailAddFiles('${key}', this.files); this.value='';">
             </label>
             <label class="mail-check" title="Write and send in the same branded layout as the Brevo market emails"><input type="checkbox" id="mailBranded-${key}" onchange="mailSetBranded('${key}', this.checked)"> Market design</label>
@@ -3324,7 +3324,7 @@ bel>
         mailRenderAttachments(key);
     }
 
-    // The same editable email as Settings â Email Templates / Custom Email: banner, heading,
+    // The same editable email as Settings → Email Templates / Custom Email: banner, heading,
     // badge and QR around a rich editor with variable chips. The textarea stays the backing store.
     function mailDesignedEditorHtml(key) {
         const richId = 'mailRich-' + key, taId = mailComposerIds[key].body;
@@ -3448,7 +3448,7 @@ bel>
         const c = mailComposers[key];
         Array.from(fileList || []).forEach(file => c.files.push({ name: file.name, size: file.size, type: file.type, file }));
         const total = c.files.reduce((n, f) => n + (f.size || 0), 0);
-        if (total > MAIL_ATTACH_MAX_BYTES) showToast('Attachments are over 20 MB â Gmail will reject this email.');
+        if (total > MAIL_ATTACH_MAX_BYTES) showToast('Attachments are over 20 MB — Gmail will reject this email.');
         mailRenderAttachments(key);
     }
 
@@ -3461,7 +3461,7 @@ bel>
         const el = document.getElementById(mailComposerIds[key].list);
         if (!el) return;
         el.innerHTML = mailComposers[key].files.map((f, i) =>
-            `<span class="mail-attach-chip">ð ${escapeHtml(f.name)}${f.size ? ` <span style="opacity:.6">(${formatAttachmentSize(f.size)})</span>` : ''}<button type="button" title="Remove" onclick="mailRemoveFile('${key}', ${i})">Ã</button></span>`
+            `<span class="mail-attach-chip">📎 ${escapeHtml(f.name)}${f.size ? ` <span style="opacity:.6">(${formatAttachmentSize(f.size)})</span>` : ''}<button type="button" title="Remove" onclick="mailRemoveFile('${key}', ${i})">×</button></span>`
         ).join('');
     }
 
@@ -3485,7 +3485,7 @@ bel>
             out.push({ name: f.name, type: blob.type || f.type || 'application/octet-stream', data: toBase64(await blob.arrayBuffer()) });
         }
         const total = out.reduce((n, a) => n + a.data.length * 0.75, 0);
-        if (total > MAIL_ATTACH_MAX_BYTES) throw new Error('Attachments are over 20 MB â remove some and try again.');
+        if (total > MAIL_ATTACH_MAX_BYTES) throw new Error('Attachments are over 20 MB — remove some and try again.');
         return out;
     }
 
@@ -3506,7 +3506,7 @@ bel>
         const id = vendor ? vendor.id : '';
         const urls = { confirm: `${baseUrl}?confirm=${id}`, decline: `${baseUrl}?decline=${id}`, powConfirm: `${baseUrl}?confirm_power=${id}`, powDecline: `${baseUrl}?decline_power=${id}` };
         if (usesLinks && (baseUrl.startsWith('file:') || baseUrl.includes('localhost'))) {
-            showToast("Set the System Public URL in Settings first â confirm links would be broken.");
+            showToast("Set the System Public URL in Settings first — confirm links would be broken.");
             return null;
         }
 
@@ -3575,8 +3575,8 @@ bel>
         const built = mailBuildOutgoing(key, body, subject, vendor);
         if (!built) return;
         const files = mailComposers[key].files.map(f => f.name);
-        document.getElementById('emailPreviewSubject').innerText = (key === 'reply' ? subject : built.subject || '(no subject)') + (files.length ? '  Â·  ð ' + files.join(', ') : '');
-        document.getElementById('emailPreviewTitle').innerText = 'Preview â not sent yet';
+        document.getElementById('emailPreviewSubject').innerText = (key === 'reply' ? subject : built.subject || '(no subject)') + (files.length ? '  ·  📎 ' + files.join(', ') : '');
+        document.getElementById('emailPreviewTitle').innerText = 'Preview — not sent yet';
         document.getElementById('emailPreviewFrame').srcdoc = built.html;
         document.getElementById('emailPreviewModal').style.display = 'flex';
     }
@@ -3587,7 +3587,7 @@ bel>
         mailState.openThread = null;
         document.querySelectorAll('#mailList .mail-row.open').forEach(r => r.classList.remove('open'));
         document.getElementById('mailDetail').innerHTML = `
-            <div class="mail-pane-head"><button class="mail-btn mail-back" onclick="mailCloseThread()">â Back</button><strong>New email</strong></div>
+            <div class="mail-pane-head"><button class="mail-btn mail-back" onclick="mailCloseThread()">← Back</button><strong>New email</strong></div>
             <div class="mail-compose" style="border-top:none;">
                 <input id="mailComposeTo" class="modern-input" placeholder="To (separate multiple with commas)" value="${escapeHtml(to)}" onchange="if (document.getElementById('mailDesigned-new')?.classList.contains('on')) mailUpdateLiveChrome('new')">
                 <input id="mailComposeCc" class="modern-input" placeholder="Cc (optional)">
@@ -3618,7 +3618,7 @@ bel>
         if (!built) return;
         const btn = document.getElementById('mailComposeSend');
         btn.disabled = true;
-        showToast('Sendingâ¦');
+        showToast('Sending…');
         try {
             const attachments = await mailEncodeAttachments('new');
             await gmailApi('send', { to, cc, subject: built.subject, body: built.text, html: built.html, attachments });
@@ -3676,7 +3676,7 @@ bel>
     }
 
     // --- AUTO-CATEGORIZER ENGINE ---
-    // Kept intentionally small â only ever bucket vendors into one of these five
+    // Kept intentionally small — only ever bucket vendors into one of these five
     // (Power is handled separately via the needs_power flag, not a description keyword).
     const CATEGORY_MAP = {
         'Food': ['cookies', 'baked goods', 'brownies', 'drinks', 'coffee', 'lemonade', 'candy', 'snack', 'snacks', 'food', 'bread', 'cakes', 'pastries', 'dessert', 'tea', 'juice', 'smoothie', 'granola', 'chips', 'popcorn', 'chocolate', 'fudge', 'caramel', 'truffles', 'cupcake', 'donuts', 'muffins', 'energy bar', 'gummies', 'treat', 'bake', 'baked', 'edible', 'homemade food'],
@@ -3793,7 +3793,7 @@ bel>
                     await new Promise(r => setTimeout(r, delayMs));
                     continue;
                 }
-                // All retries exhausted â set global cooldown so other callers back off
+                // All retries exhausted — set global cooldown so other callers back off
                 const retryAfterMs = parseRetryAfterMs(res.headers.get('Retry-After'));
                 OPENROUTER_RATE_LIMIT_UNTIL = Date.now() + (retryAfterMs || 30000);
                 console.warn(`OpenRouter rate limit persisted after ${max429Retries} retries. Cooling down for ${Math.ceil((retryAfterMs || 30000) / 1000)}s.`);
@@ -4072,11 +4072,11 @@ bel>
     }
 
     const DEFAULTS = {
-        approved: { subj: "CAB Student Market: You're Approved!", body: "Hello {{FIRST}}!\n\nCongratulations, your application for {{MARKET_NAME}} has been APPROVED!\n\nWe are so excited to have you showcase your items at the market.\n\n**Please click a link below to confirm your status by {{CONFIRM_DEADLINE}}:**\n{{CONFIRM_LINK}}\n{{DECLINE_LINK}}\n\nMore details regarding setup time, maps, and rules will follow closer to the event date.\n\nâ CAB Student Market Team" },
-        power: { subj: "CAB Student Market: Approved (Power Access)", body: "Hello {{FIRST}}!\n\nCongratulations, your application for {{MARKET_NAME}} has been APPROVED!\n\nWe have noted your request for electricity and have secured a spot for you near a power source. Please ensure you bring your own extension cords.\n\n**Please click a link below to confirm your status by {{CONFIRM_DEADLINE}}:**\n{{CONFIRM_LINK}}\n{{DECLINE_LINK}}\n\n**Do you still need power?**\n{{POWER_CONFIRM_LINK}}\n{{POWER_DECLINE_LINK}}\n\nMore details will follow closer to the event date.\n\nâ CAB Student Market Team" },
-        power_denied: { subj: "CAB Student Market: Approved (No Power Available)", body: "Hello {{FIRST}}!\n\nCongratulations, your application for {{MARKET_NAME}} has been APPROVED!\n\nWhile we would love to accommodate your request for power, unfortunately, all electricity spaces have been filled. You are still approved to participate, but you will not have access to a power source.\n\n**Please click a link below to confirm your status by {{CONFIRM_DEADLINE}}:**\n{{CONFIRM_LINK}}\n{{DECLINE_LINK}}\n\nMore details will follow closer to the event date.\n\nâ CAB Student Market Team" },
-        denied: { subj: "CAB Student Market Application Update", body: "Hello {{FIRST}},\n\nThank you so much for applying to {{MARKET_NAME}}.\n\nUnfortunately, due to overwhelming demand and limited space, we are unable to accept your application at this time.\n\nWe highly encourage you to apply for our future markets!\n\nâ CAB Student Market Team" },
-        custom: { subj: "Important Update from CAB Student Market", body: "Hello {{FIRST}},\n\n[Type your custom mass email message here]\n\nâ CAB Student Market Team" }
+        approved: { subj: "CAB Student Market: You're Approved!", body: "Hello {{FIRST}}!\n\nCongratulations, your application for {{MARKET_NAME}} has been APPROVED!\n\nWe are so excited to have you showcase your items at the market.\n\n**Please click a link below to confirm your status by {{CONFIRM_DEADLINE}}:**\n{{CONFIRM_LINK}}\n{{DECLINE_LINK}}\n\nMore details regarding setup time, maps, and rules will follow closer to the event date.\n\n– CAB Student Market Team" },
+        power: { subj: "CAB Student Market: Approved (Power Access)", body: "Hello {{FIRST}}!\n\nCongratulations, your application for {{MARKET_NAME}} has been APPROVED!\n\nWe have noted your request for electricity and have secured a spot for you near a power source. Please ensure you bring your own extension cords.\n\n**Please click a link below to confirm your status by {{CONFIRM_DEADLINE}}:**\n{{CONFIRM_LINK}}\n{{DECLINE_LINK}}\n\n**Do you still need power?**\n{{POWER_CONFIRM_LINK}}\n{{POWER_DECLINE_LINK}}\n\nMore details will follow closer to the event date.\n\n– CAB Student Market Team" },
+        power_denied: { subj: "CAB Student Market: Approved (No Power Available)", body: "Hello {{FIRST}}!\n\nCongratulations, your application for {{MARKET_NAME}} has been APPROVED!\n\nWhile we would love to accommodate your request for power, unfortunately, all electricity spaces have been filled. You are still approved to participate, but you will not have access to a power source.\n\n**Please click a link below to confirm your status by {{CONFIRM_DEADLINE}}:**\n{{CONFIRM_LINK}}\n{{DECLINE_LINK}}\n\nMore details will follow closer to the event date.\n\n– CAB Student Market Team" },
+        denied: { subj: "CAB Student Market Application Update", body: "Hello {{FIRST}},\n\nThank you so much for applying to {{MARKET_NAME}}.\n\nUnfortunately, due to overwhelming demand and limited space, we are unable to accept your application at this time.\n\nWe highly encourage you to apply for our future markets!\n\n– CAB Student Market Team" },
+        custom: { subj: "Important Update from CAB Student Market", body: "Hello {{FIRST}},\n\n[Type your custom mass email message here]\n\n– CAB Student Market Team" }
     };
 
     // LOGIN LOGIC
@@ -4232,7 +4232,7 @@ bel>
                 const orInput = document.getElementById('openRouterKeyInput');
                 if (orInput) orInput.value = OPENROUTER_API_KEY;
             } else {
-                // No API key configured â AI features will be skipped gracefully
+                // No API key configured — AI features will be skipped gracefully
                 OPENROUTER_API_KEY = '';
             }
         } else {
@@ -4391,21 +4391,21 @@ bel>
                 comments = comments.filter(c => c.type !== 'ai_analysis');
             }
 
-            let licenseOcrResult = "â ï¸ Failed to verify.";
+            let licenseOcrResult = "⚠️ Failed to verify.";
 
             if (!vendor.food_license_link || vendor.food_license_link.trim() === '') {
-                licenseOcrResult = "ð¨ Claimed food license, but no file provided.";
+                licenseOcrResult = "🚨 Claimed food license, but no file provided.";
             } else if (vendor.food_license_link.includes('drive.google.com')) {
-                licenseOcrResult = "â ï¸ Cannot auto-scan Google Drive links. Manual check required.";
+                licenseOcrResult = "⚠️ Cannot auto-scan Google Drive links. Manual check required.";
             } else {
                 const fileExt = vendor.food_license_link.toLowerCase().split('.').pop().split('?')[0];
                 const isImage = ['jpg', 'jpeg', 'png', 'gif', 'webp'].includes(fileExt);
                 const isPdf = fileExt === 'pdf';
 
                 if (isPdf) {
-                    licenseOcrResult = "â ï¸ PDF detected - AI cannot scan PDFs. Manual verification required.";
+                    licenseOcrResult = "⚠️ PDF detected - AI cannot scan PDFs. Manual verification required.";
                 } else if (!isImage) {
-                    licenseOcrResult = `â ï¸ File type .${fileExt.toUpperCase()} not supported for AI scan. Manual check needed.`;
+                    licenseOcrResult = `⚠️ File type .${fileExt.toUpperCase()} not supported for AI scan. Manual check needed.`;
                 }
             }
 
@@ -4457,7 +4457,7 @@ bel>
                             clearTimeout(retryTimeoutId);
 
                             if (visionRes.status === 404) {
-                                licenseOcrResult = "â ï¸ AI endpoint unavailable (404).";
+                                licenseOcrResult = "⚠️ AI endpoint unavailable (404).";
                                 break;
                             }
 
@@ -4467,11 +4467,11 @@ bel>
                                 const vJson = JSON.parse(rawV);
 
                                 if (!vJson.is_valid_license) {
-                                    licenseOcrResult = `ð¨ Invalid or Unreadable License (${vJson.notes}).`;
+                                    licenseOcrResult = `🚨 Invalid or Unreadable License (${vJson.notes}).`;
                                 } else if (vJson.is_expired) {
-                                    licenseOcrResult = `ð¨ Food License is EXPIRED! (Expired on ${vJson.expiration_date}).`;
+                                    licenseOcrResult = `🚨 Food License is EXPIRED! (Expired on ${vJson.expiration_date}).`;
                                 } else {
-                                    licenseOcrResult = `â Food License is Valid (Expires: ${vJson.expiration_date}).`;
+                                    licenseOcrResult = `✅ Food License is Valid (Expires: ${vJson.expiration_date}).`;
                                 }
                                 lastApiError = null;
                                 break;
@@ -4480,7 +4480,7 @@ bel>
                             } else {
                                 lastApiError = `HTTP ${visionRes.status}`;
                                 if (attempt === MAX_RETRIES) {
-                                    licenseOcrResult = "â ï¸ API failed to scan license image.";
+                                    licenseOcrResult = "⚠️ API failed to scan license image.";
                                 }
                             }
                         } catch (retryErr) {
@@ -4488,14 +4488,14 @@ bel>
                             if (retryErr.message === "auth_error") throw retryErr;
                             lastApiError = retryErr;
                             if (attempt === MAX_RETRIES) {
-                                licenseOcrResult = retryErr.name === "AbortError" ? "â ï¸ Image scan timed out." : "â ï¸ API failed to scan license image.";
+                                licenseOcrResult = retryErr.name === "AbortError" ? "⚠️ Image scan timed out." : "⚠️ API failed to scan license image.";
                             }
                         }
                     }
                 } catch (e) {
                     console.error("Vision OCR Error:", e);
                     if (e.message === "auth_error") throw e;
-                    licenseOcrResult = "â ï¸ System error while scanning license image.";
+                    licenseOcrResult = "⚠️ System error while scanning license image.";
                 }
                 }
             }
@@ -4539,7 +4539,7 @@ bel>
                     aiBox.innerHTML = `
                         <div style="display: flex; justify-content: space-between; align-items: center;">
                             <div style="font-size: 0.85rem; color: #f87171; font-weight: 600; display: flex; align-items: center; gap: 8px;">
-                                â ï¸ Scan Error: ${errMsg}
+                                ⚠️ Scan Error: ${errMsg}
  
                            </div>
                             <button onclick="forceAIRescan('${passedVendor.id}')" class="btn-action" style="padding: 6px 12px; font-size: 0.75rem; background: rgba(248, 113, 113, 0.2); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.4);">Retry</button>
@@ -4600,7 +4600,7 @@ bel>
             `;
             aiBox.style.display = 'block';
         } else if (vendor.aiData && vendor.aiData.license_status) {
-            let isGood = vendor.aiData.license_status.includes('â');
+            let isGood = vendor.aiData.license_status.includes('✅');
             let lColor = isGood ? '#4ade80' : '#f87171';
             let lBg = isGood ? 'rgba(74, 222, 128, 0.1)' : 'rgba(248, 113, 113, 0.1)';
             let lBorder = isGood ? 'rgba(74, 222, 128, 0.3)' : 'rgba(248, 113, 113, 0.3)';
@@ -4608,9 +4608,9 @@ bel>
             aiBox.innerHTML = `
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
                     <div style="font-size: 0.75rem; color: #60a5fa; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; gap: 6px;">
-                        â¨ Auto-Scan
+                        ✨ Auto-Scan
                     </div>
-                    <button onclick="forceAIRescan('${vendor.id}')" title="Force Rescan" style="background:none; border:none; color:#60a5fa; cursor:pointer; opacity:0.3; font-size:1.1rem; padding:0; transition:0.2s; line-height:1;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.3">â»</button>
+                    <button onclick="forceAIRescan('${vendor.id}')" title="Force Rescan" style="background:none; border:none; color:#60a5fa; cursor:pointer; opacity:0.3; font-size:1.1rem; padding:0; transition:0.2s; line-height:1;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.3">↻</button>
                 </div>
                 <div style="padding: 12px 15px; border-radius: 16px; background: ${lBg}; border: 1px solid ${lBorder}; color: ${lColor}; font-size: 0.9rem; font-weight: 700;">
                     ${vendor.aiData.license_status}
@@ -4622,7 +4622,7 @@ bel>
             aiBox.innerHTML = `
                 <div style="display: flex; justify-content: space-between; align-items: center;">
                     <div style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600; display: flex; align-items: center; gap: 8px;">
-                        â¨ Food License not scanned yet.
+                        ✨ Food License not scanned yet.
                     </div>
                     <button onclick="forceAIRescan('${vendor.id}')" class="btn-action" style="padding: 6px 12px; font-size: 0.75rem; background: rgba(96, 165, 250, 0.2); color: #60a5fa; border: 1px solid rgba(96, 165, 250, 0.4);">Scan Now</button>
                 </div>
@@ -4930,7 +4930,7 @@ bel>
     // --- 3 STRIKES LATE POLICY ---
     let previousStrikes = {}; // Track previous state to detect new strikes
     // Vendor emails come back from the DB (and get typed into applications) in all sorts of
-    // casing â profiles.js keys its map by lowercased+trimmed email, so vendorStrikes/
+    // casing — profiles.js keys its map by lowercased+trimmed email, so vendorStrikes/
     // strikeOverrides must use the same normalized key or lookups silently miss.
     function normalizeStrikeEmail(email) {
         return (email || '').toLowerCase().trim();
@@ -4961,7 +4961,7 @@ bel>
                     const emailKey = normalizeStrikeEmail(app.preferred_email);
 
                     // If they applied AFTER the close deadline for that specific event, mark it as a
-                    // strike â unless an admin has manually forgiven this vendor+event pair.
+                    // strike — unless an admin has manually forgiven this vendor+event pair.
                     const forgiven = (strikeOverrides[emailKey] || []).includes(ev.name);
                     if (appDate > closeDate && !forgiven) {
                         if (!window.vendorStrikes[emailKey]) {
@@ -4971,7 +4971,7 @@ bel>
                             window.vendorStrikes[emailKey].push(ev.name);
                         }
 
-                        // Check if this is a NEW strike (didn't exist before) â fire custom automations
+                        // Check if this is a NEW strike (didn't exist before) → fire custom automations
                         const prevCount = previousStrikes[emailKey]?.length || 0;
                         const newCount = window.vendorStrikes[emailKey].length;
                         if (newCount > prevCount) {
@@ -5106,13 +5106,13 @@ bel>
             let btnHtml = '';
             // Show check-in button for approved vendors (regardless of confirmation) or already checked in
             if (v.status === 'Approved' || v.status === 'Checked In') {
-                btnHtml = `<button class="btn-action" style="padding: 6px 16px; font-size: 0.8rem; white-space: nowrap; ${v.status === 'Checked In' ? 'background:var(--gradient-success)' : ''}" onclick="checkIn('${v.id}', false, this)">${v.status === 'Checked In' ? 'â IN' : 'MARK IN'}</button>`;
+                btnHtml = `<button class="btn-action" style="padding: 6px 16px; font-size: 0.8rem; white-space: nowrap; ${v.status === 'Checked In' ? 'background:var(--gradient-success)' : ''}" onclick="checkIn('${v.id}', false, this)">${v.status === 'Checked In' ? '✓ IN' : 'MARK IN'}</button>`;
             } else {
                 btnHtml = `<span style="color: #f87171; font-size: 0.8rem; font-weight: bold; text-transform: uppercase; padding-right: 10px;">${v.status}</span>`;
             }
 
             const inTime = v.status === 'Checked In' ? formatCheckInTime(v.checked_in_at) : '';
-            d.innerHTML = `<div><strong>${v.first_name} ${v.last_name}</strong><br><small style="color:var(--text-muted);">${foodBadge}${powerBadge} ID: ${v.student_id || 'N/A'}${inTime ? ` Â· In at ${inTime}` : ''}</small></div>${btnHtml}`;
+            d.innerHTML = `<div><strong>${v.first_name} ${v.last_name}</strong><br><small style="color:var(--text-muted);">${foodBadge}${powerBadge} ID: ${v.student_id || 'N/A'}${inTime ? ` · In at ${inTime}` : ''}</small></div>${btnHtml}`;
             res.appendChild(d);
         });
     }
@@ -5545,8 +5545,8 @@ bel>
         });
 
         // calculateStrikes() only looks at emails belonging to the CURRENTLY ACTIVE market's
-        // vendor roster (currentData.vendors), so a vendor who isn't in that roster â because
-        // they applied to a different market than whichever one happens to be active â loses
+        // vendor roster (currentData.vendors), so a vendor who isn't in that roster — because
+        // they applied to a different market than whichever one happens to be active — loses
         // their window.vendorStrikes entry the moment you switch markets, even though this
         // Profiles view (which spans every market in the lookback window) still lists them.
         // Recompute strikes here from the same cross-market `data` this function already
@@ -5576,7 +5576,7 @@ bel>
         document.getElementById('loader').style.display = 'none';
     }
 
-    // ââ Profiles âº Revenue ââ
+    // ── Profiles › Revenue ──
     // Totals the Form Builder question that asks for the last CAB market a vendor
     // did and roughly what they earned there (e.g. "1000 by to summer").
     let profilesTab = 'list';
@@ -5595,7 +5595,7 @@ bel>
         return (formConfig.questions || []).filter(q => q.type !== 'section_header' && /revenue|earned|how much .*(make|made)/i.test(`${q.label || ''} ${q.hint || ''}`));
     }
 
-    // "$1,200 at Fall Fest" â { amount: 1200, market: "Fall Fest" }; "N/A" â { amount: null }
+    // "$1,200 at Fall Fest" → { amount: 1200, market: "Fall Fest" }; "N/A" → { amount: null }
     function parseRevenueAnswer(raw) {
         const text = String(raw || '').trim();
         if (!text) return { amount: null, market: '' };
@@ -5608,12 +5608,12 @@ bel>
             const before = text.slice(Math.max(0, m.index - 12), m.index).toLowerCase();
             const isYear = !m[1] && !m[3] && /^\d{4}$/.test(m[2]) && value >= 2015 && value <= 2035;
             const yearContext = isYear && (/(spring|summer|fall|autumn|winter|market|holiday|christmas|valentine)\s*'?$/.test(before.trim()) || /^\s*(spring|summer|fall|autumn|winter|market)/i.test(text.slice(m.index + m[0].length, m.index + m[0].length + 10)));
-            tokens.push({ value, start: m.index, end: m.index + m[0].length, dollar: !!m[1], isYear, yearContext, rangeNext: /^\s*(-|â|to)\s*\$?\d/i.test(text.slice(m.index + m[0].length)) });
+            tokens.push({ value, start: m.index, end: m.index + m[0].length, dollar: !!m[1], isYear, yearContext, rangeNext: /^\s*(-|–|to)\s*\$?\d/i.test(text.slice(m.index + m[0].length)) });
         }
         let picks = tokens.filter(t => t.dollar);
         if (!picks.length) picks = tokens.filter(t => !t.yearContext);
         if (!picks.length) return { amount: null, market: '' };
-        // "800-1000" â average of the range
+        // "800-1000" → average of the range
         let amount = picks[0].value;
         const idx = tokens.indexOf(picks[0]);
         if (picks[0].rangeNext && tokens[idx + 1]) amount = (picks[0].value + tokens[idx + 1].value) / 2;
@@ -5625,7 +5625,7 @@ bel>
         let t = text;
         [...amountTokens].sort((a, b) => b.start - a.start).forEach(tok => { t = t.slice(0, tok.start) + ' ' + t.slice(tok.end); });
         t = t.replace(/\b(approx(imately)?|about|around|roughly|maybe|probably|estimated|est|i|we|made|earned|make|earn|revenue|profit|dollars?|usd|total|at|by|in|from|for|the|was|of|and|about|around|like|cab|student|last|my|it|to)\b/gi, ' ')
-             .replace(/[$~â:;,.!?()\-â\/]+/g, ' ')
+             .replace(/[$~≈:;,.!?()\-–\/]+/g, ' ')
              .replace(/\s+/g, ' ').trim();
         return t.replace(/\w\S*/g, w => w[0].toUpperCase() + w.slice(1).toLowerCase());
     }
@@ -5636,7 +5636,7 @@ bel>
         const note = document.getElementById('revQuestionNote');
         if (!questions.length) {
             revenueRows = [];
-            note.textContent = 'No Form Builder question mentions revenue yet. Add one (e.g. "â¦the approximate amount of revenue you earned at that market") and answers will be totaled here.';
+            note.textContent = 'No Form Builder question mentions revenue yet. Add one (e.g. "…the approximate amount of revenue you earned at that market") and answers will be totaled here.';
             renderRevenueTab();
             return;
         }
@@ -5735,14 +5735,14 @@ v => {
         document.getElementById('revenueTableBody').innerHTML = list.length
             ? list.map(r => {
                 const countedCell = r.amount === null ? '<span class="tag yellow">No amount</span>'
-                    : r.duplicate ? `<span class="tag" title="Same vendor, market and amount as another application">Repeat Â· ${money(r.amount)}</span>`
+                    : r.duplicate ? `<span class="tag" title="Same vendor, market and amount as another application">Repeat · ${money(r.amount)}</span>`
                     : money(r.amount);
                 return `
                 <tr class="${r.amount === null || r.duplicate ? 'rev-skip' : ''}">
                     <td><div class="vendor-name">${escapeHtml(r.name)}</div><div class="vendor-sub">${escapeHtml(r.email)}</div></td>
-                    <td>${r.market ? escapeHtml(r.market) : '<span class="label-only">â</span>'}</td>
+                    <td>${r.market ? escapeHtml(r.market) : '<span class="label-only">—</span>'}</td>
                     <td class="rev-answer">${escapeHtml(r.answer)}</td>
-                    <td>${escapeHtml(r.appliedTo) || '<span class="label-only">â</span>'}</td>
+                    <td>${escapeHtml(r.appliedTo) || '<span class="label-only">—</span>'}</td>
                     <td class="rev-amount">${countedCell}</td>
                 </tr>`;
             }).join('')
@@ -5793,7 +5793,7 @@ v => {
                         const n = getTotalStrikeCount(p.originalEmail);
                         return n > 0
                             ? `<span class="status-badge" style="background: rgba(248, 113, 113, 0.1); color: #f87171;">${n} Strike${n === 1 ? '' : 's'}</span>`
-                            : '<span style="color:var(--text-muted);">â</span>';
+                            : '<span style="color:var(--text-muted);">—</span>';
                     })()}</td>
                 </tr>
             `).join('');
@@ -5834,8 +5834,8 @@ v => {
         } else {
             strikesContainer.style.borderColor = 'rgba(248, 113, 113,0.3)';
             strikesContainer.style.background = 'rgba(248, 113, 113,0.05)';
-            const lateListHtml = strikesArr.map(eventName => `<div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom: 6px;"><span style="color: #f87171; font-size: 0.9rem; font-weight: bold;">ð¨ Late to: ${eventName}</span><button onclick="removeStrike('${email}', '${eventName.replace(/'/g, "\\'")}')" style="background:none; color:#f87171; font-size:0.7rem; font-weight:700; padding:4px 8px; border-radius:6px; cursor:pointer; white-space:nowrap;" title="Remove this strike">Remove</button></div>`).join('');
-            const manualListHtml = manualStrikesArr.map(s => `<div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom: 6px;"><span style="color: #fbbf24; font-size: 0.9rem; font-weight: bold;">â ï¸ ${s.reason} <span style="color:var(--text-muted); font-weight:normal; font-size:0.8rem;">â ${s.addedBy}, ${formatCommentDate(s.addedAt)}</span></span><button onclick="removeManualStrike('${email}', '${s.id}')" style="background:none; color:#f87171; font-size:0.7rem; font-weight:700; padding:4px 8px; border-radius:6px; cursor:pointer; white-space:nowrap;" title="Remove this strike">Remove</button></div>`).join('');
+            const lateListHtml = strikesArr.map(eventName => `<div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom: 6px;"><span style="color: #f87171; font-size: 0.9rem; font-weight: bold;">🚨 Late to: ${eventName}</span><button onclick="removeStrike('${email}', '${eventName.replace(/'/g, "\\'")}')" style="background:none; color:#f87171; font-size:0.7rem; font-weight:700; padding:4px 8px; border-radius:6px; cursor:pointer; white-space:nowrap;" title="Remove this strike">Remove</button></div>`).join('');
+            const manualListHtml = manualStrikesArr.map(s => `<div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom: 6px;"><span style="color: #fbbf24; font-size: 0.9rem; font-weight: bold;">⚠️ ${s.reason} <span style="color:var(--text-muted); font-weight:normal; font-size:0.8rem;">— ${s.addedBy}, ${formatCommentDate(s.addedAt)}</span></span><button onclick="removeManualStrike('${email}', '${s.id}')" style="background:none; color:#f87171; font-size:0.7rem; font-weight:700; padding:4px 8px; border-radius:6px; cursor:pointer; white-space:nowrap;" title="Remove this strike">Remove</button></div>`).join('');
             strikesContainer.innerHTML = `${addStrikeBtnHtml}<div style="margin-bottom: 12px; font-weight: 800; color: #f87171;">Total Strikes: ${totalStrikeCount}</div>${lateListHtml}${manualListHtml}`;
         }
 
@@ -6070,17 +6070,17 @@ v => {
         if (type === 'success') {
             box.style.borderColor = '#4ade80';
             titleEl.style.color = '#4ade80';
-            icon.innerText = 'â';
+            icon.innerText = '✓';
             msgEl.style.color = '#4ade80';
         } else if (type === 'warning') {
             box.style.borderColor = '#fbbf24';
             titleEl.style.color = '#fbbf24';
-            icon.innerText = 'â ';
+            icon.innerText = '⚠';
             msgEl.style.color = '#fbbf24';
         } else if (type === 'error') {
             box.style.borderColor = '#f87171';
             titleEl.style.color = '#f87171';
-            icon.innerText = 'â';
+            icon.innerText = '✕';
             msgEl.style.color = '#f87171';
         }
 
@@ -6140,13 +6140,13 @@ v => {
         
         if (el) { 
             el.style.background = newStatus === 'Checked In' ? 'var(--gradient-success)' : ''; 
-            el.innerText = newStatus === 'Checked In' ? 'â IN' : 'MARK IN'; 
+            el.innerText = newStatus === 'Checked In' ? '✓ IN' : 'MARK IN'; 
         }
         
         const checkedInAt = newStatus === 'Checked In' ? new Date().toISOString() : null;
         const { error: ciErr } = await _supabase.from('vendors').update({ status: newStatus, checked_in_at: checkedInAt }).eq('id', id);
         if (ciErr) {
-            // checked_in_at column not added yet (migration 20261028000000) â still record the check-in
+            // checked_in_at column not added yet (migration 20261028000000) — still record the check-in
             console.warn('checked_in_at not saved:', ciErr.message);
             await _supabase.from('vendors').update({ status: newStatus }).eq('id', id);
         }
@@ -6400,8 +6400,8 @@ v => {
             const isIn = v.status === 'Checked In';
             const inTime = isIn ? formatCheckInTime(v.checked_in_at) : '';
             const checkInCell = isAppr
-                ? `<button onclick="checkIn('${v.id}', false, this); event.stopPropagation();" class="btn-action btn-checkin ${isIn ? 'in' : ''}"${inTime ? ` title="Checked in ${inTime}"` : ''}>${isIn ? 'â Arrived' : 'Mark In'}</button>${inTime ? `<div class="vendor-sub">${inTime}</div>` : ''}`
-                : `<span class="label-only">â</span>`;
+                ? `<button onclick="checkIn('${v.id}', false, this); event.stopPropagation();" class="btn-action btn-checkin ${isIn ? 'in' : ''}"${inTime ? ` title="Checked in ${inTime}"` : ''}>${isIn ? '✓ Arrived' : 'Mark In'}</button>${inTime ? `<div class="vendor-sub">${inTime}</div>` : ''}`
+                : `<span class="label-only">—</span>`;
 
             // Only allow resend email if they aren't pending, user is admin, and viewing a specific filter (not all applicants)
             const canEmail = currentUser.role === 'admin' && v.status !== 'Needs Review' && v.status !== 'Pending' && ['approved', 'denied', 'power'].includes(activeFilter);
@@ -6416,10 +6416,10 @@ v => {
                     <span class="avatar" style="background:${vendorAvatarColor(first + last)}">${escapeHtml(initials)}</span>
                     <div style="min-width:0;">
                         <div class="vendor-name">${escapeHtml(first)} ${escapeHtml(last)}</div>
-                        <div class="vendor-sub">#${v.appNumber}${submitDate ? ` Â· ${submitDate}` : ''}${warnTags.join('')}</div>
+                        <div class="vendor-sub">#${v.appNumber}${submitDate ? ` · ${submitDate}` : ''}${warnTags.join('')}</div>
                     </div>
                 </div></td>
-                <td class="c-cat"><div class="cat-cell">${catTags.join('') || '<span class="label-only">â</span>'}</div></td>
+                <td class="c-cat"><div class="cat-cell">${catTags.join('') || '<span class="label-only">—</span>'}</div></td>
                 <td class="c-status">${statusSelect}<span class="m-only">${responseTag}</span></td>
                 <td class="c-resp">${responseTag}</td>
                 <td class="c-email">${emailSentBadge}</td>
@@ -6437,7 +6437,7 @@ v => {
                                 <div class="color-dot" style="background: #34C759;" onclick="saveVendorColor('${v.id}', '#34C759'); event.stopPropagation();" title="Green"></div>
                                 <div class="color-dot" style="background: #0A84FF;" onclick="saveVendorColor('${v.id}', '#0A84FF'); event.stopPropagation();" title="Blue"></div>
                                 <div class="color-dot" style="background: #BF5AF2;" onclick="saveVendorColor('${v.id}', '#BF5AF2'); event.stopPropagation();" title="Purple"></div>
-                                <div class="color-dot clear" onclick="saveVendorColor('${v.id}', '#ffffff'); event.stopPropagation();" title="Clear">â</div>
+                                <div class="color-dot clear" onclick="saveVendorColor('${v.id}', '#ffffff'); event.stopPropagation();" title="Clear">✕</div>
                             </div>
                         </div>
                         <button onclick="openEditModal('${v.id}')" class="btn-icon-sq" title="Edit application">
@@ -6577,7 +6577,7 @@ v => {
         
         const submitDate = vendor.created_at ? new Date(vendor.created_at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : 'Unknown Date';
         document.getElementById('reviewName').innerText = `${vendor.first_name || ''} ${vendor.last_name || ''}`.trim();
-        document.getElementById('reviewAppliedDate').innerText = `App #${vendor.appNumber} Â· Applied ${submitDate}`;
+        document.getElementById('reviewAppliedDate').innerText = `App #${vendor.appNumber} · Applied ${submitDate}`;
         const reviewAvatar = document.getElementById('reviewAvatar');
         reviewAvatar.style.background = vendorAvatarColor((vendor.first_name || '') + (vendor.last_name || ''));
         reviewAvatar.innerText = (((vendor.first_name || '?')[0]) + ((vendor.last_name || '')[0] || '')).toUpperCase();
@@ -6594,7 +6594,7 @@ v => {
         const duplicateApps = currentData.vendors.filter(v => v.id !== vendor.id && (v.preferred_email || '').toLowerCase() === (vendor.preferred_email || '').toLowerCase());
         
         if (duplicateApps.length > 0) {
-            let dupHtml = `<div class="review-field-label" style="color: #f87171;">ð¨ Duplicate Applications Found (${duplicateApps.length})</div>`;
+            let dupHtml = `<div class="review-field-label" style="color: #f87171;">🚨 Duplicate Applications Found (${duplicateApps.length})</div>`;
             
             duplicateApps.forEach(dup => {
                 const dupDate = dup.created_at ? new Date(dup.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : 'Unknown Date';
@@ -6622,7 +6622,7 @@ v => {
                             <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: bold;">${dupDate}</span>
                         </div>
                         ${diffText}
-                        <div style="margin-top: 10px; font-size: 0.8rem; font-weight: bold; color: #60a5fa;">Click to jump to this version â</div>
+                        <div style="margin-top: 10px; font-size: 0.8rem; font-weight: bold; color: #60a5fa;">Click to jump to this version ↗</div>
                     </div>
                 `;
             });
@@ -6639,7 +6639,7 @@ v => {
         else if (vendor.status === 'Denied') tagsArray.push(`<span class="tag red">Denied</span>`);
         else tagsArray.push(`<span class="tag blue">New</span>`);
 
-        if (vendor.status === 'Checked In') tagsArray.push(`<span class="tag green">â Arrived</span>`);
+        if (vendor.status === 'Checked In') tagsArray.push(`<span class="tag green">✓ Arrived</span>`);
 
         const attState = getAttendanceState(vendor);
         if (attState === 'confirmed') tagsArray.push(`<span class="tag green">Attendance confirmed</span>`);
@@ -6664,12 +6664,12 @@ v => {
         if (pastApprovals) {
             const names = pastApprovals.map(p => p.name);
             const shown = names.slice(0, 3).join(', ') + (names.length > 3 ? ` +${names.length - 3} more` : '');
-            tagsArray.push(`<span class="tag green" title="Approved before: ${escapeHtml(names.join(', '))}">Returning vendor Â· approved for ${escapeHtml(shown)}</span>`);
+            tagsArray.push(`<span class="tag green" title="Approved before: ${escapeHtml(names.join(', '))}">Returning vendor · approved for ${escapeHtml(shown)}</span>`);
         }
 
         if (vendor.needs_power === 'Yes') tagsArray.push(`<span class="tag blue">Power requested</span>`);
 
-        // Category badge(s) â rendered as their own line directly under the applied date
+        // Category badge(s) — rendered as their own line directly under the applied date
         const hasFoodLicense = vendor.food_license && vendor.food_license.toLowerCase() === 'yes';
         const categoryBadgesArray = (vendor.autoCategories || [])
             .filter(cat => !(cat.toLowerCase().includes('food') && hasFoodLicense))
@@ -6795,7 +6795,7 @@ v => {
         const reviewTotalStrikes = document.getElementById('reviewTotalStrikes');
         if (totalStrikeCount > 0) {
             reviewTotalStrikes.style.display = 'block';
-            reviewTotalStrikes.innerText = `ð¨ Total Strikes: ${totalStrikeCount}`;
+            reviewTotalStrikes.innerText = `🚨 Total Strikes: ${totalStrikeCount}`;
         } else {
             reviewTotalStrikes.style.display = 'none';
         }
@@ -6805,7 +6805,7 @@ v => {
         if (strikes > 0) {
             reviewStrikesLabel.style.display = 'block';
             reviewStrikes.style.display = 'block';
-            reviewStrikes.innerHTML = strikesArr.map(eventName => `<div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">ð¨ Applied late to: <strong>${eventName}</strong><button onclick="removeStrike('${vendor.preferred_email}', '${eventName.replace(/'/g, "\\'")}')" style="background:none; border:1px solid rgba(248, 113, 113,0.4); color:#f87171; font-size:0.7rem; font-weight:700; padding:3px 8px; border-radius:6px; cursor:pointer; white-space:nowrap;" title="Remove this strike">Remove</button></div>`).join('');
+            reviewStrikes.innerHTML = strikesArr.map(eventName => `<div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">🚨 Applied late to: <strong>${eventName}</strong><button onclick="removeStrike('${vendor.preferred_email}', '${eventName.replace(/'/g, "\\'")}')" style="background:none; border:1px solid rgba(248, 113, 113,0.4); color:#f87171; font-size:0.7rem; font-weight:700; padding:3px 8px; border-radius:6px; cursor:pointer; white-space:nowrap;" title="Remove this strike">Remove</button></div>`).join('');
         } else {
             reviewStrikesLabel.style.display = 'none';
             reviewStrikes.style.display = 'none';
@@ -6815,7 +6815,7 @@ v => {
         if (manualStrikesArr.length === 0) {
             reviewManualStrikes.innerHTML = '<div style="color: var(--text-muted); font-size: 0.85rem;">No manual strikes.</div>';
         } else {
-            reviewManualStrikes.innerHTML = manualStrikesArr.map(s => `<div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:6px;"><span>â ï¸ <strong>${s.reason}</strong> <span style="color: var(--text-muted); font-size:0.8rem;">â ${s.addedBy}, ${formatCommentDate(s.addedAt)}</span></span><button onclick="removeManualStrike('${vendor.preferred_email}', '${s.id}')" style="background:none; color:#f87171; font-size:0.7rem; font-weight:700; padding:3px 8px; border-radius:6px; cursor:pointer; white-space:nowrap;" title="Remove this strike">Remove</button></div>`).join('');
+            reviewManualStrikes.innerHTML = manualStrikesArr.map(s => `<div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:6px;"><span>⚠️ <strong>${s.reason}</strong> <span style="color: var(--text-muted); font-size:0.8rem;">— ${s.addedBy}, ${formatCommentDate(s.addedAt)}</span></span><button onclick="removeManualStrike('${vendor.preferred_email}', '${s.id}')" style="background:none; color:#f87171; font-size:0.7rem; font-weight:700; padding:3px 8px; border-radius:6px; cursor:pointer; white-space:nowrap;" title="Remove this strike">Remove</button></div>`).join('');
         }
 
         setDetail('reviewFoodLicense', vendor.food_license);
@@ -6831,7 +6831,7 @@ v => {
             const driveId = getDriveFileId(fileUrl);
             const clickHint = `<div style="color:var(--text-muted); font-size:0.75rem; margin-top:6px;">Click to enlarge</div>`;
 
-            let previewHtml = `<a href="${fileUrl}" target="_blank" style="color:#60a5fa; font-weight:bold; display:block; margin-bottom:8px;">ð¥ Download File â</a>`;
+            let previewHtml = `<a href="${fileUrl}" target="_blank" style="color:#60a5fa; font-weight:bold; display:block; margin-bottom:8px;">📥 Download File ↗</a>`;
 
             if (isImage || driveId) {
                 previewHtml += `<img class="file-preview-trigger" src="${processImageUrl(fileUrl)}" title="Click to enlarge" style="max-width:100%; max-height:200px; border-radius:16px; border:1px solid rgba(255,255,255,0.2); object-fit:contain; cursor:zoom-in;" onerror="this.style.display='none'">${clickHint}`;
@@ -6854,12 +6854,12 @@ v => {
 
         const linkEl = document.getElementById('reviewLink');
         const linkVal = (vendor.link || '').trim();
-        // Only link real URLs/domains (e.g. "https://â¦", "etsy.com/shop/x"); handles like "@shopname" stay plain text
+        // Only link real URLs/domains (e.g. "https://…", "etsy.com/shop/x"); handles like "@shopname" stay plain text
         const looksLikeUrl = /^https?:\/\//i.test(linkVal) || (!linkVal.startsWith('@') && /^[^\s@]+\.[a-z]{2,}(\/\S*)?$/i.test(linkVal));
         if (linkVal && looksLikeUrl) {
             let validUrl = /^https?:\/\//i.test(linkVal) ? linkVal : `https://${linkVal}`;
             linkEl.classList.remove('empty');
-            linkEl.innerHTML = `<a href="${escapeHtml(validUrl)}" target="_blank" rel="noopener">${escapeHtml(linkVal)} â</a>`;
+            linkEl.innerHTML = `<a href="${escapeHtml(validUrl)}" target="_blank" rel="noopener">${escapeHtml(linkVal)} ↗</a>`;
         } else {
             setDetail('reviewLink', linkVal);
         }
@@ -6871,10 +6871,10 @@ v => {
             checkInContainer.innerHTML = `
                 <div style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px;">
                     <button type="button" class="sidebar-btn sidebar-btn-sm" style="background: ${isConfirmed ? 'rgba(74, 222, 128, 0.15)' : 'rgba(255,255,255,0.05)'};  color: ${isConfirmed ? '#4ade80' : 'var(--text-muted)'};" onclick="toggleConfirmation('${vendor.id}', ${!isConfirmed})">
-                        ${isConfirmed ? 'â Confirmed' : 'Mark Confirmed'}
+                        ${isConfirmed ? '✓ Confirmed' : 'Mark Confirmed'}
                     </button>
                     <button type="button" class="sidebar-btn sidebar-btn-sm" style="${isCheckedIn ? 'background: rgba(74, 222, 128, 0.2); color: #4ade80;' : 'background: rgba(255,255,255,0.05); color: var(--text-muted);'}" onclick="checkIn('${vendor.id}')">
-                        ${isCheckedIn ? 'â Checked In' + (vendor.checked_in_at ? ' Â· ' + formatCheckInTime(vendor.checked_in_at) : '') : 'Check In'}
+                        ${isCheckedIn ? '✓ Checked In' + (vendor.checked_in_at ? ' · ' + formatCheckInTime(vendor.checked_in_at) : '') : 'Check In'}
                     </button>
                 </div>
                 <div style="height: 1px; background: var(--glass-border); margin-bottom: 16px;"></div>
@@ -6908,7 +6908,7 @@ v => {
                     const lineColor = (i < steps.length - 1 && i < currentIdx) ? stepDisplay.color : 'rgba(255,255,255,0.08)';
                     return `<div style="display: flex; align-items: center; gap: 7px;">
                         <div style="display: flex; flex-direction: column; align-items: center;">
-                            <div style="width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.5rem; font-weight: 800; ${isActive ? `background: ${stepDisplay.color}; color: #fff;` : 'background: rgba(255,255,255,0.08); color: var(--text-muted);'}">${isActive ? 'â' : ''}</div>
+                            <div style="width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.5rem; font-weight: 800; ${isActive ? `background: ${stepDisplay.color}; color: #fff;` : 'background: rgba(255,255,255,0.08); color: var(--text-muted);'}">${isActive ? '✓' : ''}</div>
                             ${i < steps.length - 1 ? `<div style="width: 1.5px; height: 8px; background: ${lineColor};"></div>` : ''}
                         </div>
                         <span style="font-size: 0.7rem; font-weight: ${isCurrent ? '700' : '500'}; color: ${isActive ? '#fff' : 'var(--text-muted)'}; letter-spacing: 0.3px;">${stepDisplay.label}</span>
@@ -6928,7 +6928,7 @@ v => {
                             ${sentAt ? `<div style="font-size: 0.65rem; color: var(--text-muted); margin-top: 1px;">${sentAt}</div>` : ''}
                         </div>
                     </div>
-                    ${isNegative ? `<div style="font-size: 0.7rem; color: ${display.color}; font-weight: 600; padding: 6px 10px; background: rgba(0,0,0,0.2); border-radius: 12px; margin-bottom: 8px;">${deliveryStatus === 'hardBounce' ? 'Bounced â invalid address' : deliveryStatus === 'softBounce' ? 'Soft bounce â may retry' : deliveryStatus === 'blocked' ? 'Blocked by server' : 'Delivery error'}</div>` : ''}
+                    ${isNegative ? `<div style="font-size: 0.7rem; color: ${display.color}; font-weight: 600; padding: 6px 10px; background: rgba(0,0,0,0.2); border-radius: 12px; margin-bottom: 8px;">${deliveryStatus === 'hardBounce' ? 'Bounced — invalid address' : deliveryStatus === 'softBounce' ? 'Soft bounce — may retry' : deliveryStatus === 'blocked' ? 'Blocked by server' : 'Delivery error'}</div>` : ''}
                     ${verticalStepsHtml ? `<div style="margin-bottom: 10px;">${verticalStepsHtml}</div>` : ''}
                     ${waitingHtml}
                     <div style="display: flex; gap: 6px;">
@@ -6953,7 +6953,7 @@ v => {
             emailStatusContainer.innerHTML = `
                 <div style="background: var(--inset-bg); border: 1px solid var(--line); padding: 12px; border-radius: 16px; margin-bottom: 16px;">
                     <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
-                        <span style="font-size: 0.95rem;">âï¸</span>
+                        <span style="font-size: 0.95rem;">✉️</span>
                         <div style="flex:1; min-width:0;">
                             <div style="font-weight: 700; font-size: 0.75rem; color: #8E8E93; text-transform: uppercase; letter-spacing: 0.5px;">No Email Sent Yet</div>
                             <div style="font-size: 0.65rem; color: var(--text-muted); margin-top: 1px;">Send an email first to start Brevo tracking.</div>
@@ -6977,7 +6977,7 @@ v => {
         const btn = document.getElementById('refreshEmailStatusBtn');
         if (btn) { btn.innerText = 'Checking...'; btn.disabled = true; }
 
-        // Disabled â webhook updates are real-time
+        // Disabled — webhook updates are real-time
         showToast('Email status updates in real-time via webhook. No polling needed.');
         if (btn) { btn.innerText = 'Refresh'; btn.disabled = false; }
         return;
@@ -7263,7 +7263,7 @@ v => {
         }
 
         // Auto-inject the confirm/decline link into approval emails if missing
-        // Skip 'power' template â it has its own power-specific confirm buttons
+        // Skip 'power' template — it has its own power-specific confirm buttons
         if (['approved', 'power_denied'].includes(targetTemplate)) {
             if (body && !body.includes('{{CONFIRM_LINK}}')) {
                 body += "\n\n**Please click a link below to confirm your status by {{CONFIRM_DEADLINE}}:**\n{{CONFIRM_LINK}}\n{{DECLINE_LINK}}";
@@ -7280,10 +7280,10 @@ v => {
         const formatDate = (dStr) => dStr ? new Date(dStr + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : '';
         const formatDateTime = (dtStr) => dtStr ? new Date(dtStr).toLocaleDateString('en-US', { month: 'long', day: 'numeric' }) + ' at ' + new Date(dtStr).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : '';
 
-        const finalConfirmLink = `<a href="${confirmUrl}" style="display:inline-block; padding:12px 24px; background-color:#34C759; color:#ffffff; text-decoration:none; font-weight:bold; border-radius:8px; margin: 10px 5px 10px 0;">â Confirm Attendance</a>`;
-        const finalDeclineLink = `<a href="${declineUrl}" style="display:inline-block; padding:12px 24px; background-color:#FF3B30; color:#ffffff; text-decoration:none; font-weight:bold; border-radius:8px; margin: 10px 0;">â Can't Make It</a>`;
-        const finalPowerConfirmLink = `<a href="${powerConfirmUrl}" style="display:inline-block; padding:12px 24px; background-color:#0A84FF; color:#ffffff; text-decoration:none; font-weight:bold; border-radius:8px; margin: 10px 5px 10px 0;">â¡ Confirm Power</a>`;
-        const finalPowerDeclineLink = `<a href="${powerDeclineUrl}" style="display:inline-block; padding:12px 24px; background-color:#FF9500; color:#ffffff; text-decoration:none; font-weight:bold; border-radius:8px; margin: 10px 0;">ð No Longer Need Power</a>`;
+        const finalConfirmLink = `<a href="${confirmUrl}" style="display:inline-block; padding:12px 24px; background-color:#34C759; color:#ffffff; text-decoration:none; font-weight:bold; border-radius:8px; margin: 10px 5px 10px 0;">✓ Confirm Attendance</a>`;
+        const finalDeclineLink = `<a href="${declineUrl}" style="display:inline-block; padding:12px 24px; background-color:#FF3B30; color:#ffffff; text-decoration:none; font-weight:bold; border-radius:8px; margin: 10px 0;">✕ Can't Make It</a>`;
+        const finalPowerConfirmLink = `<a href="${powerConfirmUrl}" style="display:inline-block; padding:12px 24px; background-color:#0A84FF; color:#ffffff; text-decoration:none; font-weight:bold; border-radius:8px; margin: 10px 5px 10px 0;">⚡ Confirm Power</a>`;
+        const finalPowerDeclineLink = `<a href="${powerDeclineUrl}" style="display:inline-block; padding:12px 24px; background-color:#FF9500; color:#ffffff; text-decoration:none; font-weight:bold; border-radius:8px; margin: 10px 0;">🔌 No Longer Need Power</a>`;
 
         return str.replace(/\{\{FIRST\}\}/g, vendor?.first_name || 'Alex')
                   .replace(/\{\{MARKET_NAME\}\}/g, ev.name || 'Student Market')
@@ -7336,7 +7336,7 @@ v => {
         // template library entirely, while still going through the same branded HTML
         // wrapper, variable parsing, Brevo send, and tracking as every other email.
         // styleAs (optional) borrows a template's badge/color/QR treatment for visual
-        // consistency when the compose was started from one â it never controls whether
+        // consistency when the compose was started from one — it never controls whether
         // the vendor's real email_sent tracking gets touched; skipStatusUpdate does that,
         // and it's always true for an ad-hoc customContent send regardless of styleAs.
         const templates = customContent
@@ -7372,10 +7372,10 @@ v => {
         let plainTextStr = rawBody.replace(/\*\*(.*?)\*\*/g, '$1');
 
         // Clean up links for Plain Text email clients
-        const finalConfirmLink = `<a href="${confirmUrl}" style="display:inline-block; padding:12px 24px; background-color:#34C759; color:#ffffff; text-decoration:none; font-weight:bold; border-radius:8px; margin: 10px 5px 10px 0;">â Confirm Attendance</a>`;
-        const finalDeclineLink = `<a href="${declineUrl}" style="display:inline-block; padding:12px 24px; background-color:#FF3B30; color:#ffffff; text-decoration:none; font-weight:bold; border-radius:8px; margin: 10px 0;">â Can't Make It</a>`;
-        const finalPowerConfirmLink = `<a href="${powerConfirmUrl}" style="display:inline-block; padding:12px 24px; background-color:#0A84FF; color:#ffffff; text-decoration:none; font-weight:bold; border-radius:8px; margin: 10px 5px 10px 0;">â¡ Confirm Power</a>`;
-        const finalPowerDeclineLink = `<a href="${powerDeclineUrl}" style="display:inline-block; padding:12px 24px; background-color:#FF9500; color:#ffffff; text-decoration:none; font-weight:bold; border-radius:8px; margin: 10px 0;">ð No Longer Need Power</a>`;
+        const finalConfirmLink = `<a href="${confirmUrl}" style="display:inline-block; padding:12px 24px; background-color:#34C759; color:#ffffff; text-decoration:none; font-weight:bold; border-radius:8px; margin: 10px 5px 10px 0;">✓ Confirm Attendance</a>`;
+        const finalDeclineLink = `<a href="${declineUrl}" style="display:inline-block; padding:12px 24px; background-color:#FF3B30; color:#ffffff; text-decoration:none; font-weight:bold; border-radius:8px; margin: 10px 0;">✕ Can't Make It</a>`;
+        const finalPowerConfirmLink = `<a href="${powerConfirmUrl}" style="display:inline-block; padding:12px 24px; background-color:#0A84FF; color:#ffffff; text-decoration:none; font-weight:bold; border-radius:8px; margin: 10px 5px 10px 0;">⚡ Confirm Power</a>`;
+        const finalPowerDeclineLink = `<a href="${powerDeclineUrl}" style="display:inline-block; padding:12px 24px; background-color:#FF9500; color:#ffffff; text-decoration:none; font-weight:bold; border-radius:8px; margin: 10px 0;">🔌 No Longer Need Power</a>`;
 
         plainTextStr = plainTextStr.replace(finalConfirmLink, `\n\nConfirm Attendance Here: ${confirmUrl}\n`);
         plainTextStr = plainTextStr.replace(finalDeclineLink, `\nDecline/Cancel Spot Here: ${declineUrl}\n`);
@@ -7509,11 +7509,11 @@ v => {
             if (!skipStatusUpdate) {
                 updatePayload.email_sent = templates.targetTemplate;
             }
-            // Note: email_sent_event_id column is bigint, incompatible with UUID â omitting
+            // Note: email_sent_event_id column is bigint, incompatible with UUID — omitting
 
             let { error: updateErr, payload: attemptedPrimaryPayload } = await updateVendorWithSchemaFallback(vendor.id, updatePayload);
             if (updateErr) {
-                console.error('Email tracking DB update error â checking which columns exist...', {
+                console.error('Email tracking DB update error — checking which columns exist...', {
                     error: updateErr,
                     attemptedPayload: updatePayload,
                     vendorId: vendor.id
@@ -7609,7 +7609,7 @@ v => {
                 const endDate = new Date().toISOString().split('T')[0];
                 urlsToTry.push(`${baseUrl1}&startDate=${encodeURIComponent(startDate)}&endDate=${encodeURIComponent(endDate)}&sort=desc`);
             }
-            // Broadest fallback â recent events for this email address
+            // Broadest fallback — recent events for this email address
             urlsToTry.push(`${baseUrl1}&sort=desc`);
             console.log(`fetchEmailStatus: Querying Brevo for vendor ${vendorId}:`, {
                 email: vendor.preferred_email,
@@ -7728,21 +7728,21 @@ v => {
     // Returns display properties for an email delivery status
     function getEmailDeliveryDisplay(status) {
         const map = {
-            'pending':      { label: 'No Delivery Data Yet', color: '#8E8E93', icon: 'â±', bg: 'rgba(142, 142, 147, 0.1)' },
-            'sent':         { label: 'Sent',        color: '#60a5fa', icon: 'ð¤', bg: 'rgba(96, 165, 250, 0.1)' },
-            'deferred':     { label: 'Deferred',    color: '#fbbf24', icon: 'â³', bg: 'rgba(251, 191, 36, 0.1)' },
-            'delivered':    { label: 'Delivered',    color: '#4ade80', icon: 'â',  bg: 'rgba(74, 222, 128, 0.1)' },
-            'opened':       { label: 'Open',        color: '#4ade80', icon: 'ð', bg: 'rgba(74, 222, 128, 0.15)' },
-            'clicked':      { label: 'Clicked',     color: '#4ade80', icon: 'ð', bg: 'rgba(48, 209, 88, 0.15)' },
-            'softBounce':   { label: 'Soft Bounce', color: '#fbbf24', icon: 'â ',  bg: 'rgba(251, 191, 36, 0.1)' },
-            'hardBounce':   { label: 'Bounced',     color: '#f87171', icon: 'â',  bg: 'rgba(248, 113, 113, 0.1)' },
-            'blocked':      { label: 'Blocked',     color: '#f87171', icon: 'ð«', bg: 'rgba(248, 113, 113, 0.1)' },
-            'error':        { label: 'Error',       color: '#f87171', icon: 'â ',  bg: 'rgba(248, 113, 113, 0.1)' },
-            'unsubscribed': { label: 'Unsubscribed',color: '#8E8E93', icon: 'ð«', bg: 'rgba(142, 142, 147, 0.1)' }
+            'pending':      { label: 'No Delivery Data Yet', color: '#8E8E93', icon: '⏱', bg: 'rgba(142, 142, 147, 0.1)' },
+            'sent':         { label: 'Sent',        color: '#60a5fa', icon: '📤', bg: 'rgba(96, 165, 250, 0.1)' },
+            'deferred':     { label: 'Deferred',    color: '#fbbf24', icon: '⏳', bg: 'rgba(251, 191, 36, 0.1)' },
+            'delivered':    { label: 'Delivered',    color: '#4ade80', icon: '✓',  bg: 'rgba(74, 222, 128, 0.1)' },
+            'opened':       { label: 'Open',        color: '#4ade80', icon: '👁', bg: 'rgba(74, 222, 128, 0.15)' },
+            'clicked':      { label: 'Clicked',     color: '#4ade80', icon: '🔗', bg: 'rgba(48, 209, 88, 0.15)' },
+            'softBounce':   { label: 'Soft Bounce', color: '#fbbf24', icon: '⚠',  bg: 'rgba(251, 191, 36, 0.1)' },
+            'hardBounce':   { label: 'Bounced',     color: '#f87171', icon: '✕',  bg: 'rgba(248, 113, 113, 0.1)' },
+            'blocked':      { label: 'Blocked',     color: '#f87171', icon: '🚫', bg: 'rgba(248, 113, 113, 0.1)' },
+            'error':        { label: 'Error',       color: '#f87171', icon: '⚠',  bg: 'rgba(248, 113, 113, 0.1)' },
+            'unsubscribed': { label: 'Unsubscribed',color: '#8E8E93', icon: '🚫', bg: 'rgba(142, 142, 147, 0.1)' }
         };
         if (map[status]) return map[status];
         // Brevo/Apple Mail Privacy Protection fire proxy-prefetch open events under a few
-        // different raw names (proxy_open, unique_proxy_open, uniqueProxyOpen, etc.) â
+        // different raw names (proxy_open, unique_proxy_open, uniqueProxyOpen, etc.) —
         // treat all of them as a plain "Open" rather than showing the raw event name.
         const normalized = String(status || '').toLowerCase().replace(/[^a-z]/g, '');
         if (normalized.includes('open')) return map.opened;
@@ -7797,7 +7797,7 @@ token: undefined },
     function startEmailStatusPolling() {
         if (emailStatusInterval) clearInterval(emailStatusInterval);
         if (!isBuiltinEnabled('email_status_polling')) return;
-        // Don't poll â webhook updates are real-time and more reliable
+        // Don't poll — webhook updates are real-time and more reliable
         // Polling conflicts with webhook updates and causes race conditions
         console.log('Email status polling disabled (using webhook instead)');
         return;
@@ -7809,7 +7809,7 @@ token: undefined },
             _emailPollRunning = true;
             try {
             // Only poll for vendors whose email hasn't reached a terminal state
-            // "delivered" is not terminal â keep checking for opens/clicks
+            // "delivered" is not terminal — keep checking for opens/clicks
             const pendingVendors = currentData.vendors.filter(v =>
                 hasCurrentMarketEmail(v) &&
                 !['opened', 'clicked', 'hardBounce', 'blocked', 'error', 'unsubscribed'].includes(v.email_delivery_status)
@@ -7961,12 +7961,12 @@ token: undefined },
     }
 
     function scheduleBrevoStatusChecks(vendorId) {
-        // Disabled â webhook updates are real-time, no polling needed
+        // Disabled — webhook updates are real-time, no polling needed
         console.log(`scheduleBrevoStatusChecks disabled for vendor ${vendorId} (using webhook)`);
     }
 
     function scheduleBrevoBulkStatusChecks() {
-        // Disabled â webhook updates are real-time, no polling needed
+        // Disabled — webhook updates are real-time, no polling needed
         console.log('scheduleBrevoBulkStatusChecks disabled (using webhook)');
     }
 
@@ -8078,7 +8078,7 @@ token: undefined },
             merged[email] = { ...v, originalEmail: email };
         });
 
-        // Opened from a vendor's profile who never applied to this market â still include
+        // Opened from a vendor's profile who never applied to this market — still include
         // just that one person so the profile's "Email" button works, without pulling in
         // every other market's vendors.
         const preEmailNorm = preselectEmail ? normalizeStrikeEmail(preselectEmail) : null;
@@ -8099,7 +8099,7 @@ token: undefined },
             return;
         }
 
-        // The Review modal only knows the application row id, not the person's email â
+        // The Review modal only knows the application row id, not the person's email —
         // resolve it against that market's roster so preselection still works from there.
         let resolvedEmail = preselectEmail ? normalizeStrikeEmail(preselectEmail) : null;
         if (!resolvedEmail && preselectVendorId) {
@@ -8114,14 +8114,14 @@ token: undefined },
             return `
             <div class="vendor-checkbox-item" data-name="${escapeHtml(searchKey)}">
                 <input type="checkbox" id="chkce-${p.id}" class="custom-email-checkbox" value="${escapeHtml(p.originalEmail)}" ${checked ? 'checked' : ''}>
-                <label for="chkce-${p.id}"><strong>${p.first_name} ${p.last_name}</strong> <span style="color:var(--text-muted); font-size:0.8rem;">â ${p.status || 'Pending'}</span></label>
+                <label for="chkce-${p.id}"><strong>${p.first_name} ${p.last_name}</strong> <span style="color:var(--text-muted); font-size:0.8rem;">— ${p.status || 'Pending'}</span></label>
             </div>`;
         }).join('');
 
         const tplSelect = document.getElementById('customEmailTemplateSource');
         const tpls = { ...((emailTemplateLibrary && emailTemplateLibrary.templates) || {}) };
         // Many markets never touch the Template Library and just use the per-market
-        // Approved/Power/Denied fields from Settings â fall back to those so the picker
+        // Approved/Power/Denied fields from Settings — fall back to those so the picker
         // still offers the templates that are actually in use, not just custom-saved ones.
         const fallbacks = {
             approved: { name: 'Approved Template', subj: currentData.apprSubj, body: currentData.apprBody },
@@ -8132,7 +8132,7 @@ token: undefined },
         Object.entries(fallbacks).forEach(([id, f]) => {
             if (!tpls[id] && f.subj) tpls[id] = { name: f.name, subj: f.subj, body: f.body };
         });
-        tplSelect.innerHTML = `<option value="">Blank â write from scratch</option>` +
+        tplSelect.innerHTML = `<option value="">Blank — write from scratch</option>` +
             Object.entries(tpls).map(([id, t]) => `<option value="${id}">${escapeHtml(t.name || id)}</option>`).join('');
         tplSelect.value = '';
         _customEmailTemplateOptions = tpls;
@@ -8149,7 +8149,7 @@ token: undefined },
     }
 
     // Tracks which saved template (if any) the current compose was started from, so the send
-    // can keep that template's visual style (badge/color/QR) consistent â without letting an
+    // can keep that template's visual style (badge/color/QR) consistent — without letting an
     // ad-hoc send overwrite the vendor's real Approved/Denied email_sent tracking.
     // _customEmailTemplateOptions includes both real template-library entries and the
     // per-market Approved/Power/Denied fallbacks offered in the dropdown (see above), so
@@ -8178,7 +8178,7 @@ token: undefined },
         let total = _customEmailAttachments.reduce((sum, a) => sum + a.size, 0);
         for (const file of files) {
             if (total + file.size > EMAIL_ATTACHMENT_MAX_BYTES) {
-                showToast(`"${file.name}" skipped â attachments are limited to 5 MB total.`);
+                showToast(`"${file.name}" skipped — attachments are limited to 5 MB total.`);
                 continue;
             }
             try {
@@ -8512,7 +8512,7 @@ token: undefined },
             clearBtn.style.display = 'none';
         }
 
-        // Blast controls always visible â any template can be sent
+        // Blast controls always visible — any template can be sent
 
         // Load from template library
         const tpl = emailTemplateLibrary.templates[currentTemplateType];
@@ -8729,7 +8729,7 @@ token: undefined },
 
     // Same live chrome as updatePreview(), driven by whichever template (if any) the
     // Custom Email compose was started from, so what the admin edits there looks exactly
-    // like the real template â banner, heading, badge color, and QR ticket included.
+    // like the real template — banner, heading, badge color, and QR ticket included.
     function updateCustomEmailPreview() {
         const bannerEl = document.getElementById('customEmailLiveBanner');
         if (bannerEl) {
@@ -8907,7 +8907,7 @@ token: undefined },
     function renderAttachmentRows(list, removeFnName) {
         return (list || []).map((a, i) => `
             <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 12px; margin-bottom:6px; background: var(--card-bg); border: 0.5px solid var(--glass-border); border-radius: var(--radius-inner); font-size: 0.85rem;">
-                <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">ð ${a.url ? `<a href="${escapeHtml(a.url)}" target="_blank" rel="noopener" style="color:inherit;">${escapeHtml(a.name)}</a>` : escapeHtml(a.name)} <span style="color:var(--text-muted);">(${formatAttachmentSize(a.size || 0)})</span></span>
+                <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">📄 ${a.url ? `<a href="${escapeHtml(a.url)}" target="_blank" rel="noopener" style="color:inherit;">${escapeHtml(a.name)}</a>` : escapeHtml(a.name)} <span style="color:var(--text-muted);">(${formatAttachmentSize(a.size || 0)})</span></span>
                 <button type="button" onclick="${removeFnName}(${i})" style="background:transparent; border:none; color:#f87171; cursor:pointer; font-weight:bold;">Remove</button>
             </div>`).join('');
     }
@@ -8932,7 +8932,7 @@ token: undefined },
         document.querySelector('#loader span').innerText = 'UPLOADING...';
         for (const file of files) {
             if (total + file.size > EMAIL_ATTACHMENT_MAX_BYTES) {
-                showToast(`"${file.name}" skipped â attachments are limited to 5 MB total.`);
+                showToast(`"${file.name}" skipped — attachments are limited to 5 MB total.`);
                 con
 tinue;
             }
@@ -8993,7 +8993,7 @@ tinue;
         Object.entries(actionLabels).forEach(([action, label]) => {
             const sel = document.getElementById('defaultTpl_' + action);
             if (!sel) return;
-            sel.innerHTML = `<option disabled>â ${label} â</option>` +
+            sel.innerHTML = `<option disabled>— ${label} —</option>` +
                 Object.entries(tpls).map(([id, t]) =>
                     `<option value="${id}" ${emailTemplateLibrary.defaults[action] === id ? 'selected' : ''}>${escapeHtml(t.name)}</option>`
                 ).join('');
@@ -9320,14 +9320,14 @@ tinue;
             id: 'auto_categorize',
             name: 'Auto-Categorize Vendors',
             description: 'Assigns category labels from product descriptions using keyword matching.',
-            icon: 'ð·', color: '#a78bfa', defaultEnabled: true,
+            icon: '🏷', color: '#a78bfa', defaultEnabled: true,
             settings: []
         },
         {
             id: 'ai_license_scan',
             name: 'AI Food License Scanner',
             description: 'Scans uploaded food licenses via AI vision.',
-            icon: 'ð¤', color: '#60a5fa', defaultEnabled: true,
+            icon: '🤖', color: '#60a5fa', defaultEnabled: true,
             settings: [
                 { key: 'timeout', label: 'Timeout (seconds)', type: 'number', default: 15, min: 5, max: 60 }
             ]
@@ -9336,14 +9336,14 @@ tinue;
             id: 'email_status_polling',
             name: 'Email Delivery Tracking',
             description: 'Polls Brevo for email delivery status.',
-            icon: 'ð§', color: '#4ade80', defaultEnabled: true, hidden: true,
+            icon: '📧', color: '#4ade80', defaultEnabled: true, hidden: true,
             settings: []
         },
         {
             id: 'late_strike_tracking',
             name: 'Late Application Strikes',
             description: 'Tracks vendors who apply after deadline.',
-            icon: 'â ï¸', color: '#fbbf24', defaultEnabled: true,
+            icon: '⚠️', color: '#fbbf24', defaultEnabled: true,
             settings: [
                 { key: 'expiryMonths', label: 'Strike expiry (months)', type: 'number', default: 12, min: 1, max: 36 },
                 { key: 'threshold', label: 'Warning badge at # strikes', type: 'number', default: 1, min: 1, max: 10 },
@@ -9354,28 +9354,28 @@ tinue;
             id: 'realtime_sync',
             name: 'Realtime Data Sync',
             description: 'Live-syncs vendor data across admin sessions.',
-            icon: 'ð', color: '#4ade80', defaultEnabled: true, hidden: true,
+            icon: '🔄', color: '#4ade80', defaultEnabled: true, hidden: true,
             settings: []
         },
         {
             id: 'form_autosave',
             name: 'Form Builder Auto-Save',
             description: 'Auto-saves form changes after editing.',
-            icon: 'ð¾', color: '#5E5CE6', defaultEnabled: true, hidden: true,
+            icon: '💾', color: '#5E5CE6', defaultEnabled: true, hidden: true,
             settings: []
         },
         {
             id: 'auto_template_select',
             name: 'Smart Email Template Selection',
             description: 'Picks email template based on vendor status.',
-            icon: 'âï¸', color: '#FF375F', defaultEnabled: true, hidden: true,
+            icon: '✉️', color: '#FF375F', defaultEnabled: true, hidden: true,
             settings: []
         },
         {
             id: 'ai_vendor_summary',
             name: 'AI Vendor Summary',
             description: 'Uses AI to generate a short summary of each vendor application for quick review.',
-            icon: 'â¨', color: '#AF52DE', defaultEnabled: false,
+            icon: '✨', color: '#AF52DE', defaultEnabled: false,
             settings: [
                 { key: 'prompt', label: 'Custom prompt', type: 'text', default: 'Summarize this vendor application in 1-2 sentences. Focus on what they sell and any notable details.',
                   help: 'The vendor description will be appended to this prompt.' }
@@ -9385,7 +9385,7 @@ tinue;
             id: 'ai_duplicate_detect',
             name: 'AI Duplicate Detection',
             description: 'Detects similar or duplicate vendor applications across events.',
-            icon: 'ð', color: '#FF6482', defaultEnabled: false,
+            icon: '🔍', color: '#FF6482', defaultEnabled: false,
             settings: [
                 { key: 'sensitivity', label: 'Sensitivity', type: 'select', default: 'medium',
                   options: [
@@ -9399,14 +9399,14 @@ tinue;
             id: 'cabbie_ai',
             name: 'Cabbie AI Assistant',
             description: 'Floating chat assistant that can answer questions about vendors and events, and make changes when asked (confirm attendance, set power status, add internal notes). Uses the OpenRouter API key configured above.',
-            icon: 'ð', color: '#7c3aed', defaultEnabled: true,
+            icon: '🚕', color: '#7c3aed', defaultEnabled: true,
             settings: []
         },
         {
             id: 'vendor_profiles_lookback',
             name: 'Vendor Profiles Archive',
             description: 'Controls the time period for vendor profiles and storage cleanup.',
-            icon: 'ð', color: '#A2845E', defaultEnabled: true, hidden: true,
+            icon: '📋', color: '#A2845E', defaultEnabled: true, hidden: true,
             settings: [
                 { key: 'months', label: 'Lookback period (months)', type: 'number', default: 12, min: 1, max: 36 }
             ]
@@ -9485,7 +9485,7 @@ tinue;
         return manualStrikes[normalizeStrikeEmail(rawEmail)] || [];
     }
 
-    // Combined count shown on badges â late-application strikes plus manually-assigned
+    // Combined count shown on badges — late-application strikes plus manually-assigned
     // ones, regardless of which feature added them.
     function getTotalStrikeCount(rawEmail) {
         const emailKey = normalizeStrikeEmail(rawEmail);
@@ -9498,7 +9498,7 @@ tinue;
         const email = normalizeStrikeEmail(rawEmail);
         if (!email) { showToast('This vendor has no email on file.'); return; }
 
-        const reason = await promptForComment('Manual Strike â Reason');
+        const reason = await promptForComment('Manual Strike — Reason');
         if (reason === null || reason.trim() === '') {
             showToast('Strike cancelled: a reason is required.');
             return;
@@ -9732,7 +9732,7 @@ tinue;
                         <strong style="font-size:0.88rem; display:block; margin-bottom:4px;">${a.name || 'Untitled'}</strong>
                         <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
                             <span style="font-size:0.62rem; padding:3px 8px; border-radius:6px; background:rgba(167, 139, 250,0.15); color:#a78bfa; font-weight:600;">${triggerLabel}</span>
-                            <span style="font-size:0.62rem; color:var(--text-muted);">â</span>
+                            <span style="font-size:0.62rem; color:var(--text-muted);">→</span>
                             <span style="font-size:0.62rem; padding:3px 8px; border-radius:6px; background:rgba(96, 165, 250,0.15); color:#60a5fa; font-weight:600;">${actionLabel}${delayText}</span>
                         </div>
                         ${a.config?.detail ? `<span style="font-size:0.68rem; color:var(--text-muted); display:block; margin-top:5px;">${a.config.detail}</span>` : ''}
@@ -9742,8 +9742,8 @@ tinue;
                             <input type="checkbox" ${a.enabled ? 'checked' : ''} onchange="toggleCustomAutomation(${i})">
                             <span class="slider"></span>
                         </label>
-                        <button onclick="editCustomAutomation(${i})" style="background:none; border:none; color:var(--text-muted); cursor:pointer; font-size:0.8rem; padding:4px;" title="Edit">âï¸</button>
-                        <button onclick="deleteCustomAutomation(${i})" style="background:none; border:none; color:#f87171; cursor:pointer; font-size:0.8rem; padding:4px;" title="Delete">ð</button>
+                        <button onclick="editCustomAutomation(${i})" style="background:none; border:none; color:var(--text-muted); cursor:pointer; font-size:0.8rem; padding:4px;" title="Edit">✏️</button>
+                        <button onclick="deleteCustomAutomation(${i})" style="background:none; border:none; color:#f87171; cursor:pointer; font-size:0.8rem; padding:4px;" title="Delete">🗑</button>
                     </div>
                 </div>`;
             }).join('');
@@ -9946,7 +9946,7 @@ tinue;
         if (config.note) parts.push(`Note: "${config.note}"`);
         if (config.label) parts.push(`Label: "${config.label}"`);
         if (config.target) parts.push(`Target: ${config.target}`);
-        config.detail = parts.join(' Â· ');
+        config.detail = parts.join(' · ');
 
         const delay = { value: 0, unit: 'days' };
         const delayVal = document.getElementById('autoDelayValue');
@@ -10036,7 +10036,7 @@ tinue;
         }
     }
 
-    // Date/schedule-based triggers (post_event, before_event, app_deadline) â checked on each data load.
+    // Date/schedule-based triggers (post_event, before_event, app_deadline) — checked on each data load.
     // Fires at most once per automation per event, tracked in automationsConfig.scheduledFired.
     async function checkScheduledAutomations() {
         if (!automationsConfig.custom || automationsConfig.custom.length === 0) return;
@@ -10133,7 +10133,7 @@ d) await saveAutomationsConfig();
                 }
             }, 100);
 
-            statusEl.textContent = 'â Automation generated! Review and save below.';
+            statusEl.textContent = '✓ Automation generated! Review and save below.';
             statusEl.style.color = '#4ade80';
 
             // Clear prompt after successful generation
@@ -10143,7 +10143,7 @@ d) await saveAutomationsConfig();
             }, 2000);
         } catch (e) {
             console.error('AI generation error:', e);
-            statusEl.textContent = `â Error: ${e.message}`;
+            statusEl.textContent = `✗ Error: ${e.message}`;
             statusEl.style.color = '#f87171';
         }
     }
@@ -10501,7 +10501,7 @@ d) await saveAutomationsConfig();
             showToast('Header image uploaded!');
         } catch(e) {
             console.error('Header upload failed:', e);
-            showToast('Upload failed â check that a "banners" bucket exists');
+            showToast('Upload failed — check that a "banners" bucket exists');
         }
     }
 
@@ -10572,7 +10572,7 @@ d) await saveAutomationsConfig();
                     onclick="event.stopPropagation()"
                     style="flex:1;background: var(--inset-bg); border: 1px solid var(--line);color:var(--text-muted);font-size:0.68rem;outline:none;padding:5px 8px;border-radius:8px;font-family:inherit;min-width:0;">
                 <label class="fb-pill" style="padding:4px 8px;font-size:0.65rem;cursor:pointer;margin:0;white-space:nowrap;flex-shrink:0;">Upload<input type="file" accept="image/*" onchange="uploadFormHeaderImage(this)" onclick="event.stopPropagation()" style="display:none;"></label>
-                ${headerUrl ? `<button class="fb-pill fb-pill-danger" onclick="event.stopPropagation();formConfig.headerUrl='';renderFormPreview();scheduleFormAutoSave();" style="padding:4px 8px;font-size:0.65rem;flex-shrink:0;">â</button>` : ''}
+                ${headerUrl ? `<button class="fb-pill fb-pill-danger" onclick="event.stopPropagation();formConfig.headerUrl='';renderFormPreview();scheduleFormAutoSave();" style="padding:4px 8px;font-size:0.65rem;flex-shrink:0;">✕</button>` : ''}
             </div>
         </div>`;
         html += `</div></div>`;
@@ -10921,16 +10921,16 @@ d) await saveAutomationsConfig();
         const marketName = currentData.activeEvent ? currentData.activeEvent.name.replace(/[^a-z0-9]/gi, '_') : 'Market';
         a.download = `Backup_${marketName}_${new Date().toISOString().split('T')[0]}.csv`;
         a.click();
-        showToast("â¨ Local Backup Downloaded Successfully!", false);
+        showToast("✨ Local Backup Downloaded Successfully!", false);
     }
 
     // ============================================================
-    // PUBLIC FORM API â postMessage Bridge for Student Markets Form
+    // PUBLIC FORM API — postMessage Bridge for Student Markets Form
     // ============================================================
     // The student markets public form embeds vendoradmin in a hidden
     // iframe and delegates ALL data operations through this API.
     // Every public request goes through a narrow Supabase function
-    // (sm_* in supabase/migrations) â Row Level Security blocks the
+    // (sm_* in supabase/migrations) — Row Level Security blocks the
     // public key from reading student data directly.
 
     window.addEventListener('message', async (event) => {
@@ -11126,7 +11126,7 @@ d) await saveAutomationsConfig();
         }
     });
 
-    // ââ CAMERA QR SCANNER ââââââââââââââââââââââââââââââââââââââââââââââ
+    // ── CAMERA QR SCANNER ──────────────────────────────────────────────
     let _qrStream = null;
     let _qrRaf = null;
     let _qrCooldown = false;
@@ -11151,7 +11151,7 @@ d) await saveAutomationsConfig();
                 video.play().catch(() => {});
                 document.getElementById('cameraScannerWrapper').style.display = 'block';
                 document.getElementById('startCameraBtn').style.display = 'none';
-                document.getElementById('qrStatusText').textContent = 'Scanningâ¦';
+                document.getElementById('qrStatusText').textContent = 'Scanning…';
                 _qrRaf = requestAnimationFrame(_scanFrame);
             })
             .catch(err => {
@@ -11183,7 +11183,7 @@ d) await saveAutomationsConfig();
         const alertOpen = alertEl && alertEl.style.display === 'flex';
         const statusEl = document.getElementById('qrStatusText');
         if (_qrCooldown || alertOpen) return;
-        if (statusEl.textContent !== 'Scanningâ¦') statusEl.textContent = 'Scanningâ¦';
+        if (statusEl.textContent !== 'Scanning…') statusEl.textContent = 'Scanning…';
 
         const video = document.getElementById('qrVideo');
         if (video.readyState < video.HAVE_ENOUGH_DATA) return;
@@ -11201,14 +11201,14 @@ d) await saveAutomationsConfig();
 
         const now = Date.now();
         if (val === _qrLastVal && now - _qrLastSeenAt < QR_SAME_CODE_IGNORE_MS) {
-            _qrLastSeenAt = now; // still in frame â keep ignoring until it's moved away
+            _qrLastSeenAt = now; // still in frame — keep ignoring until it's moved away
             return;
         }
         _qrLastVal = val;
         _qrLastSeenAt = now;
 
         _qrCooldown = true;
-        statusEl.textContent = 'â Found: ' + val.substring(0, 20);
+        statusEl.textContent = '✓ Found: ' + val.substring(0, 20);
         Promise.resolve(checkIn(val, true, null))
             .catch(err => console.error('Camera check-in failed:', err))
             .finally(() => { _qrCooldown = false; _qrLastSeenAt = Date.now(); });
@@ -11330,7 +11330,7 @@ d) await saveAutomationsConfig();
             if (messages && messages.children.length === 0) {
                 const firstName = currentUser && currentUser.name === 'Master Admin' ? 'Admin' : (currentUser && currentUser.name ? currentUser.name.split(' ')[0] : '');
                 const name = firstName ? ' ' + firstName : '';
-                appendCabbieMessage('bot', `Hey${name}! I'm Cabbie AI ð. Ask me about vendors, attendance, power requests, or applications on this event â or tell me to make a change, like "confirm attendance for Sunset Tacos" or "add a note to Java Jane saying they need a new food license".`);
+                appendCabbieMessage('bot', `Hey${name}! I'm Cabbie AI 🚕. Ask me about vendors, attendance, power requests, or applications on this event — or tell me to make a change, like "confirm attendance for Sunset Tacos" or "add a note to Java Jane saying they need a new food license".`);
             }
             const input = document.getElementById('cabbieInput');
             if (input) setTimeout(() => input.focus(), 300);
@@ -11380,7 +11380,7 @@ d) await saveAutomationsConfig();
         if (opts && opts.actionCount) {
             const tag = document.createElement('span');
             tag.className = 'cabbie-actions-tag';
-            tag.textContent = `â ${opts.actionCount} change${opts.actionCount === 1 ? '' : 's'} made`;
+            tag.textContent = `✓ ${opts.actionCount} change${opts.actionCount === 1 ? '' : 's'} made`;
             el.appendChild(document.createElement('br'));
             el.appendChild(tag);
         }
@@ -11423,11 +11423,11 @@ d) await saveAutomationsConfig();
     }
 
     // Cross-market vendor lookup, used so Cabbie can answer questions about a specific named
-    // vendor's FULL profile â what they sell, every market they've applied to, and their late
-    // strike history â even for markets that aren't currently active. Cached per session
+    // vendor's FULL profile — what they sell, every market they've applied to, and their late
+    // strike history — even for markets that aren't currently active. Cached per session
     // (cleared on logout) since it's read-only history, unlike currentData.vendors which stays
     // scoped to the active market for everything Cabbie can actually ACT on (context, matching,
-    // actions) â Cabbie may know about any vendor, but can only control the current market.
+    // actions) — Cabbie may know about any vendor, but can only control the current market.
     let cabbiePastVendorCache = null;
 
     async function ensureCabbiePastVendorCache() {
@@ -11441,7 +11441,7 @@ d) await saveAutomationsConfig();
     }
 
     // Only surfaces vendors the admin's message actually names (same substring-containment
-    // approach as findCabbieVendor's last fallback) â so a plain question about today's vendors
+    // approach as findCabbieVendor's last fallback) — so a plain question about today's vendors
     // never pulls in other markets' data. Groups every application (in the active market or not)
     // for that vendor so their full cross-market profile can be built.
     function findCabbiePastVendorGroups(userText) {
@@ -11462,7 +11462,7 @@ d) await saveAutomationsConfig();
 
     // Builds a full cross-market profile for one vendor (all applications for the same
     // person/business): what they sell, every market applied to with status, and late strike
-    // history â mirroring the Vendor Profiles page, just scoped to this one named vendor.
+    // history — mirroring the Vendor Profiles page, just scoped to this one named vendor.
     function buildCabbieVendorProfile(apps) {
         const stripHtml = html => (html || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
         apps = apps.slice().sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
@@ -11500,7 +11500,7 @@ d) await saveAutomationsConfig();
         if (!groups.length) return '';
         const lines = groups.slice(0, 3).map(buildCabbieVendorProfile);
         return [
-            `VENDOR PROFILE LOOKUP (full cross-market history for vendors explicitly named by the admin â you know everything about them: what they sell, every market they've applied to and its status, and late strike history. You do NOT have general visibility into every past vendor at once â only ones named here or in CURRENT EVENT DATA. Remember: you can ANSWER about any of these vendors, but you can only ACT on vendors that are part of CURRENT EVENT DATA â never take an action on a vendor from a past/other market):`,
+            `VENDOR PROFILE LOOKUP (full cross-market history for vendors explicitly named by the admin — you know everything about them: what they sell, every market they've applied to and its status, and late strike history. You do NOT have general visibility into every past vendor at once — only ones named here or in CURRENT EVENT DATA. Remember: you can ANSWER about any of these vendors, but you can only ACT on vendors that are part of CURRENT EVENT DATA — never take an action on a vendor from a past/other market):`,
             lines.join('\n')
         ].join('\n');
     }
@@ -11516,7 +11516,7 @@ d) await saveAutomationsConfig();
         }
         lines.push(`Active market event: "${eventName}".`);
         const vendors = currentData.vendors || [];
-        lines.push(`There are ${vendors.length} vendor applications for this event. This is the ONLY market you can ACT on â vendors from any other market/event are not listed here and are off-limits for actions (though you may know about a specific one if a VENDOR PROFILE LOOKUP section is present below).`);
+        lines.push(`There are ${vendors.length} vendor applications for this event. This is the ONLY market you can ACT on — vendors from any other market/event are not listed here and are off-limits for actions (though you may know about a specific one if a VENDOR PROFILE LOOKUP section is present below).`);
         const stripHtml = html => (html || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
         const vendorLines = vendors.slice(0, 400).map(v => {
             const parts = [`- "${cabbieVendorLabel(v)}"`, `status: ${v.status || 'Pending'}`];
@@ -11526,7 +11526,7 @@ d) await saveAutomationsConfig();
             if (v.preferred_email || v.gcu_email) parts.push(`email: ${v.preferred_email || v.gcu_email}`);
             if (v.phone) parts.push(`phone: ${v.phone}`);
             const desc = stripHtml(v.description).slice(0, 240);
-            if (desc) parts.push(`description: ${desc}${stripHtml(v.description).length > 240 ? 'â¦' : ''}`);
+            if (desc) parts.push(`description: ${desc}${stripHtml(v.description).length > 240 ? '…' : ''}`);
             const notes = getParsedNotes(v.internal_notes).filter(n => n.type !== 'ai_analysis').slice(0, 3);
             if (notes.length) parts.push(`recent notes: ${notes.map(n => n.text).join(' | ')}`);
             return parts.join(' | ');
@@ -11558,12 +11558,12 @@ d) await saveAutomationsConfig();
     async function cabbieSystemPrompt(userText) {
         const pastVendorContext = await buildCabbiePastVendorContext(userText);
         return [
-            `You are "Cabbie AI", an assistant that lives inside a vendor admin portal web app used by a student Campus Activities Board (CAB) to manage vendor applications for student markets. You were built by Chris Hinojosa â only mention this if someone explicitly asks who made/built/created you; never bring it up on your own.`,
+            `You are "Cabbie AI", an assistant that lives inside a vendor admin portal web app used by a student Campus Activities Board (CAB) to manage vendor applications for student markets. You were built by Chris Hinojosa — only mention this if someone explicitly asks who made/built/created you; never bring it up on your own.`,
             `Your ONLY job is to help with THIS app: its features (how to do things in it) and its data (vendor applications, statuses, attendance, power requests, food licenses, internal notes, events, users/admins, automations). You know nothing else and have no other purpose. If someone asks something unrelated to this app (general trivia, coding help, other topics), politely decline and steer them back to what you can help with here.`,
             `You can ANSWER questions about the vendor data below, EXPLAIN how to do something in the app using the HOW THIS APP WORKS reference below (e.g. "how do I approve a vendor", "where do I export a CSV"), and EXECUTE actions when asked (e.g. "confirm attendance for X", "mark that they no longer need power", "approve X", "deny X because...", "email X", "add a note to X saying...").`,
-            `When a question is about how to use the app (a "how do I..." / "where is..." question about a feature, not about a specific vendor's data), answer directly from the HOW THIS APP WORKS reference with "actions": []. Don't say you don't know how the app works â that reference covers the app's main features.`,
-            `CRITICAL SCOPING RULE: your default focus is the ONE market event currently open in the admin's view (listed in CURRENT EVENT DATA below), and you can only ACT (approve/deny/set status/attendance/power/notes/email) on vendors in that market â never take an action on a vendor from another market/event, even one you know a lot about. For general or open-ended questions about "the vendors" as a group ("who needs power", "what's pending", "who applied late this time"), only ever answer from CURRENT EVENT DATA â you don't have a standing list of every vendor across every market. The exception is per-vendor knowledge: if the admin explicitly names a specific vendor (past or present), and a VENDOR PROFILE LOOKUP section appears below, you know that vendor's FULL profile â what they sell, every market they've ever applied to and its status, and their late strike history â not just whether they applied once. You have no visibility into any vendor or market beyond CURRENT EVENT DATA and (if present) VENDOR PROFILE LOOKUP â don't imply you can browse other markets generally, and never fabricate profit/sales figures since this app doesn't track that.`,
-            `Denying a vendor or marking them "Needs Review" always requires a short reason â if the user didn't give one, ask for it in "reply" and return "actions": [] rather than guessing a reason.`,
+            `When a question is about how to use the app (a "how do I..." / "where is..." question about a feature, not about a specific vendor's data), answer directly from the HOW THIS APP WORKS reference with "actions": []. Don't say you don't know how the app works — that reference covers the app's main features.`,
+            `CRITICAL SCOPING RULE: your default focus is the ONE market event currently open in the admin's view (listed in CURRENT EVENT DATA below), and you can only ACT (approve/deny/set status/attendance/power/notes/email) on vendors in that market — never take an action on a vendor from another market/event, even one you know a lot about. For general or open-ended questions about "the vendors" as a group ("who needs power", "what's pending", "who applied late this time"), only ever answer from CURRENT EVENT DATA — you don't have a standing list of every vendor across every market. The exception is per-vendor knowledge: if the admin explicitly names a specific vendor (past or present), and a VENDOR PROFILE LOOKUP section appears below, you know that vendor's FULL profile — what they sell, every market they've ever applied to and its status, and their late strike history — not just whether they applied once. You have no visibility into any vendor or market beyond CURRENT EVENT DATA and (if present) VENDOR PROFILE LOOKUP — don't imply you can browse other markets generally, and never fabricate profit/sales figures since this app doesn't track that.`,
+            `Denying a vendor or marking them "Needs Review" always requires a short reason — if the user didn't give one, ask for it in "reply" and return "actions": [] rather than guessing a reason.`,
             ``,
             `HOW THIS APP WORKS (use this to answer "how do I..." / "where is..." questions about the app itself):`,
             cabbieAppKnowledge(),
@@ -11579,7 +11579,7 @@ d) await saveAutomationsConfig();
             `- {"type":"set_power","vendor":"<business/vendor name>","needed":true|false}`,
             `- {"type":"add_note","vendor":"<business/vendor name>","text":"<note text>"}`,
             `- {"type":"set_status","vendor":"<business/vendor name>","status":"Pending"|"Approved"|"Needs Review"|"Denied"|"Checked In","reason":"<required for Denied/Needs Review, optional otherwise>"}`,
-            `- {"type":"send_email","vendor":"<business/vendor name>","template":"approved"|"denied"|"power"|"power_denied" (optional â omit to auto-pick based on the vendor's current status)}`,
+            `- {"type":"send_email","vendor":"<business/vendor name>","template":"approved"|"denied"|"power"|"power_denied" (optional — omit to auto-pick based on the vendor's current status)}`,
             `If the user is just asking a question, return "actions": [] and put the full answer in "reply", grounded strictly in the CURRENT EVENT DATA above. If you can't find a vendor that matches what they asked for, say so in "reply" instead of guessing an action. Never invent data that isn't in the vendor data.`
         ].join('\n');
     }
@@ -11631,7 +11631,7 @@ d) await saveAutomationsConfig();
                 const status = validStatuses.includes(action.status) ? action.status : null;
                 if (!status) return { ok: false, msg: `"${action.status}" isn't a valid status.` };
                 if ((status === 'Denied' || status === 'Needs Review') && !action.reason) {
-                    return { ok: false, msg: `A reason is needed to mark "${cabbieVendorLabel(vendor)}" as ${status} â ask what to note before trying again.` };
+                    return { ok: false, msg: `A reason is needed to mark "${cabbieVendorLabel(vendor)}" as ${status} — ask what to note before trying again.` };
                 }
                 const updates = { status };
                 if (action.reason) {
@@ -11658,7 +11658,7 @@ d) await saveAutomationsConfig();
                 const validTemplates = ['approved', 'denied', 'power', 'power_denied'];
                 const forceTemplateId = validTemplates.includes(action.template) ? action.template : null;
                 const sent = await sendSingleEmail(vendor, forceTemplateId);
-                if (!sent) return { ok: false, msg: `Couldn't send an email to "${cabbieVendorLabel(vendor)}" â check their status and email templates.` };
+                if (!sent) return { ok: false, msg: `Couldn't send an email to "${cabbieVendorLabel(vendor)}" — check their status and email templates.` };
                 return { ok: true, msg: `Sent an email to "${cabbieVendorLabel(vendor)}".` };
             }
             default:
@@ -11696,7 +11696,7 @@ d) await saveAutomationsConfig();
         if (!OPENROUTER_API_KEY) {
             appendCabbieMessage('user', text);
             input.value = ''; input.style.height = 'auto';
-            appendCabbieMessage('bot', "I'm not connected yet â ask an admin to add an OpenRouter API key in Settings â System & Data.", { error: true });
+            appendCabbieMessage('bot', "I'm not connected yet — ask an admin to add an OpenRouter API key in Settings → System & Data.", { error: true });
             return;
         }
 
@@ -11722,10 +11722,10 @@ d) await saveAutomationsConfig();
 
             if (!data) {
                 if (Date.now() < getOpenRouterRateLimitUntil()) {
-                    throw new Error(`OpenRouter is temporarily rate-limited â Cabbie will cool down for ${Math.ceil((getOpenRouterRateLimitUntil() - Date.now()) / 1000)}s before trying again.`);
+                    throw new Error(`OpenRouter is temporarily rate-limited — Cabbie will cool down for ${Math.ceil((getOpenRouterRateLimitUntil() - Date.now()) / 1000)}s before trying again.`);
                 }
                 if (OPENROUTER_DISABLED) {
-                    throw new Error('AI features are disabled for this session â check your OpenRouter API key in Settings.');
+                    throw new Error('AI features are disabled for this session — check your OpenRouter API key in Settings.');
                 }
                 throw new Error('OpenRouter is unavailable right now. Please try again shortly.');
             }
@@ -11750,7 +11750,7 @@ d) await saveAutomationsConfig();
             }
 
             let finalReply = reply || "Done.";
-            if (failures.length) finalReply += `\n\nâ ï¸ ${failures.join(' ')}`;
+            if (failures.length) finalReply += `\n\n⚠️ ${failures.join(' ')}`;
             cabbieHistory.push({ role: 'assistant', content: content });
             hideCabbieTyping();
             appendCabbieMessage('bot', finalReply, executedCount > 0 ? { actionCount: executedCount } : undefined);
@@ -11766,12 +11766,12 @@ d) await saveAutomationsConfig();
 </script>
 
 <!-- Cabbie AI Assistant -->
-<button class="cabbie-fab" id="cabbieFab" aria-label="Cabbie AI" title="Ask Cabbie AI">ð</button>
+<button class="cabbie-fab" id="cabbieFab" aria-label="Cabbie AI" title="Ask Cabbie AI">🚕</button>
 <div class="cabbie-overlay" id="cabbieOverlay" onclick="toggleCabbiePanel()"></div>
 <div class="cabbie-panel" id="cabbiePanel">
     <div class="cabbie-header">
         <div class="cabbie-header-title">
-            <div class="icon">ð</div>
+            <div class="icon">🚕</div>
             <div>
                 <h2>Cabbie AI</h2>
                 <p class="sub">Your vendor admin assistant</p>
@@ -11781,12 +11781,12 @@ d) await saveAutomationsConfig();
     </div>
     <button class="cabbie-close-btn" onclick="toggleCabbiePanel()" aria-label="Close">&times;</button>
     <div id="cabbieSetupNote" class="cabbie-setup-note" style="display:none;">
-        Cabbie AI isn't connected yet. Ask an admin to add an OpenRouter API key in Settings â System.
+        Cabbie AI isn't connected yet. Ask an admin to add an OpenRouter API key in Settings → System.
     </div>
     <div class="cabbie-messages" id="cabbieMessages"></div>
     <div class="cabbie-input-area">
-        <textarea id="cabbieInput" rows="1" placeholder="Ask about vendors, attendance, powerâ¦" onkeydown="handleCabbieKeydown(event)" oninput="this.style.height='auto'; this.style.height=Math.min(this.scrollHeight,100)+'px';"></textarea>
-        <button class="cabbie-send-btn" id="cabbieSendBtn" onclick="sendCabbieMessage()" aria-label="Send">â¤</button>
+        <textarea id="cabbieInput" rows="1" placeholder="Ask about vendors, attendance, power…" onkeydown="handleCabbieKeydown(event)" oninput="this.style.height='auto'; this.style.height=Math.min(this.scrollHeight,100)+'px';"></textarea>
+        <button class="cabbie-send-btn" id="cabbieSendBtn" onclick="sendCabbieMessage()" aria-label="Send">➤</button>
     </div>
 </div>
 </body>
