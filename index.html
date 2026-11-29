@@ -4439,15 +4439,14 @@
                                     ]
                                 }]
                             };
-                            const visionRes = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+                            const visionRes = await fetch("https://db.cabgcu.com/api/sm/gateway", {
                                 method: "POST",
-                                headers: {
-                                    "Authorization": `Bearer ${OPENROUTER_API_KEY}`,
-                                    "Content-Type": "application/json",
-                                    "HTTP-Referer": window.location.href,
-                                    "X-Title": "CAB Admin System"
-                                },
-                                body: JSON.stringify(visionPayload),
+                                headers: { "Content-Type": "application/json" },
+                                body: JSON.stringify({
+                                    action: 'ai_chat',
+                                    token: (JSON.parse(localStorage.getItem('sm_gateway_session') || '{}') || {}).access_token || null,
+                                    args: { payload: visionPayload, title: "CAB Admin System" }
+                                }),
                                 signal: retryController.signal
                             });
 
