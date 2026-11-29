@@ -3758,15 +3758,17 @@
         const max429Retries = 3;
         let lastStatus = null;
         for (let attempt = 0; attempt <= max429Retries; attempt++) {
-            const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+            // Server-side AI: the student-market gateway holds the OpenRouter key and
+            // enforces free models only; browsers never see a key. The gateway passes
+            // OpenRouter's status code through so the retry logic below still works.
+            const res = await fetch("https://db.cabgcu.com/api/sm/gateway", {
                 method: "POST",
-                headers: {
-                    "Authorization": `Bearer ${OPENROUTER_API_KEY}`,
-                    "Content-Type": "application/json",
-                    "HTTP-Referer": window.location.href,
-                    "X-Title": title
-                },
-                body: JSON.stringify(payload)
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    action: 'ai_chat',
+                    token: (JSON.parse(localStorage.getItem('sm_gateway_session') || '{}') || {}).access_token || null,
+                    args: { payload: payload, title: title }
+                })
             });
             lastStatus = res.status;
 
@@ -3817,7 +3819,6 @@
 
     async function aiCategorizeVendor(description) {
         if (!description) return ['Crafts'];
-        if (!OPENROUTER_API_KEY) return null;
         const categories = Object.keys(CATEGORY_MAP);
         try {
             const data = await callOpenRouterChat({
@@ -4421,7 +4422,7 @@
                     let lastApiError = null;
 
                     for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
-                        if (!OPENROUTER_API_KEY) break;
+                        /* key check removed: AI is server-side now */
                         if (attempt > 0) await new Promise(r => setTimeout(r, 2000 * attempt));
 
                         const retryController = new AbortController();
@@ -11682,12 +11683,7 @@
         const text = input.value.trim();
         if (!text) return;
 
-        if (!OPENROUTER_API_KEY) {
-            appendCabbieMessage('user', text);
-            input.value = ''; input.style.height = 'auto';
-            appendCabbieMessage('bot', "I'm not connected yet — ask an admin to add an OpenRouter API key in Settings → System & Data.", { error: true });
-            return;
-        }
+        /* OpenRouter key no longer needed in the browser: AI calls go through the server-side gateway. */
 
         appendCabbieMessage('user', text);
         cabbieHistory.push({ role: 'user', content: text });
