@@ -2702,7 +2702,7 @@
 <script>
 
     // --- API KEYS ---
-    let OPENROUTER_API_KEY = '';
+    let OPENROUTER_API_KEY = ''; function aiAvailable() { return !!OPENROUTER_API_KEY || (typeof currentUser !== 'undefined' && currentUser && currentUser.role && currentUser.role !== 'guest'); }
     let currentUser = { role: 'guest', name: '', email: '' };
 
     // --- VENDOR CONFIRMATION FLOW ENGINE ---
@@ -3750,7 +3750,8 @@
     // Shared OpenRouter caller with 429 retry/backoff + cooldown, used by every
     // AI feature (vendor categorization, vision, Cabbie chat) so a rate-limited
     // free model gets retried instead of surfacing a raw 429 to the user.
-    async function fetchOpenRouterWithRetry(payload, { title = "CAB Admin System" } = {}) {
+    const AI_MODEL_FALLBACKS = ['recursive/flint-v1.0:free', 'baidu/ernie-5.5-flash-preview:free', 'google/gemma-4-26b-a4b-it:free', 'openrouter/free'];
+async function fetchOpenRouterWithRetry(payload, { title = "CAB Admin System" } = {}) { let _triedModels = [payload.model];
         if (Date.now() < OPENROUTER_RATE_LIMIT_UNTIL) {
             maybeLogRateLimitCooldown();
             return null;
@@ -3778,6 +3779,14 @@
                 return null;
             }
             if (res.status === 404) {
+                const _fb = AI_MODEL_FALLBACKS.find(function(m){ return _triedModels.indexOf(m) < 0; });
+                if (_fb) {
+                    _triedModels.push(_fb);
+                    console.warn("OpenRouter model gone (404), falling back to " + _fb);
+                    payload = Object.assign({}, payload, { model: _fb });
+                    attempt--;
+                    continue;
+                }
                 console.warn("OpenRouter endpoint returned 404. Verify API base URL/account access in Settings.");
                 return null;
             }
@@ -3807,7 +3816,7 @@
     }
 
     async function callOpenRouterChat(payload) {
-        if (!OPENROUTER_API_KEY || OPENROUTER_DISABLED) return null;
+        if (!aiAvailable() || OPENROUTER_DISABLED) return null;
         try {
             return await fetchOpenRouterWithRetry(payload);
         } catch (err) {
@@ -3822,7 +3831,7 @@
         const categories = Object.keys(CATEGORY_MAP);
         try {
             const data = await callOpenRouterChat({
-                model: 'poolside/laguna-s-2.1:free',
+                model: 'recursive/flint-v1.0:free',
                 messages: [{ role: "user", content: `Categorize this vendor into one or more of these categories: ${categories.join(', ')}. Vendor description: "${description}". Respond ONLY with a JSON array of matching category names, e.g. ["Food","Crafts"]. If none fit perfectly, choose the closest match.` }]
             });
             if (!data) return null;
@@ -3838,8 +3847,8 @@
     }
 
     async function aiSummarizeVendor(vendor) {
-        if (!OPENROUTER_API_KEY || !vendor.description) return null;
-        const model = 'poolside/laguna-s-2.1:free';
+        if (!aiAvailable() || !vendor.description) return null;
+        const model = 'recursive/flint-v1.0:free';
         const prompt = getBuiltinSetting('ai_vendor_summary', 'prompt') || 'Summarize this vendor application in 1-2 sentences. Focus on what they sell and any notable details.';
         try {
             const data = await callOpenRouterChat({
@@ -3852,7 +3861,7 @@
     }
 
     async function runAIDuplicateDetection(vendors) {
-        if (!OPENROUTER_API_KEY || !vendors || vendors.length < 2) return [];
+        if (!aiAvailable() || !vendors || vendors.length < 2) return [];
         const sensitivity = getBuiltinSetting('ai_duplicate_detect', 'sensitivity') || 'medium';
         if (sensitivity === 'low') {
             // Simple exact match - no AI needed
@@ -3885,7 +3894,7 @@
         const summaries = vendors.slice(0, 50).map((v, i) => `${i}: ${v.first_name||''} ${v.last_name||''} | ${v.email||''} | ${v.business_name||''} | ${(v.description||'').substring(0,80)}`).join('\n');
         try {
             const data = await callOpenRouterChat({
-                model: 'poolside/laguna-s-2.1:free',
+                model: 'recursive/flint-v1.0:free',
                 messages: [{ role: "user", content: `Find potential duplicate vendors in this list. Look for same person, same business, or very similar applications. List:\n${summaries}\n\nRespond ONLY with JSON array of objects: [{"idx1": number, "idx2": number, "reason": "string"}]. If no duplicates found, respond [].` }]
             });
             if (!data) return [];
@@ -4359,7 +4368,7 @@
     }
 
     async function runDeepSeekAnalysis(passedVendor) {
-        if (!passedVendor || !OPENROUTER_API_KEY) return false;
+        if (!passedVendor || !aiAvailable()) return false;
         
         const isFoodVendor = passedVendor.food_license && passedVendor.food_license.toLowerCase() === 'yes';
         if (!isFoodVendor) return true; // Nothing to scan!
@@ -4416,14 +4425,15 @@
                     const currentDateStr = new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
                     
                     const scanTimeout = (getBuiltinSetting('ai_license_scan', 'timeout') || 15) * 1000;
-                    const scanModel = 'openrouter/free';
+                    const AI_VISION_MODELS = ['openrouter/free', 'google/gemma-4-26b-a4b-it:free'];
+                    let scanModel = AI_VISION_MODELS[0];
 
                     const MAX_RETRIES = 2;
                     let lastApiError = null;
 
                     for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
                         /* key check removed: AI is server-side now */
-                        if (attempt > 0) await new Promise(r => setTimeout(r, 2000 * attempt));
+                        if (attempt > 0) { scanModel = AI_VISION_MODELS[Math.min(attempt, AI_VISION_MODELS.length - 1)]; await new Promise(r => setTimeout(r, 2000 * attempt)); }
 
                         const retryController = new AbortController();
                         const retryTimeoutId = setTimeout(() => retryController.abort(), scanTimeout);
@@ -4453,8 +4463,11 @@
                             clearTimeout(retryTimeoutId);
 
                             if (visionRes.status === 404) {
-                                licenseOcrResult = "⚠️ AI endpoint unavailable (404).";
-                                break;
+                                lastApiError = 'HTTP 404';
+                                if (attempt === MAX_RETRIES) {
+                                    licenseOcrResult = "⚠️ AI endpoint unavailable (404).";
+                                }
+                                continue;
                             }
 
                             if (visionRes.ok) {
@@ -11204,7 +11217,7 @@
     }
 
     /* ============================= CABBIE AI ============================= */
-    const CABBIE_MODEL = 'poolside/laguna-s-2.1:free';
+    const CABBIE_MODEL = 'recursive/flint-v1.0:free';
     let cabbieHistory = [];
     let cabbieBusy = false;
 
@@ -11314,7 +11327,7 @@
         overlay.classList.toggle('open');
         if (opening) {
             const note = document.getElementById('cabbieSetupNote');
-            if (note) note.style.display = OPENROUTER_API_KEY ? 'none' : 'block';
+            if (note) note.style.display = aiAvailable() ? 'none' : 'block';
             const messages = document.getElementById('cabbieMessages');
             if (messages && messages.children.length === 0) {
                 const firstName = currentUser && currentUser.name === 'Master Admin' ? 'Admin' : (currentUser && currentUser.name ? currentUser.name.split(' ')[0] : '');
