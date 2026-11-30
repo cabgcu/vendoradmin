@@ -1866,7 +1866,7 @@
             <button onclick="document.querySelectorAll('.sms-bulk-cb').forEach(c => c.checked = false)" style="background:transparent; border:none; color:var(--text-muted); cursor:pointer;">Deselect All</button>
         </div>
         <div id="smsBulkList" style="max-height: 300px; overflow-y: auto; background: var(--card-bg); border: 0.5px solid var(--glass-border); border-radius: var(--radius-inner); margin-bottom: 20px;"></div>
-        <button id="smsBulkGo" onclick="executeSmsBulk()" class="btn-action" style="width: 100%; padding: 15px; font-size: 1.1rem;">Queue Texts</button>
+        <button id="smsBulkGo" onclick="executeSmsBulk()" class="btn-action" style="width: 100%; padding: 15px; font-size: 1.1rem;">Send Texts</button>
     </div>
 </div>
 
@@ -2836,6 +2836,16 @@
             d = j && j.data;
         } catch (e) { d = null; }
         if (!d) { wrap.firstChild.textContent = 'This page is not available.'; return; }
+        if (d.html) {
+            wrap.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#f3f4f6;overflow:auto;';
+            wrap.innerHTML = '';
+            const fr = document.createElement('iframe');
+            fr.setAttribute('sandbox', 'allow-top-navigation-by-user-activation');
+            fr.style.cssText = 'width:100%;height:100%;border:0;background:#f3f4f6;';
+            fr.srcdoc = String(d.html).replace('<head>', '<head><base target="_top">');
+            wrap.appendChild(fr);
+            return;
+        }
         let html = esc2(d.body).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
             .replace(/(https?:\/\/[^\s<]+)/g, u => '<a style="color:#6cb4ff" href="' + u + '">' + u + '</a>').replace(/\n/g, '<br>');
         wrap.firstChild.innerHTML = '<h2 style="margin:0 0 16px;">' + esc2(d.subject) + '</h2><div style="line-height:1.5;">' + html + '</div>' +
@@ -6494,7 +6504,7 @@ async function fetchOpenRouterWithRetry(payload, { title = "CAB Admin System" } 
 
             const smsSt = String(v.sms_status || '').toLowerCase();
             const smsSentBadge = smsSt === 'sent' ? '<span class="tag green">Sent</span>'
-                : (smsSt === 'queued' || smsSt === 'sending') ? '<span class="tag blue">Queued</span>'
+                : (smsSt === 'queued' || smsSt === 'sending') ? '<span class="tag blue">Sending</span>'
                 : (smsSt === 'failed' || smsSt === 'error') ? '<span class="tag red">Failed</span>'
                 : '<span class="tag yellow">Unsent</span>';
 
@@ -8159,11 +8169,11 @@ async function fetchOpenRouterWithRetry(payload, { title = "CAB Admin System" } 
         if (!list.length) { showToast('No eligible vendors found in this view.'); return; }
         document.getElementById('smsBulkTitle').textContent = isCustom ? 'Custom SMS' : (alsoEmail ? 'Bulk SMS + Email' : 'Bulk SMS');
         document.getElementById('smsBulkHelp').textContent = isCustom
-            ? 'Write one text and pick who gets it. Texts are queued and go out in batches of 5 by the sender. Vendors with no valid phone or already texted are skipped.'
-            : 'Each vendor gets the SMS template for their status (edit them in Settings > SMS Templates).' + (alsoEmail ? ' The status email is sent too.' : '') + ' Texts are queued and go out in batches of 5. Vendors with no valid phone or already texted are skipped.';
+            ? 'Write one text and pick who gets it. Texts go out one at a time. Vendors with no valid phone are skipped.'
+            : 'Each vendor gets the SMS template for their status (edit them in Settings > SMS Templates).' + (alsoEmail ? ' The status email is sent too.' : '') + ' Texts go out one at a time. Vendors with no valid phone are skipped.';
         document.getElementById('smsBulkCustomWrap').style.display = isCustom ? '' : 'none';
         document.getElementById('smsBulkRecipLabel').textContent = isCustom ? '2. Select Recipients' : 'Select Recipients';
-        document.getElementById('smsBulkGo').textContent = isCustom ? 'Queue Custom Texts' : (alsoEmail ? 'Queue Texts + Send Emails' : 'Queue Texts');
+        document.getElementById('smsBulkGo').textContent = isCustom ? 'Send Custom Texts' : (alsoEmail ? 'Send Texts + Emails' : 'Send Texts');
         if (isCustom) { document.getElementById('smsCustomEditor').innerHTML = ''; smsCustomChanged(); }
         document.getElementById('smsBulkList').innerHTML = list.map(v => {
             const done = ['queued', 'sending', 'sent'].includes(v.sms_status || '');
@@ -8178,7 +8188,7 @@ async function fetchOpenRouterWithRetry(payload, { title = "CAB Admin System" } 
         if (!ids.length) { showToast('Select at least one vendor.'); return; }
         const custom = _smsBulkMode === 'custom' ? document.getElementById('smsCustomBody').value.trim() : '';
         if (_smsBulkMode === 'custom' && !custom) { showToast('Write the text first.'); return; }
-        showToast('Queueing ' + ids.length + ' text(s)...');
+        showToast('Sending ' + ids.length + ' text(s)...');
         const btn = document.getElementById('smsBulkGo'); btn.disabled = true;
         let queued = 0; const skipped = []; const okIds = [];
         for (let i = 0; i < ids.length; i += 5) {
@@ -8186,7 +8196,7 @@ async function fetchOpenRouterWithRetry(payload, { title = "CAB Admin System" } 
             const args = { vendorIds: chunk, nudge: i + 5 >= ids.length, total: ids.length };
             if (custom) args.customBody = custom;
             const { body: j } = await call({ action: 'sm_queue_sms', token: getToken(), args });
-            if (j.error || !j.data) { showToast(typeof j.error === 'string' ? j.error : ((j.error && j.error.message) || 'Could not queue')); break; }
+            if (j.error || !j.data) { showToast(typeof j.error === 'string' ? j.error : ((j.error && j.error.message) || 'Could not send')); break; }
             queued += j.data.queued; (j.data.skipped || []).forEach(x => skipped.push(x));
             const sk = new Set((j.data.skipped || []).map(x => x[0]));
             chunk.forEach(id => { if (!sk.has(id)) okIds.push(id); });
@@ -8201,18 +8211,18 @@ async function fetchOpenRouterWithRetry(payload, { title = "CAB Admin System" } 
             _realtimePaused = false;
         }
         btn.disabled = false; closeSmsBulkModal();
-        showToast(queued + ' text(s) queued' + (skipped.length ? ', ' + skipped.length + ' skipped' : '') + '.');
+        showToast('Sending ' + queued + ' text(s)' + (skipped.length ? ', ' + skipped.length + ' skipped' : '') + '.');
         refreshData(null, true);
     }
     async function sendSmsToVendor(id, alsoEmail) {
         if (currentUser.role !== 'admin') { showToast('Only admins can send texts.'); return; }
         const vendor = currentData.vendors.find(v => v.id === id); if (!vendor) return;
         if (vendor.status === 'Needs Review' || vendor.status === 'Pending') { showToast('Cannot text a pending application.'); return; }
-        showToast('Queueing text for ' + vendor.first_name + ' ' + vendor.last_name + '...');
+        showToast('Sending 1 text to ' + vendor.first_name + ' ' + vendor.last_name + '...');
         const { body: j } = await call({ action: 'sm_queue_sms', token: getToken(), args: { vendorIds: [id], resend: true } });
-        if (j.error || !j.data) { showToast(typeof j.error === 'string' ? j.error : ((j.error && j.error.message) || 'Could not queue the text')); return; }
-        if (j.data.queued) showToast('Text queued. It sends in the next batch.');
-        else showToast('Not queued: ' + ((j.data.skipped[0] || [])[1] || 'unknown'));
+        if (j.error || !j.data) { showToast(typeof j.error === 'string' ? j.error : ((j.error && j.error.message) || 'Could not send the text')); return; }
+        if (j.data.queued) showToast('Sending 1 text...');
+        else showToast('Not sent: ' + ((j.data.skipped[0] || [])[1] || 'unknown'));
         if (alsoEmail && j.data.queued) await resendEmail(id);
     }
 
