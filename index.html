@@ -1490,6 +1490,10 @@
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
         <span>Mail</span>
     </button>
+    <button class="mob-nav-btn" data-view="sms" id="mob-nav-sms" onclick="mobileNavTo('sms')" style="display:none;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Texts</span>
+    </button>
     <button class="mob-nav-btn" data-view="scan" onclick="mobileNavTo('scan')">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
         <span>Check In</span>
@@ -1991,6 +1995,7 @@
             <button onclick="setFilter('inbox')" id="nav-inbox" class="nav-link control-item"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Vendors<span class="count" id="navCountVendors"></span></button>
             <button onclick="setFilter('profiles')" id="nav-profiles" class="nav-link control-item"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profiles</button>
             <button onclick="toggleView('mail')" id="nav-mail" class="nav-link control-item" style="display:none;"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Mail<span id="mailNavBadge" class="nav-badge" style="display:none;"></span></button>
+            <button onclick="toggleView('sms')" id="nav-sms" class="nav-link control-item" style="display:none;"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Texts<span id="smsNavBadge" class="nav-badge" style="display:none;"></span></button>
             <button onclick="toggleView('scan')" id="nav-scan" class="nav-link control-item"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>Check In</button>
             <button onclick="toggleView('settings')" id="nav-settings" class="nav-link control-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</button>
         </nav>
@@ -2191,6 +2196,23 @@
             </div>
             <div class="mail-pane mail-detail-pane">
                 <div id="mailDetail" class="mail-scroll"><div class="mail-empty">Select a conversation to read it.</div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- VIEW: SMS (two-way texts with vendors) -->
+    <div id="view-sms" class="view" style="display:none;">
+        <div class="mail-toolbar">
+            <h3 style="margin:0;">Texts</h3>
+            <span id="smsListInfo" style="color:var(--text-muted); font-size:0.78rem;"></span>
+            <button class="mail-btn" style="margin-left:auto; padding:0 14px;" onclick="smsLoadList()" title="Refresh">&#8635;</button>
+        </div>
+        <div class="mail-layout" id="smsLayout">
+            <div class="mail-pane mail-list-pane">
+                <div class="mail-scroll" id="smsList"></div>
+            </div>
+            <div class="mail-pane mail-detail-pane">
+                <div id="smsDetail" class="mail-scroll"><div class="mail-empty">Select a conversation to read it.</div></div>
             </div>
         </div>
     </div>
@@ -3021,6 +3043,121 @@
         try { data = await resp.json(); } catch (e) { throw new Error('The Gmail script returned an unexpected response. Check that it is deployed as a Web app with access "Anyone".'); }
         if (!data.ok) throw new Error(data.error === 'unauthorized' ? 'Gmail script rejected the secret key. Check Settings → System & Data.' : (data.error || 'Gmail request failed'));
         return data;
+    }
+
+
+    // ===== TEXTS TAB: two-way SMS with vendors (sidecar action sms_inbox) =====
+    const smsState = { threads: [], open: null, timer: null };
+
+    async function smsCall(args) {
+        const { body: j } = await call({ action: 'sms_inbox', token: getToken(), args });
+        if (j && j.error) throw new Error(j.error.message || 'Request failed');
+        return j ? j.data : null;
+    }
+
+    function smsFmt(ts) {
+        const d = new Date(ts); if (isNaN(d)) return '';
+        const now = new Date();
+        return d.toDateString() === now.toDateString()
+            ? d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+            : d.toLocaleDateString([], { month: 'short', day: 'numeric' }) + ' ' + d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    }
+
+    function smsThreadKey(t) { return t.vendor_id || ('phone:' + t.phone); }
+
+    function smsRenderBadge() {
+        const n = smsState.threads.reduce((a, t) => a + (t.unread || 0), 0);
+        const b = document.getElementById('smsNavBadge');
+        if (b) { b.textContent = n; b.style.display = n ? '' : 'none'; }
+    }
+
+    function smsRenderList() {
+        const el = document.getElementById('smsList');
+        document.getElementById('smsListInfo').textContent = smsState.threads.length ? smsState.threads.length + ' conversations' : '';
+        if (!smsState.threads.length) { el.innerHTML = '<div class="mail-empty">No text conversations yet.</div>'; return; }
+        el.innerHTML = smsState.threads.map(t => {
+            const key = smsThreadKey(t);
+            const who = t.name || t.phone || 'Unknown';
+            return `<div class="mail-row ${t.unread ? 'unread' : ''} ${smsState.open && smsThreadKey(smsState.open) === key ? 'open' : ''}" data-key="${escapeHtml(key)}" onclick="smsOpenThread(this.dataset.key)">
+                <div class="mail-row-main">
+                    <div class="mail-row-top"><span class="mail-row-from">${t.unread ? '<span class="mail-unread-dot"></span>' : ''}${escapeHtml(who)}${t.unread ? ' <span style="opacity:.7">(' + t.unread + ')</span>' : ''}</span><span class="mail-row-date">${smsFmt(t.last_ts)}</span></div>
+                    <div class="mail-row-subject">${t.last_dir === 'out' ? 'You: ' : ''}${escapeHtml(String(t.last_body || '').slice(0, 90))}</div>
+                    ${t.flagged ? '<div><span class="mail-chip">Needs a look</span></div>' : ''}
+                </div>
+            </div>`;
+        }).join('');
+    }
+
+    async function smsLoadList() {
+        try {
+            smsState.threads = (await smsCall({ op: 'threads' })) || [];
+            smsState.threads.sort((a, b) => String(b.last_ts).localeCompare(String(a.last_ts)));
+            smsRenderBadge(); smsRenderList();
+        } catch (e) { const el = document.getElementById('smsList'); if (el) el.innerHTML = '<div class="mail-empty">Could not load texts.</div>'; }
+    }
+
+    function smsStartPolling() {
+        if (smsState.timer) return;
+        smsLoadList();
+        smsState.timer = setInterval(() => {
+            if (document.hidden) return;
+            const open = document.getElementById('view-sms');
+            if (open && open.style.display !== 'none' && smsState.open) smsOpenThread(smsThreadKey(smsState.open), true);
+            else smsLoadList();
+        }, 60000);
+    }
+
+    async function smsOpenThread(key, keepDraft) {
+        const t = smsState.threads.find(x => smsThreadKey(x) === key);
+        if (!t) return;
+        smsState.open = t;
+        const detail = document.getElementById('smsDetail');
+        const draft = keepDraft && document.getElementById('smsReplyBox') ? document.getElementById('smsReplyBox').value : '';
+        let msgs = [];
+        try { msgs = (await smsCall({ op: 'thread', vendorId: t.vendor_id, phone: t.phone })) || []; }
+        catch (e) { detail.innerHTML = '<div class="mail-empty">Could not load this conversation.</div>'; return; }
+        t.unread = 0; smsRenderBadge(); smsRenderList();
+        const bubbles = msgs.map(m => {
+            const out = m.direction === 'out';
+            return `<div style="display:flex; justify-content:${out ? 'flex-end' : 'flex-start'}; margin:6px 0;">
+                <div style="max-width:78%; padding:9px 13px; border-radius:16px; font-size:0.9rem; white-space:pre-wrap; word-break:break-word; ${out ? 'background:var(--brand-primary); color:#fff;' : 'background:var(--row-hover); color:var(--text-main);'}">${escapeHtml(m.body || '')}<div style="font-size:0.68rem; opacity:.7; margin-top:4px;">${m.pending ? 'Sending...' : smsFmt(m.ts)}${m.note && !out ? ' &middot; ' + escapeHtml(m.note) : ''}</div></div></div>`;
+        }).join('') || '<div class="mail-empty">No messages.</div>';
+        const canReply = !!t.vendor_id;
+        detail.innerHTML = `<div style="display:flex; align-items:center; gap:8px; padding:12px 14px; border-bottom:1px solid var(--table-border);">
+                <strong style="flex:1;">${escapeHtml(t.name || t.phone || 'Unknown')} <span style="color:var(--text-muted); font-weight:500; font-size:0.8rem;">${escapeHtml(t.phone || '')}</span></strong>
+                <button class="mail-btn danger" onclick="smsDeleteThread()">Delete</button></div>
+            <div id="smsBubbles" style="padding:10px 14px; overflow:auto; flex:1;">${bubbles}</div>
+            ${canReply ? `<div style="display:flex; gap:8px; padding:10px 14px; border-top:1px solid var(--table-border);">
+                <textarea id="smsReplyBox" class="modern-input" rows="2" maxlength="320" placeholder="Reply (1-2 short lines)" style="flex:1; height:auto; padding:8px 12px;"></textarea>
+                <button class="btn-action" id="smsReplyBtn" onclick="smsSendReply()">Send</button></div>` : '<div class="mail-empty" style="padding:10px;">No vendor linked to this number, so replies are off.</div>'}`;
+        const box = document.getElementById('smsReplyBox'); if (box && draft) box.value = draft;
+        const bub = document.getElementById('smsBubbles'); if (bub) bub.scrollTop = bub.scrollHeight;
+    }
+
+    async function smsSendReply() {
+        const t = smsState.open; const box = document.getElementById('smsReplyBox'); const btn = document.getElementById('smsReplyBtn');
+        if (!t || !box) return;
+        const text = box.value.trim();
+        if (!text) return;
+        btn.disabled = true;
+        try {
+            await smsCall({ op: 'reply', vendorId: t.vendor_id, body: text });
+            showToast('Sending 1 text to ' + (t.name || 'vendor') + '...');
+            box.value = '';
+            await smsOpenThread(smsThreadKey(t));
+        } catch (e) { showToast('Not sent: ' + e.message); }
+        btn.disabled = false;
+    }
+
+    async function smsDeleteThread() {
+        const t = smsState.open; if (!t) return;
+        if (!confirm('Delete this conversation from the admin? The vendor is not affected.')) return;
+        try {
+            await smsCall({ op: 'delete', vendorId: t.vendor_id, phone: t.phone });
+            smsState.open = null;
+            document.getElementById('smsDetail').innerHTML = '<div class="mail-empty">Conversation deleted.</div>';
+            await smsLoadList();
+        } catch (e) { showToast('Could not delete: ' + e.message); }
     }
 
     function mailOnOpen() {
@@ -4335,6 +4472,9 @@ async function fetchOpenRouterWithRetry(payload, { title = "CAB Admin System" } 
         const isAdminUser = currentUser && currentUser.role === 'admin';
         document.getElementById('nav-mail').style.display = isAdminUser ? 'flex' : 'none';
         document.getElementById('mob-nav-mail').style.display = isAdminUser ? '' : 'none';
+        document.getElementById('nav-sms').style.display = isAdminUser ? 'flex' : 'none';
+        document.getElementById('mob-nav-sms').style.display = isAdminUser ? '' : 'none';
+        if (isAdminUser) smsStartPolling();
 
         // Securely fetch API keys from Supabase Secrets
         const keysToFetch = currentUser.role === 'admin' ? ['BREVO_API_KEY', 'OPENROUTER_API_KEY', 'GMAIL_SCRIPT_URL', 'GMAIL_SCRIPT_SECRET'] : ['OPENROUTER_API_KEY'];
@@ -5528,6 +5668,11 @@ async function fetchOpenRouterWithRetry(payload, { title = "CAB Admin System" } 
             document.getElementById('view-mail').style.display = 'block';
             syncMobileNav('mail');
             mailOnOpen();
+        } else if (v === 'sms') {
+            document.getElementById('nav-sms').classList.add('active-mail');
+            document.getElementById('view-sms').style.display = 'block';
+            syncMobileNav('sms');
+            smsLoadList();
         }
     }
 
@@ -5543,6 +5688,8 @@ async function fetchOpenRouterWithRetry(payload, { title = "CAB Admin System" } 
             setFilter('profiles');
         } else if (view === 'mail') {
             toggleView('mail');
+        } else if (view === 'sms') {
+            toggleView('sms');
         } else if (view === 'scan') {
             toggleView('scan');
         } else if (view === 'settings') {
