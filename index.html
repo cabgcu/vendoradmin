@@ -951,7 +951,7 @@
             td.c-name { grid-area: name; }
             td.c-status { grid-area: type; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; padding-left: 44px !important; }
             td.c-checkin { grid-area: checkin; align-self: center; }
-            td.c-cat, td.c-resp, td.c-email, td.c-actions { display: none; }
+            td.c-cat, td.c-resp, td.c-email, td.c-sms, td.c-actions { display: none; }
             .m-only { display: inline-flex; }
             .vendor-sub .tag { display: none; }
 
@@ -2102,7 +2102,7 @@
 
             <div class="table-scroll">
                 <table>
-                    <thead><tr><th>Vendor</th><th>Category</th><th>Status</th><th>Response</th><th>Email</th><th class="c-checkin">Check in</th><th></th></tr></thead>
+                    <thead><tr><th>Vendor</th><th>Category</th><th>Status</th><th>Response</th><th>Email</th><th class="c-sms">SMS</th><th class="c-checkin">Check in</th><th></th></tr></thead>
                     <tbody id="vendorTableBody"></tbody>
                 </table>
             </div>
@@ -4825,7 +4825,7 @@ async function fetchOpenRouterWithRetry(payload, { title = "CAB Admin System" } 
             currentData.activeId = null;
             currentData.activeEvent = null;
             ['eventDropdown', 'eventDropdownMobile'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = '<option>No Active Markets</option>'; });
-            document.getElementById('vendorTableBody').innerHTML = '<tr><td colspan="7" style="text-align:center;">No events. Create one in Settings.</td></tr>';
+            document.getElementById('vendorTableBody').innerHTML = '<tr><td colspan="8" style="text-align:center;">No events. Create one in Settings.</td></tr>';
             
             // Check for null before setting innerText
             if (document.getElementById('countInbox')) document.getElementById('countInbox').innerText = 0;
@@ -6438,7 +6438,7 @@ async function fetchOpenRouterWithRetry(payload, { title = "CAB Admin System" } 
         const tbody = document.getElementById('vendorTableBody');
         
         if (filtered.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding: 40px;">No applications found in this view.</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding: 40px;">No applications found in this view.</td></tr>';
             return;
         }
 
@@ -6491,6 +6491,12 @@ async function fetchOpenRouterWithRetry(payload, { title = "CAB Admin System" } 
             } else {
                 emailSentBadge = `<span class="tag yellow">Unsent</span>`;
             }
+
+            const smsSt = String(v.sms_status || '').toLowerCase();
+            const smsSentBadge = smsSt === 'sent' ? '<span class="tag green">Sent</span>'
+                : (smsSt === 'queued' || smsSt === 'sending') ? '<span class="tag blue">Queued</span>'
+                : (smsSt === 'failed' || smsSt === 'error') ? '<span class="tag red">Failed</span>'
+                : '<span class="tag yellow">Unsent</span>';
 
             const colorNote = getParsedNotes(v.internal_notes).find(n => n.type === 'color_code');
             const rowColor = colorNote ? colorNote.color : '';
@@ -6546,6 +6552,7 @@ async function fetchOpenRouterWithRetry(payload, { title = "CAB Admin System" } 
                 <td class="c-status">${statusSelect}<span class="m-only">${responseTag}</span></td>
                 <td class="c-resp">${responseTag}</td>
                 <td class="c-email">${emailSentBadge}</td>
+                <td class="c-sms">${smsSentBadge}</td>
                 <td class="c-checkin">${checkInCell}</td>
                 <td class="c-actions">
                     <div class="action-wrapper" onclick="event.stopPropagation()">
@@ -8202,7 +8209,7 @@ async function fetchOpenRouterWithRetry(payload, { title = "CAB Admin System" } 
         const vendor = currentData.vendors.find(v => v.id === id); if (!vendor) return;
         if (vendor.status === 'Needs Review' || vendor.status === 'Pending') { showToast('Cannot text a pending application.'); return; }
         showToast('Queueing text for ' + vendor.first_name + ' ' + vendor.last_name + '...');
-        const { body: j } = await call({ action: 'sm_queue_sms', token: getToken(), args: { vendorIds: [id] } });
+        const { body: j } = await call({ action: 'sm_queue_sms', token: getToken(), args: { vendorIds: [id], resend: true } });
         if (j.error || !j.data) { showToast(typeof j.error === 'string' ? j.error : ((j.error && j.error.message) || 'Could not queue the text')); return; }
         if (j.data.queued) showToast('Text queued. It sends in the next batch.');
         else showToast('Not queued: ' + ((j.data.skipped[0] || [])[1] || 'unknown'));
