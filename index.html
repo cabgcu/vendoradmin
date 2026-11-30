@@ -2378,25 +2378,57 @@
 
             <!-- TAB 2: EMAILS -->
             <div id="settings-tab-sms" class="settings-section" style="display:none;">
-    <div style="max-width:760px;padding:16px;">
-        <h3 style="margin:0 0 6px;">SMS Templates</h3>
-        <div style="color:var(--text-muted);font-size:.85rem;margin-bottom:12px;">One text per status. Placeholders: {{FIRST}} {{LAST}} {{MARKET_NAME}} {{MARKET_DATE}} {{VIEW_LINK}} {{CONFIRM_LINK}} {{DECLINE_LINK}}. Keep it short.</div>
-        <div id="smsTplList"></div>
-        <div style="margin-top:14px;border-top:1px solid rgba(255,255,255,.12);padding-top:14px;">
-            <input type="hidden" id="smsTplId">
-            <label class="stat-label">Name</label><input id="smsTplName" class="modern-input" style="margin-bottom:8px;">
-            <label class="stat-label">Used for</label>
-            <select id="smsTplKey" class="modern-input" style="margin-bottom:8px;">
-                <option value="approved">Approved</option><option value="power">Approved + electricity</option>
-                <option value="power_denied">Approved, no electricity</option><option value="denied">Not approved</option><option value="custom">Custom (pick when sending)</option>
-            </select>
-            <label class="stat-label">Message</label><textarea id="smsTplBody" class="modern-input" rows="6" maxlength="600" style="margin-bottom:8px;"></textarea>
-            <button class="btn-action" onclick="saveSmsTemplate()">Save SMS Template</button>
-            <button class="fb-pill" onclick="newSmsTemplate()" style="margin-left:8px;">+ New</button>
-        </div>
-    </div>
-</div>
-<div id="settings-tab-emails" class="settings-section" style="display:none;">
+                <!-- Template selector + actions -->
+                <div style="display:flex; gap:10px; align-items:center; margin-bottom:10px; flex-wrap:wrap;">
+                    <select id="smsTplSelect" class="modern-input" style="width:auto; height:42px; padding:0 38px 0 14px; margin:0; font-weight:600; flex:1; min-width:180px;" onchange="smsSelectTemplate(this.value)"></select>
+                    <div style="display:flex; gap:6px;">
+                        <button class="fb-pill" onclick="smsNewTemplate()" style="padding:7px 14px;">+ New</button>
+                        <button class="fb-pill" onclick="smsDuplicateTemplate()" style="padding:7px 14px;">Duplicate</button>
+                        <button class="fb-pill" onclick="smsRenameTemplate()" style="padding:7px 14px;">Rename</button>
+                        <button class="fb-pill fb-pill-danger" id="smsBtnDelete" onclick="smsDeleteTemplate()" style="padding:7px 14px;">Delete</button>
+                    </div>
+                </div>
+
+                <!-- Use-for row -->
+                <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-bottom:16px; padding:10px 14px; background:#141414; border:1px solid var(--glass-border); border-radius:12px;">
+                    <span style="font-size:0.72rem; color:var(--text-muted); font-weight:600; margin-right:4px;">Use for:</span>
+                    <select id="smsTplKey" class="fb-select" style="font-size:0.7rem;" onchange="smsDraftChanged()">
+                        <option value="approved">Approved</option>
+                        <option value="power">Approved (Power Granted)</option>
+                        <option value="power_denied">Approved (Power Denied)</option>
+                        <option value="denied">Denied</option>
+                        <option value="custom">Custom (pick when sending)</option>
+                    </select>
+                    <span style="font-size:0.72rem; color:var(--text-muted);">Texts are plain text, keep them short.</span>
+                </div>
+
+                <!-- Insert toolbar (same chips as the email editor) -->
+                <div class="rich-toolbar-floating">
+                    <span class="rich-toolbar-label">Insert</span>
+                    <button type="button" class="var-chip" onclick="smsInsertVar('{{FIRST}}')">First Name</button>
+                    <button type="button" class="var-chip" onclick="smsInsertVar('{{LAST}}')">Last Name</button>
+                    <button type="button" class="var-chip" onclick="smsInsertVar('{{MARKET_NAME}}')">Market Name</button>
+                    <button type="button" class="var-chip" onclick="smsInsertVar('{{MARKET_DATE}}')">Market Date</button>
+                    <button type="button" class="var-chip" onclick="smsInsertVar('{{VIEW_LINK}}')">View Email Link</button>
+                    <button type="button" class="var-chip confirm" onclick="smsInsertVar('{{CONFIRM_LINK}}')">Confirm Link</button>
+                    <button type="button" class="var-chip decline" onclick="smsInsertVar('{{DECLINE_LINK}}')">Decline Link</button>
+                </div>
+
+                <!-- Message + phone preview -->
+                <div style="background:#f3f4f6; border-radius: var(--radius-card); padding:20px;">
+                    <div style="max-width:420px; margin:0 auto;">
+                        <textarea id="smsTplBody" rows="8" maxlength="600" oninput="smsDraftChanged()" style="width:100%; box-sizing:border-box; background:#fff; color:#222; border:1px solid #d1d5db; border-radius:16px; padding:14px 16px; font-size:14px; line-height:1.5; font-family:'Segoe UI',sans-serif; outline:none; resize:vertical;"></textarea>
+                        <div style="display:flex; justify-content:space-between; font-size:.75rem; color:#6b7280; margin:6px 4px 14px;"><span>Preview</span><span id="smsCount">0 characters</span></div>
+                        <div id="smsPreview" style="background:#34C759; color:#fff; border-radius:18px 18px 4px 18px; padding:12px 14px; font-size:14px; line-height:1.45; white-space:pre-wrap; margin-left:36px;"></div>
+                    </div>
+                </div>
+
+                <div style="display:flex; justify-content:flex-end; align-items:center; margin-top:14px;">
+                    <button onclick="smsSaveTemplate()" class="btn-action" style="padding: 12px 24px;">Save Template</button>
+                </div>
+            </div>
+
+            <div id="settings-tab-emails" class="settings-section" style="display:none;">
 
                 <!-- Template selector + actions -->
                 <div style="display:flex; gap:10px; align-items:center; margin-bottom:10px; flex-wrap:wrap;">
@@ -7979,35 +8011,67 @@ async function fetchOpenRouterWithRetry(payload, { title = "CAB Admin System" } 
 
     // ---- SMS templates + queue (added) ----
     let _smsTpls = [];
-    async function loadSmsTemplates() {
+    let _smsCurId = '';
+    async function loadSmsTemplates(keepId) {
         const { body: j } = await call({ action: 'sms_templates', token: getToken(), args: { op: 'list' } });
         _smsTpls = (j && j.data) || [];
-        const el = document.getElementById('smsTplList');
-        if (!el) return;
-        const label = { approved: 'Approved', power: 'Approved + electricity', power_denied: 'Approved, no electricity', denied: 'Not approved', custom: 'Custom' };
-        el.innerHTML = _smsTpls.map(t => `<div style="padding:10px;border:1px solid rgba(255,255,255,.12);border-radius:8px;margin-bottom:8px;">
-            <b>${escapeHtmlSms(t.name)}</b> <span style="color:var(--text-muted);font-size:.8rem;">(${label[t.status_key] || t.status_key})</span>
-            <div style="white-space:pre-wrap;font-size:.85rem;margin:6px 0;">${escapeHtmlSms(t.body)}</div>
-            <button class="fb-pill" onclick="editSmsTemplate('${t.id}')">Edit</button>
-            <button class="fb-pill fb-pill-danger" onclick="deleteSmsTemplate('${t.id}')">Delete</button></div>`).join('') || '<div style="color:var(--text-muted)">No SMS templates yet.</div>';
+        const sel = document.getElementById('smsTplSelect');
+        if (!sel) return;
+        sel.innerHTML = _smsTpls.map(t => `<option value="${t.id}">${escapeHtmlSms(t.name)}</option>`).join('') || '<option value="">No SMS templates yet</option>';
+        const id = (keepId && _smsTpls.find(t => t.id === keepId)) ? keepId : (_smsTpls[0] ? _smsTpls[0].id : '');
+        sel.value = id; smsSelectTemplate(id);
     }
     function escapeHtmlSms(x) { return String(x == null ? '' : x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
-    function newSmsTemplate() { ['smsTplId', 'smsTplName', 'smsTplBody'].forEach(i => document.getElementById(i).value = ''); document.getElementById('smsTplKey').value = 'custom'; }
-    function editSmsTemplate(id) {
-        const t = _smsTpls.find(x => x.id === id); if (!t) return;
-        document.getElementById('smsTplId').value = t.id; document.getElementById('smsTplName').value = t.name;
-        document.getElementById('smsTplKey').value = t.status_key; document.getElementById('smsTplBody').value = t.body;
+    function smsSelectTemplate(id) {
+        _smsCurId = id;
+        const t = _smsTpls.find(x => x.id === id) || { status_key: 'custom', body: '' };
+        document.getElementById('smsTplKey').value = t.status_key || 'custom';
+        document.getElementById('smsTplBody').value = t.body || '';
+        document.getElementById('smsBtnDelete').style.display = id ? '' : 'none';
+        smsDraftChanged();
     }
-    async function saveSmsTemplate() {
-        const args = { op: 'save', id: document.getElementById('smsTplId').value || undefined, name: document.getElementById('smsTplName').value,
-            status_key: document.getElementById('smsTplKey').value, body: document.getElementById('smsTplBody').value };
-        const { body: j } = await call({ action: 'sms_templates', token: getToken(), args });
-        if (j.error) { showToast(typeof j.error === 'string' ? j.error : (j.error.message || 'Could not save')); return; }
-        showToast('SMS template saved'); newSmsTemplate(); loadSmsTemplates();
+    function smsDraftChanged() {
+        const v = document.getElementById('smsTplBody').value;
+        const sample = { '{{FIRST}}': 'Jordan', '{{LAST}}': 'Lee', '{{MARKET_NAME}}': 'Medieval Market', '{{MARKET_DATE}}': 'March 5, 2027',
+            '{{VIEW_LINK}}': 'cabgcu.com/vendoradmin/?view=abc123', '{{CONFIRM_LINK}}': 'cabgcu.com/vendoradmin/?confirm=abc123', '{{DECLINE_LINK}}': 'cabgcu.com/vendoradmin/?decline=abc123' };
+        let out = v; Object.keys(sample).forEach(k => { out = out.split(k).join(sample[k]); });
+        document.getElementById('smsPreview').textContent = out || 'Your message appears here';
+        document.getElementById('smsCount').textContent = v.length + ' characters';
     }
-    async function deleteSmsTemplate(id) {
-        if (!confirm('Delete this SMS template?')) return;
-        await call({ action: 'sms_templates', token: getToken(), args: { op: 'delete', id } });
+    function smsInsertVar(code) {
+        const ta = document.getElementById('smsTplBody');
+        const st = ta.selectionStart == null ? ta.value.length : ta.selectionStart, en = ta.selectionEnd == null ? st : ta.selectionEnd;
+        ta.value = ta.value.slice(0, st) + code + ta.value.slice(en);
+        ta.focus(); ta.selectionStart = ta.selectionEnd = st + code.length; smsDraftChanged();
+    }
+    async function smsPersist(id, name, key, body) {
+        const { body: j } = await call({ action: 'sms_templates', token: getToken(), args: { op: 'save', id: id || undefined, name, status_key: key, body } });
+        if (j.error) { showToast(typeof j.error === 'string' ? j.error : (j.error.message || 'Could not save')); return false; }
+        return true;
+    }
+    async function smsSaveTemplate() {
+        const t = _smsTpls.find(x => x.id === _smsCurId);
+        if (!t) { showToast('Create a template first with + New.'); return; }
+        if (await smsPersist(t.id, t.name, document.getElementById('smsTplKey').value, document.getElementById('smsTplBody').value)) { showToast('SMS template saved'); loadSmsTemplates(t.id); }
+    }
+    async function smsNewTemplate() {
+        const name = prompt('Name for the new SMS template:'); if (!name) return;
+        if (await smsPersist('', name, 'custom', 'Hey {{FIRST}} {{LAST}} - ')) { await loadSmsTemplates(); const n = _smsTpls.find(x => x.name === name); if (n) { document.getElementById('smsTplSelect').value = n.id; smsSelectTemplate(n.id); } }
+    }
+    async function smsDuplicateTemplate() {
+        const t = _smsTpls.find(x => x.id === _smsCurId); if (!t) return;
+        const name = prompt('Name for the copy:', t.name + ' copy'); if (!name) return;
+        if (await smsPersist('', name, 'custom', document.getElementById('smsTplBody').value)) { await loadSmsTemplates(); const n = _smsTpls.find(x => x.name === name); if (n) { document.getElementById('smsTplSelect').value = n.id; smsSelectTemplate(n.id); } }
+    }
+    async function smsRenameTemplate() {
+        const t = _smsTpls.find(x => x.id === _smsCurId); if (!t) return;
+        const name = prompt('Rename template:', t.name); if (!name) return;
+        if (await smsPersist(t.id, name, t.status_key, t.body)) loadSmsTemplates(t.id);
+    }
+    async function smsDeleteTemplate() {
+        const t = _smsTpls.find(x => x.id === _smsCurId); if (!t) return;
+        if (!confirm('Delete "' + t.name + '"?')) return;
+        await call({ action: 'sms_templates', token: getToken(), args: { op: 'delete', id: t.id } });
         loadSmsTemplates();
     }
     async function sendSmsToVendor(id, alsoEmail) {
