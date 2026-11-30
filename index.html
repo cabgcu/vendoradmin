@@ -2209,6 +2209,10 @@
         </div>
         <div class="mail-layout" id="smsLayout">
             <div class="mail-pane mail-list-pane">
+                <div style="display:flex; gap:6px; padding:8px 10px; border-bottom:1px solid var(--table-border);">
+                    <input id="smsSearch" class="modern-input" type="search" placeholder="Search texts" oninput="smsSearchInput()" style="flex:1; height:34px; padding:0 10px;">
+                    <button id="smsFuBtn" class="mail-btn" style="padding:0 10px;" onclick="smsToggleFu()" title="Show only conversations flagged for follow-up">&#9873; Follow-up</button>
+                </div>
                 <div class="mail-scroll" id="smsList"></div>
             </div>
             <div class="mail-pane mail-detail-pane">
@@ -3047,7 +3051,9 @@
 
 
     // ===== TEXTS TAB: two-way SMS with vendors (sidecar action sms_inbox) =====
-    const smsState = { threads: [], open: null, timer: null };
+    const smsState = { threads: [], open: null, timer: null, q: '', fuOnly: false, hits: null, hitTimer: null };
+    const SMS_COLORS = { red: '#ef4444', orange: '#f97316', yellow: '#eab308', green: '#22c55e', blue: '#3b82f6', purple: '#a855f7', gray: '#9ca3af' };
+    const SMS_STUCK_MS = 6 * 60 * 1000;
 
     async function smsCall(args) {
         const { body: j } = await call({ action: 'sms_inbox', token: getToken(), args });
@@ -3071,21 +3077,70 @@
         if (b) { b.textContent = n; b.style.display = n ? '' : 'none'; }
     }
 
+    function smsVisibleThreads() {
+        const q = (smsState.q || '').trim().toLowerCase();
+        return smsState.threads.filter(t => {
+            if (smsState.fuOnly && !t.followup) return false;
+            if (!q) return true;
+            if (((t.name || '') + ' ' + (t.phone || '') + ' ' + (t.last_body || '')).toLowerCase().includes(q)) return true;
+            return !!(smsState.hits && t.key && smsState.hits.indexOf(t.key) >= 0);
+        });
+    }
+
     function smsRenderList() {
         const el = document.getElementById('smsList');
-        document.getElementById('smsListInfo').textContent = smsState.threads.length ? smsState.threads.length + ' conversations' : '';
+        const vis = smsVisibleThreads();
+        document.getElementById('smsListInfo').textContent = smsState.threads.length ? (vis.length === smsState.threads.length ? smsState.threads.length + ' conversations' : vis.length + ' of ' + smsState.threads.length) : '';
+        const fb = document.getElementById('smsFuBtn');
+        if (fb) { fb.style.background = smsState.fuOnly ? 'var(--brand-primary)' : ''; fb.style.color = smsState.fuOnly ? '#fff' : ''; }
         if (!smsState.threads.length) { el.innerHTML = '<div class="mail-empty">No text conversations yet.</div>'; return; }
-        el.innerHTML = smsState.threads.map(t => {
+        if (!vis.length) { el.innerHTML = '<div class="mail-empty">No matching conversations.</div>'; return; }
+        el.innerHTML = vis.map(t => {
             const key = smsThreadKey(t);
             const who = t.name || t.phone || 'Unknown';
-            return `<div class="mail-row ${t.unread ? 'unread' : ''} ${smsState.open && smsThreadKey(smsState.open) === key ? 'open' : ''}" data-key="${escapeHtml(key)}" onclick="smsOpenThread(this.dataset.key)">
+            const col = SMS_COLORS[t.color] || '';
+            return `<div class="mail-row ${t.unread ? 'unread' : ''} ${smsState.open && smsThreadKey(smsState.open) === key ? 'open' : ''}" data-key="${escapeHtml(key)}" onclick="smsOpenThread(this.dataset.key)" style="${col ? 'border-left:5px solid ' + col + ';' : ''}">
                 <div class="mail-row-main">
-                    <div class="mail-row-top"><span class="mail-row-from">${t.unread ? '<span class="mail-unread-dot"></span>' : ''}${escapeHtml(who)}${t.unread ? ' <span style="opacity:.7">(' + t.unread + ')</span>' : ''}</span><span class="mail-row-date">${smsFmt(t.last_ts)}</span></div>
+                    <div class="mail-row-top"><span class="mail-row-from">${t.unread ? '<span class="mail-unread-dot"></span>' : ''}${escapeHtml(who)}${t.unread ? ' <span style="opacity:.7">(' + t.unread + ')</span>' : ''}${t.followup ? ' <span title="Follow-up" style="color:#f97316;">&#9873;</span>' : ''}</span><span class="mail-row-date">${smsFmt(t.last_ts)}</span></div>
                     <div class="mail-row-subject">${t.last_dir === 'out' ? 'You: ' : ''}${escapeHtml(String(t.last_body || '').slice(0, 90))}</div>
                     ${t.flagged ? '<div><span class="mail-chip">Needs a look</span></div>' : ''}
                 </div>
             </div>`;
         }).join('');
+    }
+
+    function smsSearchInput() {
+        smsState.q = document.getElementById('smsSearch').value || '';
+        smsRenderList();
+        clearTimeout(smsState.hitTimer);
+        const q = smsState.q.trim();
+        if (q.length < 2) { smsState.hits = null; return; }
+        smsState.hitTimer = setTimeout(async () => {
+            try { smsState.hits = (await smsCall({ op: 'search', q })) || []; } catch (e) { smsState.hits = null; }
+            if (smsState.q.trim() === q) smsRenderList();
+        }, 300);
+    }
+
+    function smsToggleFu() { smsState.fuOnly = !smsState.fuOnly; smsRenderList(); }
+
+    async function smsSetLabel(color, followup) {
+        const t = smsState.open; if (!t || !t.key) return;
+        const prev = { color: t.color, followup: t.followup };
+        t.color = color; t.followup = followup; smsRenderList(); smsRenderLabelBar();
+        try { await smsCall({ op: 'label', key: t.key, color: color, followup: followup }); }
+        catch (e) { t.color = prev.color; t.followup = prev.followup; smsRenderList(); smsRenderLabelBar(); showToast('Could not save: ' + e.message); }
+    }
+
+    function smsRenderLabelBar() {
+        const el = document.getElementById('smsLabelBar'); const t = smsState.open;
+        if (!el || !t) return;
+        el.innerHTML = Object.keys(SMS_COLORS).map(c => `<button title="${c}" onclick="smsSetLabel('${t.color === c ? '' : c}', ${!!t.followup})" style="width:20px; height:20px; border-radius:50%; border:${t.color === c ? '3px solid var(--text-main)' : '1px solid var(--table-border)'}; background:${SMS_COLORS[c]}; cursor:pointer; padding:0;"></button>`).join('')
+            + `<button class="mail-btn" style="padding:0 10px; margin-left:6px; ${t.followup ? 'background:#f97316; color:#fff;' : ''}" onclick="smsSetLabel('${t.color || ''}', ${!t.followup})">&#9873; ${t.followup ? 'Follow-up set' : 'Follow up later'}</button>`;
+    }
+
+    async function smsRetry(qid) {
+        try { await smsCall({ op: 'retry', qid: qid }); showToast('Sent.'); if (smsState.open) await smsOpenThread(smsThreadKey(smsState.open)); }
+        catch (e) { showToast('Could not retry: ' + e.message); }
     }
 
     async function smsLoadList() {
@@ -3120,16 +3175,18 @@
         const bubbles = msgs.map(m => {
             const out = m.direction === 'out';
             return `<div style="display:flex; justify-content:${out ? 'flex-end' : 'flex-start'}; margin:6px 0;">
-                <div style="max-width:78%; padding:9px 13px; border-radius:16px; font-size:0.9rem; white-space:pre-wrap; word-break:break-word; ${out ? 'background:var(--brand-primary); color:#fff;' : 'background:var(--row-hover); color:var(--text-main);'}">${escapeHtml(m.body || '')}<div style="font-size:0.68rem; opacity:.7; margin-top:4px;">${m.pending ? 'Sending...' : smsFmt(m.ts)}${m.note && !out ? ' &middot; ' + escapeHtml(m.note) : ''}</div></div></div>`;
+                <div style="max-width:78%; padding:9px 13px; border-radius:16px; font-size:0.9rem; white-space:pre-wrap; word-break:break-word; ${out ? 'background:var(--brand-primary); color:#fff;' : 'background:var(--row-hover); color:var(--text-main);'}">${escapeHtml(m.body || '')}<div style="font-size:0.68rem; opacity:.7; margin-top:4px;">${(m.pending || m.failed) ? ((m.failed || (m.updated && (Date.now() - new Date(m.updated).getTime()) > SMS_STUCK_MS)) ? '<a href="#" onclick="smsRetry(\'' + m.qid + '\'); return false;" style="color:#fff; background:#dc2626; padding:1px 7px; border-radius:8px; font-weight:700; text-decoration:none;">Failed, tap to retry</a>' : 'Sent') : smsFmt(m.ts)}${m.note && !out ? ' &middot; ' + escapeHtml(m.note) : ''}</div></div></div>`;
         }).join('') || '<div class="mail-empty">No messages.</div>';
         const canReply = !!t.vendor_id;
         detail.innerHTML = `<div style="display:flex; align-items:center; gap:8px; padding:12px 14px; border-bottom:1px solid var(--table-border);">
                 <strong style="flex:1;">${escapeHtml(t.name || t.phone || 'Unknown')} <span style="color:var(--text-muted); font-weight:500; font-size:0.8rem;">${escapeHtml(t.phone || '')}</span></strong>
                 <button class="mail-btn danger" onclick="smsDeleteThread()">Delete</button></div>
+            <div id="smsLabelBar" style="display:flex; align-items:center; gap:6px; padding:8px 14px; border-bottom:1px solid var(--table-border);"></div>
             <div id="smsBubbles" style="padding:10px 14px; overflow:auto; flex:1;">${bubbles}</div>
             ${canReply ? `<div style="display:flex; gap:8px; padding:10px 14px; border-top:1px solid var(--table-border);">
                 <textarea id="smsReplyBox" class="modern-input" rows="2" maxlength="320" placeholder="Reply (1-2 short lines)" style="flex:1; height:auto; padding:8px 12px;"></textarea>
                 <button class="btn-action" id="smsReplyBtn" onclick="smsSendReply()">Send</button></div>` : '<div class="mail-empty" style="padding:10px;">No vendor linked to this number, so replies are off.</div>'}`;
+        smsRenderLabelBar();
         const box = document.getElementById('smsReplyBox'); if (box && draft) box.value = draft;
         const bub = document.getElementById('smsBubbles'); if (bub) bub.scrollTop = bub.scrollHeight;
     }
@@ -3142,7 +3199,7 @@
         btn.disabled = true;
         try {
             await smsCall({ op: 'reply', vendorId: t.vendor_id, body: text });
-            showToast('Sending 1 text to ' + (t.name || 'vendor') + '...');
+            showToast('Sent to ' + (t.name || 'vendor') + '.');
             box.value = '';
             await smsOpenThread(smsThreadKey(t));
         } catch (e) { showToast('Not sent: ' + e.message); }
@@ -6650,9 +6707,8 @@ async function fetchOpenRouterWithRetry(payload, { title = "CAB Admin System" } 
             }
 
             const smsSt = String(v.sms_status || '').toLowerCase();
-            const smsSentBadge = smsSt === 'sent' ? '<span class="tag green">Sent</span>'
-                : (smsSt === 'queued' || smsSt === 'sending') ? '<span class="tag blue">Sending</span>'
-                : (smsSt === 'failed' || smsSt === 'error') ? '<span class="tag red">Failed</span>'
+            const smsSentBadge = (smsSt === 'sent' || smsSt === 'queued' || smsSt === 'sending') ? '<span class="tag green">Sent</span>'
+                : (smsSt === 'failed' || smsSt === 'error') ? `<span class="tag red" style="cursor:pointer;" title="Tap to send again" onclick="event.stopPropagation(); sendSmsToVendor('${v.id}')">Failed, tap to retry</span>`
                 : '<span class="tag yellow">Unsent</span>';
 
             const colorNote = getParsedNotes(v.internal_notes).find(n => n.type === 'color_code');
@@ -8335,7 +8391,7 @@ async function fetchOpenRouterWithRetry(payload, { title = "CAB Admin System" } 
         if (!ids.length) { showToast('Select at least one vendor.'); return; }
         const custom = _smsBulkMode === 'custom' ? document.getElementById('smsCustomBody').value.trim() : '';
         if (_smsBulkMode === 'custom' && !custom) { showToast('Write the text first.'); return; }
-        showToast('Sending ' + ids.length + ' text(s)...');
+        showToast('Sent ' + ids.length + ' text(s).');
         const btn = document.getElementById('smsBulkGo'); btn.disabled = true;
         let queued = 0; const skipped = []; const okIds = [];
         for (let i = 0; i < ids.length; i += 5) {
@@ -8358,17 +8414,17 @@ async function fetchOpenRouterWithRetry(payload, { title = "CAB Admin System" } 
             _realtimePaused = false;
         }
         btn.disabled = false; closeSmsBulkModal();
-        showToast('Sending ' + queued + ' text(s)' + (skipped.length ? ', ' + skipped.length + ' skipped' : '') + '.');
+        showToast('Sent ' + queued + ' text(s)' + (skipped.length ? ', ' + skipped.length + ' skipped' : '') + '.');
         refreshData(null, true);
     }
     async function sendSmsToVendor(id, alsoEmail) {
         if (currentUser.role !== 'admin') { showToast('Only admins can send texts.'); return; }
         const vendor = currentData.vendors.find(v => v.id === id); if (!vendor) return;
         if (vendor.status === 'Needs Review' || vendor.status === 'Pending') { showToast('Cannot text a pending application.'); return; }
-        showToast('Sending 1 text to ' + vendor.first_name + ' ' + vendor.last_name + '...');
+        showToast('Sent to ' + vendor.first_name + ' ' + vendor.last_name + '.');
         const { body: j } = await call({ action: 'sm_queue_sms', token: getToken(), args: { vendorIds: [id], resend: true } });
         if (j.error || !j.data) { showToast(typeof j.error === 'string' ? j.error : ((j.error && j.error.message) || 'Could not send the text')); return; }
-        if (j.data.queued) showToast('Sending 1 text...');
+        if (j.data.queued) showToast('Sent.');
         else showToast('Not sent: ' + ((j.data.skipped[0] || [])[1] || 'unknown'));
         if (alsoEmail && j.data.queued) await resendEmail(id);
     }
