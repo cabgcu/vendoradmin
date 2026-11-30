@@ -2832,8 +2832,8 @@
         document.body.appendChild(wrap);
         let d = null;
         try {
-            const res = await fetch(GATEWAY, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'sm_email_view', args: { id } }) });
-            const j = await res.json(); d = j && j.data;
+            const { body: j } = await window.call({ action: 'sm_email_view', args: { id } });
+            d = j && j.data;
         } catch (e) { d = null; }
         if (!d) { wrap.firstChild.textContent = 'This page is not available.'; return; }
         let html = esc2(d.body).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
