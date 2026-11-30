@@ -644,7 +644,8 @@
         tr.tinted td { background-color: var(--tint); }
         tr.tinted:hover td { background-color: var(--tint); filter: brightness(1.12); }
         tr.tinted td:first-child { box-shadow: inset 4px 0 0 var(--tint-solid); }
-        tr.clickable-row .action-wrapper { opacity: 0; transition: opacity 0.15s; }
+        tr.clickable-row .action-wrapper { opacity: 1; }
+        .btn-icon-sq.sms-lbl { width: auto; padding: 0 8px; gap: 5px; font-size: 11px; font-weight: 600; white-space: nowrap; display: inline-flex; align-items: center; }
         tr.clickable-row:hover .action-wrapper, tr.clickable-row .action-wrapper:focus-within { opacity: 1; }
         .m-only { display: none; }
 
@@ -6530,11 +6531,11 @@ async function fetchOpenRouterWithRetry(payload, { title = "CAB Admin System" } 
                         <button onclick="resendEmail('${v.id}')" class="btn-icon-sq" title="Send status email" style="${canEmail ? '' : 'display:none;'}">
                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
                         </button>
-                        <button onclick="sendSmsToVendor('${v.id}', false)" class="btn-icon-sq" title="Send SMS" style="${canEmail ? '' : 'display:none;'}">
-                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        <button onclick="sendSmsToVendor('${v.id}', false)" class="btn-icon-sq sms-lbl" title="Send SMS" style="${canEmail ? '' : 'display:none;'}">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>SMS
                         </button>
-                        <button onclick="sendSmsToVendor('${v.id}', true)" class="btn-icon-sq" title="Send SMS + Email" style="${canEmail ? '' : 'display:none;'}">
-                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>
+                        <button onclick="sendSmsToVendor('${v.id}', true)" class="btn-icon-sq sms-lbl" title="Send SMS + Email" style="${canEmail ? '' : 'display:none;'}">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>SMS + Email
                         </button>
                         <button onclick="deleteVendor('${v.id}')" class="btn-icon-sq danger" title="Delete vendor">
                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
