@@ -2733,7 +2733,10 @@
         const confirmPowerId = urlParams.get('confirm_power');
         const declinePowerId = urlParams.get('decline_power');
 
-        if (confirmId) {
+        const viewId = urlParams.get('view');
+        if (viewId) {
+            showEmailView(viewId);
+        } else if (confirmId) {
             showLinkConfirmationGate(confirmId, 'confirm', 'attendance');
         } else if (declineId) {
             showLinkConfirmationGate(declineId, 'decline', 'attendance');
@@ -2749,6 +2752,28 @@
 
         setupUnifiedScanner();
     });
+
+
+    // Public read-only view of a vendor's status email (linked from SMS). Shows the email text and QR for one vendor id.
+    async function showEmailView(id) {
+        const loginScreen = document.getElementById('login-screen');
+        if (loginScreen) loginScreen.style.display = 'none';
+        const esc2 = x => String(x == null ? '' : x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        const wrap = document.createElement('div');
+        wrap.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#111;color:#eee;overflow:auto;font-family:-apple-system,Segoe UI,sans-serif;padding:24px;';
+        wrap.innerHTML = '<div style="max-width:560px;margin:0 auto;">Loading...</div>';
+        document.body.appendChild(wrap);
+        let d = null;
+        try {
+            const res = await fetch(GATEWAY, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'sm_email_view', args: { id } }) });
+            const j = await res.json(); d = j && j.data;
+        } catch (e) { d = null; }
+        if (!d) { wrap.firstChild.textContent = 'This page is not available.'; return; }
+        let html = esc2(d.body).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+            .replace(/(https?:\/\/[^\s<]+)/g, u => '<a style="color:#6cb4ff" href="' + u + '">' + u + '</a>').replace(/\n/g, '<br>');
+        wrap.firstChild.innerHTML = '<h2 style="margin:0 0 16px;">' + esc2(d.subject) + '</h2><div style="line-height:1.5;">' + html + '</div>' +
+            '<div style="margin-top:20px;text-align:center;"><img alt="Your check-in QR code" src="' + esc2(d.qr) + '" width="240" height="240" style="background:#fff;padding:8px;border-radius:8px;"><div style="color:#aaa;font-size:.85rem;margin-top:6px;">Show this QR code at check-in</div></div>';
+    }
 
     // Email clients and security scanners (Apple Mail Privacy Protection, corporate link
     // scanners, Brevo's own link-checking, etc.) automatically fetch every URL in an email
