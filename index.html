@@ -8169,7 +8169,7 @@ async function fetchOpenRouterWithRetry(payload, { title = "CAB Admin System" } 
         if (!ids.length) { showToast('Select at least one vendor.'); return; }
         const custom = _smsBulkMode === 'custom' ? document.getElementById('smsCustomBody').value.trim() : '';
         if (_smsBulkMode === 'custom' && !custom) { showToast('Write the text first.'); return; }
-        if (!confirm('Queue texts for ' + ids.length + ' vendor(s)' + (_smsBulkEmail ? ' and send their status emails' : '') + '? They send in batches of 5.')) return;
+        showToast('Queueing ' + ids.length + ' text(s)...');
         const btn = document.getElementById('smsBulkGo'); btn.disabled = true;
         let queued = 0; const skipped = []; const okIds = [];
         for (let i = 0; i < ids.length; i += 5) {
@@ -8199,7 +8199,7 @@ async function fetchOpenRouterWithRetry(payload, { title = "CAB Admin System" } 
         if (currentUser.role !== 'admin') { showToast('Only admins can send texts.'); return; }
         const vendor = currentData.vendors.find(v => v.id === id); if (!vendor) return;
         if (vendor.status === 'Needs Review' || vendor.status === 'Pending') { showToast('Cannot text a pending application.'); return; }
-        if (!confirm('Queue a text' + (alsoEmail ? ' and send the status email' : '') + ' to ' + vendor.first_name + ' ' + vendor.last_name + '?')) return;
+        showToast('Queueing text for ' + vendor.first_name + ' ' + vendor.last_name + '...');
         const { body: j } = await call({ action: 'sm_queue_sms', token: getToken(), args: { vendorIds: [id] } });
         if (j.error || !j.data) { showToast(typeof j.error === 'string' ? j.error : ((j.error && j.error.message) || 'Could not queue the text')); return; }
         if (j.data.queued) showToast('Text queued. It sends in the next batch.');
