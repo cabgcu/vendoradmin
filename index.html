@@ -218,6 +218,8 @@
     };
   }
 
+  // expose gateway helpers for the SMS features in the main script
+  window.call = call; window.getToken = getToken;
   window.supabase = { createClient: () => makeClient() };
 })();
 
