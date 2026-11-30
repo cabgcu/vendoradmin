@@ -1367,7 +1367,7 @@
             color: #bbb;
             pointer-events: none;
         }
-        #richEmailEditor .email-var, .mail-rich-editor .email-var {
+        #richEmailEditor .email-var, .mail-rich-editor .email-var, #smsRichEditor .email-var, #smsCustomEditor .email-var {
             display: inline-block;
             background: #e8f4fd;
             border: 1px solid #b3d9f2;
@@ -1381,12 +1381,12 @@
             vertical-align: baseline;
             line-height: 1.6;
         }
-        #richEmailEditor .email-var.link-var, .mail-rich-editor .email-var.link-var {
+        #richEmailEditor .email-var.link-var, .mail-rich-editor .email-var.link-var, #smsRichEditor .email-var.link-var, #smsCustomEditor .email-var.link-var {
             border-color: #a8e6c1;
             color: #1a8a3e;
             background: #e6f9ee;
         }
-        #richEmailEditor .email-var.decline-var, .mail-rich-editor .email-var.decline-var {
+        #richEmailEditor .email-var.decline-var, .mail-rich-editor .email-var.decline-var, #smsRichEditor .email-var.decline-var, #smsCustomEditor .email-var.decline-var {
             border-color: #f5b3ae;
             color: #cc2d24;
             background: #fde8e7;
@@ -1840,6 +1840,34 @@
 </div>
 
 <!-- BULK EMAIL MODAL -->
+<div id="smsBulkModal" class="modal-overlay" style="z-index: 10005;">
+    <div class="modal-content" style="max-width: 700px; padding: 30px;">
+        <button class="close-modal" onclick="closeSmsBulkModal()">&times;</button>
+        <h2 id="smsBulkTitle" style="margin-top:0; font-weight: 800;">Bulk SMS</h2>
+        <p id="smsBulkHelp" style="color:var(--text-muted); font-size:0.9rem; margin-bottom: 20px;"></p>
+        <div id="smsBulkCustomWrap" style="display:none; margin-bottom: 20px;">
+            <label class="stat-label">1. Write the text</label>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin:8px 0;">
+                <button type="button" class="var-chip" onclick="smsCustomInsert('{{FIRST}}')">First Name</button>
+                <button type="button" class="var-chip" onclick="smsCustomInsert('{{LAST}}')">Last Name</button>
+                <button type="button" class="var-chip" onclick="smsCustomInsert('{{MARKET_NAME}}')">Market Name</button>
+                <button type="button" class="var-chip" onclick="smsCustomInsert('{{MARKET_DATE}}')">Market Date</button>
+                <button type="button" class="var-chip" onclick="smsCustomInsert('{{VIEW_LINK}}')">View Email Link</button>
+            </div>
+            <textarea id="smsCustomBody" style="display:none;"></textarea>
+            <div id="smsCustomEditor" contenteditable="true" oninput="smsCustomChanged()" onpaste="event.preventDefault(); document.execCommand('insertText', false, (event.clipboardData || window.clipboardData).getData('text/plain'));" style="min-height:110px; box-sizing:border-box; background:#fff; color:#222; border:1px solid #d1d5db; border-radius:16px; padding:14px 16px; font-size:14px; line-height:1.7; font-family:'Segoe UI',sans-serif; outline:none; white-space:pre-wrap;"></div>
+            <div id="smsCustomCount" style="font-size:.75rem; color:var(--text-muted); margin:6px 4px 0;">0 characters</div>
+        </div>
+        <label class="stat-label" id="smsBulkRecipLabel">Select Recipients</label>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.85rem;">
+            <button onclick="document.querySelectorAll('.sms-bulk-cb').forEach(c => c.checked = true)" style="background:transparent; border:none; color:#60a5fa; cursor:pointer; font-weight:bold;">Select All</button>
+            <button onclick="document.querySelectorAll('.sms-bulk-cb').forEach(c => c.checked = false)" style="background:transparent; border:none; color:var(--text-muted); cursor:pointer;">Deselect All</button>
+        </div>
+        <div id="smsBulkList" style="max-height: 300px; overflow-y: auto; background: var(--card-bg); border: 0.5px solid var(--glass-border); border-radius: var(--radius-inner); margin-bottom: 20px;"></div>
+        <button id="smsBulkGo" onclick="executeSmsBulk()" class="btn-action" style="width: 100%; padding: 15px; font-size: 1.1rem;">Queue Texts</button>
+    </div>
+</div>
+
 <div id="bulkEmailModal" class="modal-overlay" style="z-index: 10005;">
     <div class="modal-content" style="max-width: 700px; padding: 30px;">
         <button class="close-modal" onclick="closeBulkEmailModal()">&times;</button>
@@ -2065,6 +2093,9 @@
 
                 <button id="bulkEmailButton" onclick="openBulkEmailModal()" class="btn-action" style="display: none; white-space: nowrap;">Bulk email</button>
                 <button id="customEmailButton" onclick="openCustomEmailModal()" class="btn-action secondary" style="white-space: nowrap;">Custom email</button>
+                <button id="bulkSmsButton" onclick="openSmsBulkModal('bulk', false)" class="btn-action" style="display: none; white-space: nowrap;">Bulk SMS</button>
+                <button id="bulkSmsEmailButton" onclick="openSmsBulkModal('bulk', true)" class="btn-action" style="display: none; white-space: nowrap;">Bulk SMS + Email</button>
+                <button id="customSmsButton" onclick="openSmsBulkModal('custom', false)" class="btn-action secondary" style="white-space: nowrap;">Custom SMS</button>
             </div>
 
             <div class="table-scroll">
@@ -2418,7 +2449,8 @@
                 <!-- Message + phone preview -->
                 <div style="background:#f3f4f6; border-radius: var(--radius-card); padding:20px;">
                     <div style="max-width:420px; margin:0 auto;">
-                        <textarea id="smsTplBody" rows="8" maxlength="600" oninput="smsDraftChanged()" style="width:100%; box-sizing:border-box; background:#fff; color:#222; border:1px solid #d1d5db; border-radius:16px; padding:14px 16px; font-size:14px; line-height:1.5; font-family:'Segoe UI',sans-serif; outline:none; resize:vertical;"></textarea>
+                        <textarea id="smsTplBody" style="display:none;"></textarea>
+                        <div id="smsRichEditor" contenteditable="true" oninput="smsEditorInput()" onpaste="event.preventDefault(); document.execCommand('insertText', false, (event.clipboardData || window.clipboardData).getData('text/plain'));" style="min-height:150px; box-sizing:border-box; background:#fff; color:#222; border:1px solid #d1d5db; border-radius:16px; padding:14px 16px; font-size:14px; line-height:1.7; font-family:'Segoe UI',sans-serif; outline:none; white-space:pre-wrap;"></div>
                         <div style="display:flex; justify-content:space-between; font-size:.75rem; color:#6b7280; margin:6px 4px 14px;"><span>Preview</span><span id="smsCount">0 characters</span></div>
                         <div id="smsPreview" style="background:#34C759; color:#fff; border-radius:18px 18px 4px 18px; padding:12px 14px; font-size:14px; line-height:1.45; white-space:pre-wrap; margin-left:36px;"></div>
                     </div>
@@ -5445,6 +5477,10 @@ async function fetchOpenRouterWithRetry(payload, { title = "CAB Admin System" } 
                     bulkEmailBtn.style.display = 'none';
                 }
             }
+            ['bulkSmsButton', 'bulkSmsEmailButton'].forEach(bid => {
+                const b = document.getElementById(bid);
+                if (b) b.style.display = ['approved', 'power', 'denied'].includes(filter) ? '' : 'none';
+            });
             renderTable();
             syncMobileNav('vendors');
         }
@@ -8028,6 +8064,7 @@ async function fetchOpenRouterWithRetry(payload, { title = "CAB Admin System" } 
         const t = _smsTpls.find(x => x.id === id) || { status_key: 'custom', body: '' };
         document.getElementById('smsTplKey').value = t.status_key || 'custom';
         document.getElementById('smsTplBody').value = t.body || '';
+        document.getElementById('smsRichEditor').innerHTML = smsToRich(t.body || '');
         document.getElementById('smsBtnDelete').style.display = id ? '' : 'none';
         smsDraftChanged();
     }
@@ -8039,11 +8076,25 @@ async function fetchOpenRouterWithRetry(payload, { title = "CAB Admin System" } 
         document.getElementById('smsPreview').textContent = out || 'Your message appears here';
         document.getElementById('smsCount').textContent = v.length + ' characters';
     }
+    const SMS_VAR_LABELS = { '{{FIRST}}': 'First Name', '{{LAST}}': 'Last Name', '{{MARKET_NAME}}': 'Market Name', '{{MARKET_DATE}}': 'Market Date',
+        '{{VIEW_LINK}}': 'View Email Link', '{{CONFIRM_LINK}}': 'Confirm Link', '{{DECLINE_LINK}}': 'Decline Link' };
+    function smsPill(code) {
+        const cls = code === '{{CONFIRM_LINK}}' ? ' link-var' : (code === '{{DECLINE_LINK}}' ? ' decline-var' : '');
+        return `<span class="email-var${cls}" contenteditable="false" data-var="${code}">${escapeHtmlSms(SMS_VAR_LABELS[code] || code)}</span>`;
+    }
+    function smsToRich(text) {
+        return escapeHtmlSms(text).replace(/\{\{[A-Z_]+\}\}/g, m => smsPill(m)).replace(/\n/g, '<br>');
+    }
+    function smsEditorInput() {
+        const ed = document.getElementById('smsRichEditor');
+        document.getElementById('smsTplBody').value = richToPlain(ed).slice(0, 600);
+        smsDraftChanged();
+    }
     function smsInsertVar(code) {
-        const ta = document.getElementById('smsTplBody');
-        const st = ta.selectionStart == null ? ta.value.length : ta.selectionStart, en = ta.selectionEnd == null ? st : ta.selectionEnd;
-        ta.value = ta.value.slice(0, st) + code + ta.value.slice(en);
-        ta.focus(); ta.selectionStart = ta.selectionEnd = st + code.length; smsDraftChanged();
+        const ed = document.getElementById('smsRichEditor');
+        ed.focus();
+        document.execCommand('insertHTML', false, smsPill(code) + '&nbsp;');
+        smsEditorInput();
     }
     async function smsPersist(id, name, key, body) {
         const { body: j } = await call({ action: 'sms_templates', token: getToken(), args: { op: 'save', id: id || undefined, name, status_key: key, body } });
@@ -8074,6 +8125,75 @@ async function fetchOpenRouterWithRetry(payload, { title = "CAB Admin System" } 
         if (!confirm('Delete "' + t.name + '"?')) return;
         await call({ action: 'sms_templates', token: getToken(), args: { op: 'delete', id: t.id } });
         loadSmsTemplates();
+    }
+
+    // --- BULK / CUSTOM SMS (queue only: nothing is sent until the sender runs) ---
+    let _smsBulkMode = 'bulk', _smsBulkEmail = false;
+    function smsCustomChanged() {
+        const v = richToPlain(document.getElementById('smsCustomEditor')).slice(0, 600);
+        document.getElementById('smsCustomBody').value = v;
+        document.getElementById('smsCustomCount').textContent = v.length + ' characters';
+    }
+    function smsCustomInsert(code) {
+        const ed = document.getElementById('smsCustomEditor');
+        ed.focus();
+        document.execCommand('insertHTML', false, smsPill(code) + '&nbsp;');
+        smsCustomChanged();
+    }
+    function closeSmsBulkModal() { document.getElementById('smsBulkModal').style.display = 'none'; }
+    function openSmsBulkModal(mode, alsoEmail) {
+        if (currentUser.role !== 'admin') { showToast('Only admins can send texts.'); return; }
+        _smsBulkMode = mode; _smsBulkEmail = !!alsoEmail;
+        const isCustom = mode === 'custom';
+        if (!isCustom && !['approved', 'power', 'denied'].includes(activeFilter)) { showToast('Open the Approved, Power or Denied tab first.'); return; }
+        const list = getFilteredVendorsForCurrentView().filter(v => v.status !== 'Needs Review' && v.status !== 'Pending');
+        if (!list.length) { showToast('No eligible vendors found in this view.'); return; }
+        document.getElementById('smsBulkTitle').textContent = isCustom ? 'Custom SMS' : (alsoEmail ? 'Bulk SMS + Email' : 'Bulk SMS');
+        document.getElementById('smsBulkHelp').textContent = isCustom
+            ? 'Write one text and pick who gets it. Texts are queued and go out in batches of 5 by the sender. Vendors with no valid phone or already texted are skipped.'
+            : 'Each vendor gets the SMS template for their status (edit them in Settings > SMS Templates).' + (alsoEmail ? ' The status email is sent too.' : '') + ' Texts are queued and go out in batches of 5. Vendors with no valid phone or already texted are skipped.';
+        document.getElementById('smsBulkCustomWrap').style.display = isCustom ? '' : 'none';
+        document.getElementById('smsBulkRecipLabel').textContent = isCustom ? '2. Select Recipients' : 'Select Recipients';
+        document.getElementById('smsBulkGo').textContent = isCustom ? 'Queue Custom Texts' : (alsoEmail ? 'Queue Texts + Send Emails' : 'Queue Texts');
+        if (isCustom) { document.getElementById('smsCustomEditor').innerHTML = ''; smsCustomChanged(); }
+        document.getElementById('smsBulkList').innerHTML = list.map(v => {
+            const done = ['queued', 'sending', 'sent'].includes(v.sms_status || '');
+            const noPhone = !v.phone;
+            const badge = done ? '<span style="color:#4ade80; font-size:0.8rem; margin-left:8px;">[Already Texted]</span>' : (noPhone ? '<span style="color:#f87171; font-size:0.8rem; margin-left:8px;">[No phone]</span>' : '<span style="color:#fbbf24; font-size:0.8rem; margin-left:8px;">[Not texted]</span>');
+            return `<div class="vendor-checkbox-item"><input type="checkbox" id="smschk-${v.id}" class="sms-bulk-cb" value="${v.id}" ${(!done && !noPhone) ? 'checked' : ''}><label for="smschk-${v.id}"><strong>${escapeHtmlSms(v.first_name)} ${escapeHtmlSms(v.last_name)}</strong> ${badge}</label></div>`;
+        }).join('');
+        document.getElementById('smsBulkModal').style.display = 'flex';
+    }
+    async function executeSmsBulk() {
+        const ids = [...document.querySelectorAll('.sms-bulk-cb:checked')].map(c => c.value);
+        if (!ids.length) { showToast('Select at least one vendor.'); return; }
+        const custom = _smsBulkMode === 'custom' ? document.getElementById('smsCustomBody').value.trim() : '';
+        if (_smsBulkMode === 'custom' && !custom) { showToast('Write the text first.'); return; }
+        if (!confirm('Queue texts for ' + ids.length + ' vendor(s)' + (_smsBulkEmail ? ' and send their status emails' : '') + '? They send in batches of 5.')) return;
+        const btn = document.getElementById('smsBulkGo'); btn.disabled = true;
+        let queued = 0; const skipped = []; const okIds = [];
+        for (let i = 0; i < ids.length; i += 5) {
+            const chunk = ids.slice(i, i + 5);
+            const args = { vendorIds: chunk, nudge: i + 5 >= ids.length, total: ids.length };
+            if (custom) args.customBody = custom;
+            const { body: j } = await call({ action: 'sm_queue_sms', token: getToken(), args });
+            if (j.error || !j.data) { showToast(typeof j.error === 'string' ? j.error : ((j.error && j.error.message) || 'Could not queue')); break; }
+            queued += j.data.queued; (j.data.skipped || []).forEach(x => skipped.push(x));
+            const sk = new Set((j.data.skipped || []).map(x => x[0]));
+            chunk.forEach(id => { if (!sk.has(id)) okIds.push(id); });
+        }
+        if (_smsBulkEmail && okIds.length) {
+            _realtimePaused = true;
+            for (const id of okIds) {
+                const vendor = currentData.vendors.find(v => v.id === id); if (!vendor) continue;
+                const tpl = activeFilter === 'approved' ? 'approved' : (activeFilter === 'power' ? 'power' : (activeFilter === 'denied' ? 'denied' : (vendor.email_sent || 'approved')));
+                await sendSingleEmail(vendor, tpl);
+            }
+            _realtimePaused = false;
+        }
+        btn.disabled = false; closeSmsBulkModal();
+        showToast(queued + ' text(s) queued' + (skipped.length ? ', ' + skipped.length + ' skipped' : '') + '.');
+        refreshData(null, true);
     }
     async function sendSmsToVendor(id, alsoEmail) {
         if (currentUser.role !== 'admin') { showToast('Only admins can send texts.'); return; }
