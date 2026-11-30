@@ -2256,6 +2256,7 @@
                     <div class="settings-tabs" style="margin: 0;">
                         <button id="stab-event" class="settings-tab active" onclick="switchSettingsTab('event')" data-short="Event"><span class="tab-full">Event Setup</span><span class="tab-short">Event</span></button>
                         <button id="stab-emails" class="settings-tab" onclick="switchSettingsTab('emails')" data-short="Emails"><span class="tab-full">Email Templates</span><span class="tab-short">Emails</span></button>
+                        <button id="stab-sms" class="settings-tab" onclick="switchSettingsTab('sms')" data-short="SMS"><span class="tab-full">SMS Templates</span><span class="tab-short">SMS</span></button>
                         <button id="stab-form" class="settings-tab" onclick="switchSettingsTab('form')" data-short="Forms"><span class="tab-full">Form Builder</span><span class="tab-short">Forms</span></button>
                         <button id="stab-system" class="settings-tab" onclick="switchSettingsTab('system')" data-short="System"><span class="tab-full">System & Data</span><span class="tab-short">System</span></button>
                         <button id="stab-users" class="settings-tab" onclick="switchSettingsTab('users')" data-short="Users"><span class="tab-full">User Management</span><span class="tab-short">Users</span></button>
@@ -2376,7 +2377,26 @@
             </div>
 
             <!-- TAB 2: EMAILS -->
-            <div id="settings-tab-emails" class="settings-section" style="display:none;">
+            <div id="settings-tab-sms" class="settings-section" style="display:none;">
+    <div style="max-width:760px;padding:16px;">
+        <h3 style="margin:0 0 6px;">SMS Templates</h3>
+        <div style="color:var(--text-muted);font-size:.85rem;margin-bottom:12px;">One text per status. Placeholders: {{FIRST}} {{LAST}} {{MARKET_NAME}} {{MARKET_DATE}} {{VIEW_LINK}} {{CONFIRM_LINK}} {{DECLINE_LINK}}. Keep it short.</div>
+        <div id="smsTplList"></div>
+        <div style="margin-top:14px;border-top:1px solid rgba(255,255,255,.12);padding-top:14px;">
+            <input type="hidden" id="smsTplId">
+            <label class="stat-label">Name</label><input id="smsTplName" class="modern-input" style="margin-bottom:8px;">
+            <label class="stat-label">Used for</label>
+            <select id="smsTplKey" class="modern-input" style="margin-bottom:8px;">
+                <option value="approved">Approved</option><option value="power">Approved + electricity</option>
+                <option value="power_denied">Approved, no electricity</option><option value="denied">Not approved</option><option value="custom">Custom (pick when sending)</option>
+            </select>
+            <label class="stat-label">Message</label><textarea id="smsTplBody" class="modern-input" rows="6" maxlength="600" style="margin-bottom:8px;"></textarea>
+            <button class="btn-action" onclick="saveSmsTemplate()">Save SMS Template</button>
+            <button class="fb-pill" onclick="newSmsTemplate()" style="margin-left:8px;">+ New</button>
+        </div>
+    </div>
+</div>
+<div id="settings-tab-emails" class="settings-section" style="display:none;">
 
                 <!-- Template selector + actions -->
                 <div style="display:flex; gap:10px; align-items:center; margin-bottom:10px; flex-wrap:wrap;">
@@ -6453,6 +6473,12 @@ async function fetchOpenRouterWithRetry(payload, { title = "CAB Admin System" } 
                         <button onclick="resendEmail('${v.id}')" class="btn-icon-sq" title="Send status email" style="${canEmail ? '' : 'display:none;'}">
                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
                         </button>
+                        <button onclick="sendSmsToVendor('${v.id}', false)" class="btn-icon-sq" title="Send SMS" style="${canEmail ? '' : 'display:none;'}">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        </button>
+                        <button onclick="sendSmsToVendor('${v.id}', true)" class="btn-icon-sq" title="Send SMS + Email" style="${canEmail ? '' : 'display:none;'}">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>
+                        </button>
                         <button onclick="deleteVendor('${v.id}')" class="btn-icon-sq danger" title="Delete vendor">
                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
                         </button>
@@ -7925,6 +7951,52 @@ async function fetchOpenRouterWithRetry(payload, { title = "CAB Admin System" } 
         document.getElementById('emailPreviewFrame').srcdoc = '';
     }
 
+
+    // ---- SMS templates + queue (added) ----
+    let _smsTpls = [];
+    async function loadSmsTemplates() {
+        const { body: j } = await call({ action: 'sms_templates', token: getToken(), args: { op: 'list' } });
+        _smsTpls = (j && j.data) || [];
+        const el = document.getElementById('smsTplList');
+        if (!el) return;
+        const label = { approved: 'Approved', power: 'Approved + electricity', power_denied: 'Approved, no electricity', denied: 'Not approved', custom: 'Custom' };
+        el.innerHTML = _smsTpls.map(t => `<div style="padding:10px;border:1px solid rgba(255,255,255,.12);border-radius:8px;margin-bottom:8px;">
+            <b>${escapeHtmlSms(t.name)}</b> <span style="color:var(--text-muted);font-size:.8rem;">(${label[t.status_key] || t.status_key})</span>
+            <div style="white-space:pre-wrap;font-size:.85rem;margin:6px 0;">${escapeHtmlSms(t.body)}</div>
+            <button class="fb-pill" onclick="editSmsTemplate('${t.id}')">Edit</button>
+            <button class="fb-pill fb-pill-danger" onclick="deleteSmsTemplate('${t.id}')">Delete</button></div>`).join('') || '<div style="color:var(--text-muted)">No SMS templates yet.</div>';
+    }
+    function escapeHtmlSms(x) { return String(x == null ? '' : x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+    function newSmsTemplate() { ['smsTplId', 'smsTplName', 'smsTplBody'].forEach(i => document.getElementById(i).value = ''); document.getElementById('smsTplKey').value = 'custom'; }
+    function editSmsTemplate(id) {
+        const t = _smsTpls.find(x => x.id === id); if (!t) return;
+        document.getElementById('smsTplId').value = t.id; document.getElementById('smsTplName').value = t.name;
+        document.getElementById('smsTplKey').value = t.status_key; document.getElementById('smsTplBody').value = t.body;
+    }
+    async function saveSmsTemplate() {
+        const args = { op: 'save', id: document.getElementById('smsTplId').value || undefined, name: document.getElementById('smsTplName').value,
+            status_key: document.getElementById('smsTplKey').value, body: document.getElementById('smsTplBody').value };
+        const { body: j } = await call({ action: 'sms_templates', token: getToken(), args });
+        if (j.error) { showToast(typeof j.error === 'string' ? j.error : (j.error.message || 'Could not save')); return; }
+        showToast('SMS template saved'); newSmsTemplate(); loadSmsTemplates();
+    }
+    async function deleteSmsTemplate(id) {
+        if (!confirm('Delete this SMS template?')) return;
+        await call({ action: 'sms_templates', token: getToken(), args: { op: 'delete', id } });
+        loadSmsTemplates();
+    }
+    async function sendSmsToVendor(id, alsoEmail) {
+        if (currentUser.role !== 'admin') { showToast('Only admins can send texts.'); return; }
+        const vendor = currentData.vendors.find(v => v.id === id); if (!vendor) return;
+        if (vendor.status === 'Needs Review' || vendor.status === 'Pending') { showToast('Cannot text a pending application.'); return; }
+        if (!confirm('Queue a text' + (alsoEmail ? ' and send the status email' : '') + ' to ' + vendor.first_name + ' ' + vendor.last_name + '?')) return;
+        const { body: j } = await call({ action: 'sm_queue_sms', token: getToken(), args: { vendorIds: [id] } });
+        if (j.error || !j.data) { showToast(typeof j.error === 'string' ? j.error : ((j.error && j.error.message) || 'Could not queue the text')); return; }
+        if (j.data.queued) showToast('Text queued. It sends in the next batch.');
+        else showToast('Not queued: ' + ((j.data.skipped[0] || [])[1] || 'unknown'));
+        if (alsoEmail && j.data.queued) await resendEmail(id);
+    }
+
     async function resendEmail(id) {
         if (currentUser.role !== 'admin') {
             showToast("Only admins can send emails.");
@@ -8452,6 +8524,7 @@ async function fetchOpenRouterWithRetry(payload, { title = "CAB Admin System" } 
         if (tabId === 'emails') {
             updatePreview();
         }
+        if (tabId === 'sms') { loadSmsTemplates(); }
         if (tabId === 'users') {
             loadUserManagement();
         }
