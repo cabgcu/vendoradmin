@@ -4611,7 +4611,7 @@ async function fetchOpenRouterWithRetry(payload, { title = "CAB Admin System" } 
                 console.log('Scheduling refreshData for realtime update');
                 _realtimeRefreshTimer = setTimeout(async () => {
                     console.log('Executing refreshData from realtime event');
-                    await refreshData(null, true);
+                    if (eventType === 'INSERT') await refreshData(null, true); else await lightRefreshVendors();
                     if (eventType === 'INSERT' && newRecord?.id) {
                         const vendor = currentData.vendors.find(v => v.id === newRecord.id);
                         if (vendor) fireAutomationTrigger('on_new_app', vendor);
@@ -5011,6 +5011,30 @@ async function fetchOpenRouterWithRetry(payload, { title = "CAB Admin System" } 
         }
     }
 
+        // --- LIGHT REFRESH: status-only changes do not reload the whole vendor list ---
+    let lastFullRefreshAt = Date.now();
+    let _lightBusy = false;
+    function renderAfterLocalChange() { updateStats(); if (activeFilter === 'profiles') fetchAndRenderProfiles(); else if (document.getElementById('view-list').style.display !== 'none') renderTable(); if (document.getElementById('view-scan').style.display !== 'none') filterUnifiedCheckIn(''); }
+    async function lightRefreshVendors() {
+        if (_lightBusy) return;
+        _lightBusy = true;
+        try {
+            if (!currentData.activeId || Date.now() - lastFullRefreshAt > 180000) { await refreshData(null, true); return; }
+            const { data, error } = await _supabase.from('vendors').select('id,status,checked_in_at,attendance_confirmed,power_confirmed,email_delivery_status,email_sent_at,brevo_message_id,sms_status').eq('event_id', currentData.activeId);
+            if (error || !data) { await refreshData(null, true); return; }
+            const byId = new Map(currentData.vendors.map(v => [v.id, v]));
+            if (data.length !== byId.size || data.some(r => !byId.has(r.id))) { await refreshData(null, true); return; }
+            let changed = false;
+            data.forEach(r => {
+                const v = byId.get(r.id);
+                ['status', 'checked_in_at', 'attendance_confirmed', 'power_confirmed', 'sms_status'].forEach(k => { if ((v[k] ?? null) !== (r[k] ?? null)) { v[k] = r[k]; changed = true; } });
+                const eds = (r.email_sent_at || r.brevo_message_id) ? (r.email_delivery_status ?? null) : null;
+                if ((v.email_delivery_status ?? null) !== eds) { v.email_delivery_status = eds; changed = true; }
+            });
+            if (changed) renderAfterLocalChange();
+        } catch (e) { await refreshData(null, true); } finally { _lightBusy = false; }
+    }
+
     async function refreshData(eventId = null, silent = false) {
         if (!silent) document.getElementById('loader').style.display = 'flex';
         let activeId = eventId || localStorage.getItem('marketEventId');
@@ -5250,6 +5274,7 @@ async function fetchOpenRouterWithRetry(payload, { title = "CAB Admin System" } 
         
         if (!silent) document.getElementById('loader').style.display = 'none';
 
+        lastFullRefreshAt = Date.now();
         // Kick off the AI background queue silently
         processAIQueue();
     }
@@ -6490,7 +6515,7 @@ async function fetchOpenRouterWithRetry(payload, { title = "CAB Admin System" } 
         
         vendor.status = newStatus;
         vendor.checked_in_at = checkedInAt;
-        refreshData(null, true);
+        renderAfterLocalChange();
         
         if (newStatus === 'Checked In') {
             showScanModal('success', 'CHECKED IN', null, vendor);
